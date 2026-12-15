@@ -72,6 +72,7 @@ export const cityMappings: Record<
   London: { iata: 'LON', countryCode: 'UK', region: Region.EUROPE },
   'Los Angeles': { iata: 'LAX', countryCode: 'US', region: Region.NORTH_AMERICA },
   'Luang Prabang': { iata: 'LPQ', countryCode: 'LA', region: Region.SOUTH_EAST_ASIA },
+  Madrid: { iata: 'MAD', countryCode: 'ES', region: Region.EUROPE },
   Malé: { iata: 'MLE', countryCode: 'MV', region: Region.SOUTH_ASIA },
   Makassar: { iata: 'UPG', countryCode: 'ID', region: Region.SOUTH_EAST_ASIA },
   Manado: { iata: 'MDC', countryCode: 'ID', region: Region.SOUTH_EAST_ASIA },
