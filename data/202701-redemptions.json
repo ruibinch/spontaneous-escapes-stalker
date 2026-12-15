@@ -1,0 +1,2470 @@
+[
+  {
+    "origin": "Singapore",
+    "destination": "Brunei",
+    "flightClass": "Economy",
+    "flightNo": "SQ148",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-14",
+        "to": "2027-01-14"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Brunei"
+  },
+  {
+    "origin": "Brunei",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ147",
+    "milesRequired": 5600,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Brunei#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Denpasar",
+    "flightClass": "Economy",
+    "flightNo": "SQ938, SQ944",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-21",
+        "to": "2027-01-22"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Denpasar"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Denpasar",
+    "flightClass": "Business",
+    "flightNo": "SQ934",
+    "milesRequired": 15400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-01"
+      },
+      {
+        "from": "2027-01-03",
+        "to": "2027-01-03"
+      },
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-07"
+      },
+      {
+        "from": "2027-01-14",
+        "to": "2027-01-14"
+      },
+      {
+        "from": "2027-01-22",
+        "to": "2027-01-24"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Denpasar"
+  },
+  {
+    "origin": "Denpasar",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ949",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Denpasar#Singapore"
+  },
+  {
+    "origin": "Denpasar",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ947, SQ949",
+    "milesRequired": 15400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Denpasar#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Jakarta",
+    "flightClass": "Business",
+    "flightNo": "SQ950, SQ952",
+    "milesRequired": 15400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-13"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Jakarta"
+  },
+  {
+    "origin": "Jakarta",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ951, SQ961, SQ963, SQ965, SQ967",
+    "milesRequired": 15400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-06"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Jakarta#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Kuala Lumpur",
+    "flightClass": "Economy",
+    "flightNo": "SQ116, SQ122, SQ126, SQ128",
+    "milesRequired": 5600,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Kuala Lumpur"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Kuala Lumpur",
+    "flightClass": "Business",
+    "flightNo": "SQ106, SQ108, SQ122, SQ126",
+    "milesRequired": 15400,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Kuala Lumpur"
+  },
+  {
+    "origin": "Kuala Lumpur",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ103, SQ105",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-03"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Kuala Lumpur#Singapore"
+  },
+  {
+    "origin": "Kuala Lumpur",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ103, SQ105, SQ107",
+    "milesRequired": 15400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Kuala Lumpur#Singapore"
+  },
+  {
+    "origin": "Medan",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ995",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-16"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Medan#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Penang",
+    "flightClass": "Economy",
+    "flightNo": "SQ132, SQ138",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-02"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Penang"
+  },
+  {
+    "origin": "Penang",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ131, SQ135",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-04"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-17"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Penang#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Surabaya",
+    "flightClass": "Economy",
+    "flightNo": "SQ922, SQ928",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Surabaya"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Surabaya",
+    "flightClass": "Business",
+    "flightNo": "SQ922, SQ928",
+    "milesRequired": 15400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Surabaya"
+  },
+  {
+    "origin": "Surabaya",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ927, SQ929",
+    "milesRequired": 5600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Surabaya#Singapore"
+  },
+  {
+    "origin": "Surabaya",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ923, SQ927, SQ929",
+    "milesRequired": 15400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Surabaya#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Bangkok",
+    "flightClass": "Economy",
+    "flightNo": "SQ706, SQ714, SQ720",
+    "milesRequired": 9100,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Bangkok"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Bangkok",
+    "flightClass": "Business",
+    "flightNo": "SQ706, SQ714, SQ720",
+    "milesRequired": 17500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-15"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Bangkok"
+  },
+  {
+    "origin": "Bangkok",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ707, SQ713, SQ719",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-06"
+      },
+      {
+        "from": "2027-01-10",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-18"
+      },
+      {
+        "from": "2027-01-24",
+        "to": "2027-01-24"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Bangkok#Singapore"
+  },
+  {
+    "origin": "Bangkok",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ705, SQ707, SQ719",
+    "milesRequired": 17500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      },
+      {
+        "from": "2027-01-10",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-24",
+        "to": "2027-01-24"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Bangkok#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Da Nang",
+    "flightClass": "Economy",
+    "flightNo": "SQ176",
+    "milesRequired": 9100,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Da Nang"
+  },
+  {
+    "origin": "Da Nang",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ171, SQ175",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-06"
+      },
+      {
+        "from": "2027-01-08",
+        "to": "2027-01-12"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-18"
+      },
+      {
+        "from": "2027-01-22",
+        "to": "2027-01-22"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Da Nang#Singapore"
+  },
+  {
+    "origin": "Hanoi",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ191",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-13"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-17"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Hanoi#Singapore"
+  },
+  {
+    "origin": "Hanoi",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ191",
+    "milesRequired": 17500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-13",
+        "to": "2027-01-13"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-21",
+        "to": "2027-01-22"
+      },
+      {
+        "from": "2027-01-25",
+        "to": "2027-01-25"
+      },
+      {
+        "from": "2027-01-27",
+        "to": "2027-01-28"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Hanoi#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Ho Chi Minh City",
+    "flightClass": "Economy",
+    "flightNo": "SQ186, SQ188",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-14",
+        "to": "2027-01-15"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Ho Chi Minh City"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Ho Chi Minh City",
+    "flightClass": "Business",
+    "flightNo": "SQ178, SQ184, SQ186, SQ188",
+    "milesRequired": 17500,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Ho Chi Minh City"
+  },
+  {
+    "origin": "Ho Chi Minh City",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ177, SQ187",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-14"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-19",
+        "to": "2027-01-19"
+      },
+      {
+        "from": "2027-01-21",
+        "to": "2027-01-21"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-24"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Ho Chi Minh City#Singapore"
+  },
+  {
+    "origin": "Ho Chi Minh City",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ177, SQ187, SQ185",
+    "milesRequired": 17500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-07"
+      },
+      {
+        "from": "2027-01-10",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-21",
+        "to": "2027-01-21"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Ho Chi Minh City#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Manila",
+    "flightClass": "Economy",
+    "flightNo": "SQ914",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-15"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Manila"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Manila",
+    "flightClass": "Business",
+    "flightNo": "SQ912",
+    "milesRequired": 17500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-12",
+        "to": "2027-01-13"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-15"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-18"
+      },
+      {
+        "from": "2027-01-27",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Manila"
+  },
+  {
+    "origin": "Manila",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ913, SQ917",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-12"
+      },
+      {
+        "from": "2027-01-19",
+        "to": "2027-01-19"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Manila#Singapore"
+  },
+  {
+    "origin": "Manila",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ913, SQ917",
+    "milesRequired": 17500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-13"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-19"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-29"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Manila#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Phnom Penh",
+    "flightClass": "Economy",
+    "flightNo": "SQ156, SQ158",
+    "milesRequired": 9100,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Phnom Penh"
+  },
+  {
+    "origin": "Phnom Penh",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ153",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-03",
+        "to": "2027-01-03"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Phnom Penh#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Phuket",
+    "flightClass": "Economy",
+    "flightNo": "SQ724, SQ736, SQ740",
+    "milesRequired": 9100,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Phuket"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Phuket",
+    "flightClass": "Business",
+    "flightNo": "SQ724, SQ726",
+    "milesRequired": 17500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-02"
+      },
+      {
+        "from": "2027-01-07",
+        "to": "2027-01-09"
+      },
+      {
+        "from": "2027-01-11",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-19",
+        "to": "2027-01-19"
+      },
+      {
+        "from": "2027-01-21",
+        "to": "2027-01-22"
+      },
+      {
+        "from": "2027-01-28",
+        "to": "2027-01-29"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Phuket"
+  },
+  {
+    "origin": "Phuket",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ723, SQ725, SQ727",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-09"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Phuket#Singapore"
+  },
+  {
+    "origin": "Phuket",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ723",
+    "milesRequired": 17500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-18",
+        "to": "2027-01-21"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-25"
+      },
+      {
+        "from": "2027-01-27",
+        "to": "2027-01-27"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Phuket#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Siem Reap",
+    "flightClass": "Economy",
+    "flightNo": "SQ166",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-02"
+      },
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-09"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-15"
+      },
+      {
+        "from": "2027-01-18",
+        "to": "2027-01-18"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Siem Reap"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Yangon",
+    "flightClass": "Economy",
+    "flightNo": "SQ762",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-03"
+      },
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-10"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Yangon"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Yangon",
+    "flightClass": "Business",
+    "flightNo": "SQ762",
+    "milesRequired": 17500,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Yangon"
+  },
+  {
+    "origin": "Yangon",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ761",
+    "milesRequired": 9100,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      },
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-09"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Yangon#Singapore"
+  },
+  {
+    "origin": "Yangon",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ761",
+    "milesRequired": 17500,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Yangon#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Chengdu",
+    "flightClass": "Economy",
+    "flightNo": "SQ842, SQ846",
+    "milesRequired": 10850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-01"
+      },
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-09"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-23"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Chengdu"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Chongqing",
+    "flightClass": "Economy",
+    "flightNo": "SQ818",
+    "milesRequired": 10850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-01"
+      },
+      {
+        "from": "2027-01-07",
+        "to": "2027-01-08"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Chongqing"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Guangzhou",
+    "flightClass": "Economy",
+    "flightNo": "SQ852",
+    "milesRequired": 10850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-01"
+      },
+      {
+        "from": "2027-01-05",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-20",
+        "to": "2027-01-22"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Guangzhou"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Hangzhou",
+    "flightClass": "Economy",
+    "flightNo": "SQ838",
+    "milesRequired": 10850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-21",
+        "to": "2027-01-21"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Hangzhou"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Hangzhou",
+    "flightClass": "Business",
+    "flightNo": "SQ838",
+    "milesRequired": 24850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-07",
+        "to": "2027-01-07"
+      },
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-09"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Hangzhou"
+  },
+  {
+    "origin": "Hangzhou",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ839",
+    "milesRequired": 24850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-13"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-15"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-27",
+        "to": "2027-01-27"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Hangzhou#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Hong Kong",
+    "flightClass": "Economy",
+    "flightNo": "SQ874,  SQ898",
+    "milesRequired": 10850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-03"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Hong Kong"
+  },
+  {
+    "origin": "Hong Kong",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ895, SQ899",
+    "milesRequired": 10850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Hong Kong#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Shenzhen",
+    "flightClass": "Economy",
+    "flightNo": "SQ856",
+    "milesRequired": 10850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-07",
+        "to": "2027-01-07"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Shenzhen"
+  },
+  {
+    "origin": "Shenzhen",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ857",
+    "milesRequired": 10850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-12"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-18"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-23"
+      },
+      {
+        "from": "2027-01-25",
+        "to": "2027-01-25"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Shenzhen#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Taipei",
+    "flightClass": "Economy",
+    "flightNo": "SQ876, SQ878",
+    "milesRequired": 10850,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Taipei"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Beijing",
+    "flightClass": "Economy",
+    "flightNo": "SQ806",
+    "milesRequired": 14350,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-23"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-29"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Beijing"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Beijing Daxing",
+    "flightClass": "Economy",
+    "flightNo": "SQ810",
+    "milesRequired": 14350,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Beijing Daxing"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Beijing Daxing",
+    "flightClass": "Business",
+    "flightNo": "SQ810",
+    "milesRequired": 31500,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Beijing Daxing"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Shanghai",
+    "flightClass": "Economy",
+    "flightNo": "SQ828, SQ836",
+    "milesRequired": 14350,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Shanghai"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Shanghai",
+    "flightClass": "Business",
+    "flightNo": "SQ828, SQ836",
+    "milesRequired": 31500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-03"
+      },
+      {
+        "from": "2027-01-11",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Shanghai"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Fukuoka",
+    "flightClass": "Economy",
+    "flightNo": "SQ656",
+    "milesRequired": 17850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-03"
+      },
+      {
+        "from": "2027-01-08",
+        "to": "2027-01-09"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-16"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Fukuoka"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Osaka",
+    "flightClass": "Economy",
+    "flightNo": "SQ620, SQ622",
+    "milesRequired": 17850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-03"
+      },
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-24"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Osaka"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Seoul",
+    "flightClass": "Economy",
+    "flightNo": "SQ608, SQ612, SQ600, SQ606",
+    "milesRequired": 17850,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-09"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-25"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Seoul"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Ahmedabad",
+    "flightClass": "Business",
+    "flightNo": "SQ504",
+    "milesRequired": 31500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-15"
+      },
+      {
+        "from": "2027-01-18",
+        "to": "2027-01-18"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Ahmedabad"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Dhaka",
+    "flightClass": "Economy",
+    "flightNo": "SQ446",
+    "milesRequired": 13300,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Dhaka"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Dhaka",
+    "flightClass": "Business",
+    "flightNo": "SQ446",
+    "milesRequired": 31500,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Dhaka"
+  },
+  {
+    "origin": "Dhaka",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ447",
+    "milesRequired": 13300,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-04"
+      },
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-12",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-18",
+        "to": "2027-01-19"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Dhaka#Singapore"
+  },
+  {
+    "origin": "Dhaka",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ447",
+    "milesRequired": 31500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-06"
+      },
+      {
+        "from": "2027-01-10",
+        "to": "2027-01-10"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Dhaka#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Hyderabad",
+    "flightClass": "Economy",
+    "flightNo": "SQ522",
+    "milesRequired": 13300,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      },
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-14"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-22"
+      },
+      {
+        "from": "2027-01-25",
+        "to": "2027-01-26"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Hyderabad"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Hyderabad",
+    "flightClass": "Business",
+    "flightNo": "SQ522",
+    "milesRequired": 31500,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-06"
+      },
+      {
+        "from": "2027-01-12",
+        "to": "2027-01-12"
+      },
+      {
+        "from": "2027-01-21",
+        "to": "2027-01-21"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Singapore#Hyderabad"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Male",
+    "flightClass": "Economy",
+    "flightNo": "SQ438",
+    "milesRequired": 13300,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-05",
+        "to": "2027-01-21"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-23"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-29"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Male"
+  },
+  {
+    "origin": "Male",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ431, SQ437",
+    "milesRequired": 13300,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-04"
+      },
+      {
+        "from": "2027-01-10",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-19"
+      },
+      {
+        "from": "2027-01-22",
+        "to": "2027-01-24"
+      },
+      {
+        "from": "2027-01-27",
+        "to": "2027-01-27"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Male#Singapore"
+  },
+  {
+    "origin": "Darwin",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ254",
+    "milesRequired": 14350,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-17"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Darwin#Singapore"
+  },
+  {
+    "origin": "Darwin",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ252, SQ254",
+    "milesRequired": 29750,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Darwin#Singapore"
+  },
+  {
+    "origin": "Perth",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ224, SQ226",
+    "milesRequired": 14350,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-22"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Perth#Singapore"
+  },
+  {
+    "origin": "Adelaide",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ276",
+    "milesRequired": 20300,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-21"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Adelaide#Singapore"
+  },
+  {
+    "origin": "Adelaide",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ276, SQ278",
+    "milesRequired": 50400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-17"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Adelaide#Singapore"
+  },
+  {
+    "origin": "Brisbane",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ236, SQ266",
+    "milesRequired": 20300,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-21"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Brisbane#Singapore"
+  },
+  {
+    "origin": "Brisbane",
+    "destination": "Singapore",
+    "flightClass": "Business",
+    "flightNo": "SQ266",
+    "milesRequired": 50400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Business#Brisbane#Singapore"
+  },
+  {
+    "origin": "Cairns",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ204",
+    "milesRequired": 20300,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-17"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Cairns#Singapore"
+  },
+  {
+    "origin": "Sydney (WSI)",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ262",
+    "milesRequired": 20300,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-23"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Sydney (WSI)#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Istanbul",
+    "flightClass": "Economy",
+    "flightNo": "SQ392",
+    "milesRequired": 22400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-09",
+        "to": "2027-01-09"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Istanbul"
+  },
+  {
+    "origin": "Istanbul",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ391",
+    "milesRequired": 22400,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-06"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-22",
+        "to": "2027-01-23"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Istanbul#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Amsterdam",
+    "flightClass": "Economy",
+    "flightNo": "SQ324",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-22",
+        "to": "2027-01-22"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Amsterdam"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Barcelona",
+    "flightClass": "Economy",
+    "flightNo": "SQ388",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Barcelona"
+  },
+  {
+    "origin": "Barcelona",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ387",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Barcelona#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Brussels",
+    "flightClass": "Economy",
+    "flightNo": "SQ304",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-15"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Brussels"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Frankfurt",
+    "flightClass": "Economy",
+    "flightNo": "SQ326, SQ330",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-12"
+      },
+      {
+        "from": "2027-01-22",
+        "to": "2027-01-23"
+      },
+      {
+        "from": "2027-01-28",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Frankfurt"
+  },
+  {
+    "origin": "Frankfurt",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ325, SQ329",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Frankfurt#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "London (LHR)",
+    "flightClass": "Economy",
+    "flightNo": "SQ308, SQ318",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-12"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-17"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#London (LHR)"
+  },
+  {
+    "origin": "London (LHR)",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ317",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#London (LHR)#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Madrid",
+    "flightClass": "Economy",
+    "flightNo": "SQ388",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Madrid"
+  },
+  {
+    "origin": "Madrid",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ387",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Madrid#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Milan",
+    "flightClass": "Economy",
+    "flightNo": "SQ356",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-12"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Milan"
+  },
+  {
+    "origin": "Milan",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ355",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-23"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Milan#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Munich",
+    "flightClass": "Economy",
+    "flightNo": "SQ368, SQ328",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-24"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Munich"
+  },
+  {
+    "origin": "Munich",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ367, SQ327",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-24"
+      },
+      {
+        "from": "2027-01-28",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Munich#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Paris",
+    "flightClass": "Economy",
+    "flightNo": "SQ338",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-07"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Paris"
+  },
+  {
+    "origin": "Paris",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ335, SQ337",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-20"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Paris#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Rome",
+    "flightClass": "Economy",
+    "flightNo": "SQ366",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-22"
+      },
+      {
+        "from": "2027-01-27",
+        "to": "2027-01-27"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Rome"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Zurich",
+    "flightClass": "Economy",
+    "flightNo": "SQ346",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-18"
+      },
+      {
+        "from": "2027-01-21",
+        "to": "2027-01-24"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Zurich"
+  },
+  {
+    "origin": "Zurich",
+    "destination": "Singapore",
+    "flightClass": "Economy",
+    "flightNo": "SQ345",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-22",
+        "to": "2027-01-23"
+      },
+      {
+        "from": "2027-01-28",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Zurich#Singapore"
+  },
+  {
+    "origin": "Los Angeles",
+    "destination": "Tokyo Narita",
+    "flightClass": "Economy",
+    "flightNo": "SQ11",
+    "milesRequired": 29750,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-07"
+      },
+      {
+        "from": "2027-01-10",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-18",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Los Angeles#Tokyo Narita"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Los Angeles",
+    "flightClass": "Economy",
+    "flightNo": "SQ36, SQ38",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-19"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-23"
+      },
+      {
+        "from": "2027-01-25",
+        "to": "2027-01-25"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Los Angeles"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "San Francisco",
+    "flightClass": "Economy",
+    "flightNo": "SQ32",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-21"
+      },
+      {
+        "from": "2027-01-24",
+        "to": "2027-01-25"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#San Francisco"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Seattle",
+    "flightClass": "Economy",
+    "flightNo": "SQ28",
+    "milesRequired": 30800,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-19"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Economy#Singapore#Seattle"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Hong Kong",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ874, SQ882, SQ892, SQ894",
+    "milesRequired": 19600,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Hong Kong"
+  },
+  {
+    "origin": "Hong Kong",
+    "destination": "Singapore",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ883, SQ893, SQ895",
+    "milesRequired": 19600,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      },
+      {
+        "from": "2027-01-10",
+        "to": "2027-01-10"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Hong Kong#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Beijing",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ802",
+    "milesRequired": 25200,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Beijing"
+  },
+  {
+    "origin": "Beijing",
+    "destination": "Singapore",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ807",
+    "milesRequired": 25200,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Beijing#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Shanghai",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ828, SQ830",
+    "milesRequired": 25200,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Shanghai"
+  },
+  {
+    "origin": "Shanghai",
+    "destination": "Singapore",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ831, SQ833",
+    "milesRequired": 25200,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-10"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Shanghai#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Istanbul",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ392",
+    "milesRequired": 36050,
+    "blackoutPeriod": [],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Istanbul"
+  },
+  {
+    "origin": "Istanbul",
+    "destination": "Singapore",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ391",
+    "milesRequired": 36050,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-09"
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-30"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Istanbul#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Amsterdam",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ324",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-18"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Amsterdam"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Brussels",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ304",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-08"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Brussels"
+  },
+  {
+    "origin": "Brussels",
+    "destination": "Singapore",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ303",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-09"
+      },
+      {
+        "from": "2027-01-14",
+        "to": "2027-01-14"
+      },
+      {
+        "from": "2027-01-25",
+        "to": "2027-01-25"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Brussels#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Copenhagen",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ352",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-12"
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-18"
+      },
+      {
+        "from": "2027-01-29",
+        "to": "2027-01-29"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Copenhagen"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Frankfurt",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ326",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-10"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Frankfurt"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "London (LHR)",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ308",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#London (LHR)"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Milan",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ356",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-17",
+        "to": "2027-01-17"
+      },
+      {
+        "from": "2027-01-23",
+        "to": "2027-01-24"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Milan"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Munich",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ368",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-08",
+        "to": "2027-01-08"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Munich"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Paris",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ338",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-05"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Paris"
+  },
+  {
+    "origin": "Paris",
+    "destination": "Singapore",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ335, SQ337",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-11"
+      },
+      {
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      {
+        "from": "2027-01-24",
+        "to": "2027-01-24"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Paris#Singapore"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "Rome",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ366",
+    "milesRequired": 52150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-10"
+      },
+      {
+        "from": "2027-01-20",
+        "to": "2027-01-20"
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#Rome"
+  },
+  {
+    "origin": "Los Angeles",
+    "destination": "Tokyo Narita",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ11",
+    "milesRequired": 56350,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-04"
+      },
+      {
+        "from": "2027-01-11",
+        "to": "2027-01-13"
+      },
+      {
+        "from": "2027-01-18",
+        "to": "2027-01-18"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Los Angeles#Tokyo Narita"
+  },
+  {
+    "origin": "Singapore",
+    "destination": "New York (JFK)",
+    "flightClass": "Premium Economy",
+    "flightNo": "SQ24",
+    "milesRequired": 59150,
+    "blackoutPeriod": [
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-19"
+      }
+    ],
+    "redemptionEndDate": "2026-12-31",
+    "sortKey": "Premium Economy#Singapore#New York (JFK)"
+  }
+]
