@@ -1,45 +1,34 @@
-import { excludeSilkairFlightsFromRouteAnalysis } from '@/common/exclude-silkair-flights';
-import { getStaticFileContent } from '@/common/get-static-file-content';
 import { ByRouteContent } from '@/components/by-route/content';
-import { RouteAnalysisEntry } from '@/index';
+import { SearchParamsContextProvider } from '@/contexts/search-params-context';
+import archive from '@/static/archive.generated.json';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 
 type ByRouteParams = Promise<{ route: string }>;
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return archive.routes.map(({ originIata, destinationIata }) => ({
+    route: originIata + destinationIata,
+  }));
+}
+
 export default async function ByRoute({ params }: { params: ByRouteParams }) {
   const { route } = await params;
-  const routeUpper = route.toUpperCase();
-  const originIata = routeUpper.slice(0, 3);
-  const destinationIata = routeUpper.slice(3, 6);
-
-  const routeAnalysisListFull = getStaticFileContent<RouteAnalysisEntry[]>({
-    filename: 'route-analysis.json',
-  });
-  const routeAnalysisListSiaOnly = excludeSilkairFlightsFromRouteAnalysis(
-    routeAnalysisListFull,
-  );
-
-  const routeAnalysisEntry = routeAnalysisListFull.find(
-    (d) => d.originIata === originIata && d.destinationIata === destinationIata,
+  const routeAnalysisEntry = archive.routes.find(
+    ({ originIata, destinationIata }) => originIata + destinationIata === route,
   );
   if (!routeAnalysisEntry) {
-    // Return 404 status for SEO purposes
     notFound();
   }
 
+  const { origin, destination, originIata, destinationIata } =
+    routeAnalysisEntry;
   return (
-    <Suspense>
+    <SearchParamsContextProvider>
       <ByRouteContent
-        routeMetadata={{
-          origin: routeAnalysisEntry.origin,
-          destination: routeAnalysisEntry.destination,
-          originIata,
-          destinationIata,
-        }}
-        routeAnalysisListFull={routeAnalysisListFull}
-        routeAnalysisListSiaOnly={routeAnalysisListSiaOnly}
+        routeMetadata={{ origin, destination, originIata, destinationIata }}
       />
-    </Suspense>
+    </SearchParamsContextProvider>
   );
 }

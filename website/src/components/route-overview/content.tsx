@@ -1,7 +1,6 @@
 'use client';
 import { trackEvent } from '@/analytics';
-import { useSilkairRoutesToggleContext } from '@/contexts/silkair-routes-toggle-context';
-import { RouteAnalysisEntry } from '@/index';
+import { useRouteAnalysis } from '@/hooks/use-route-analysis';
 import { Link, cn } from '@heroui/react';
 import { PageHeader } from '../common/page-header';
 import { SilkairRoutesToggle } from '../common/silkair-routes-toggle';
@@ -9,18 +8,8 @@ import { CommonStyles } from '../common/styles';
 
 type RouteOverviewDict = Record<string, { label: string; href: string }[]>;
 
-export function RouteOverviewContent({
-  routeAnalysisListFull,
-  routeAnalysisListSiaOnly,
-}: {
-  routeAnalysisListFull: RouteAnalysisEntry[];
-  routeAnalysisListSiaOnly: RouteAnalysisEntry[];
-}) {
-  const { showSilkairRoutes } = useSilkairRoutesToggleContext();
-
-  const routeAnalysisList = showSilkairRoutes
-    ? routeAnalysisListFull
-    : routeAnalysisListSiaOnly;
+export function RouteOverviewContent() {
+  const routeAnalysisList = useRouteAnalysis();
 
   const routeOverviewDict = routeAnalysisList.reduce(
     (

@@ -1,30 +1,27 @@
-import {
-  useSearchParams as useNextSearchParams,
-  usePathname,
-} from 'next/navigation';
-import { useCallback } from 'react';
+import { SearchParamsContext } from '@/contexts/search-params-context';
+import { useContext } from 'react';
 
 export const useSearchParams = () => {
-  const searchParams = useNextSearchParams();
-  const pathname = usePathname();
+  const searchParams = useContext(SearchParamsContext);
 
-  /**
-   * Updates the query search params with the given key and value, and returns the updated query string.
-   */
-  const generateUrlWithUpdatedSearchParams = useCallback(
-    (key: string, value: string): string => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (value) {
-        params.set(key, value);
-      } else {
-        params.delete(key);
-      }
+  return { searchParams, setSearchParam, resetAllFilters };
+};
 
-      const paramsString = params.toString();
-      return `${pathname}?${paramsString}`;
-    },
-    [searchParams, pathname],
-  );
+/**
+ * Update the URL without requesting another page from the server.
+ * Read the latest URL in case multiple filters change before the next render.
+ */
+const setSearchParam = (key: string, value: string) => {
+  const url = new URL(window.location.href);
+  if (value) {
+    url.searchParams.set(key, value);
+  } else {
+    url.searchParams.delete(key);
+  }
+  window.history.replaceState(null, '', url);
+};
 
-  return { searchParams, generateUrlWithUpdatedSearchParams };
+const resetAllFilters = () => {
+  const { pathname, hash } = window.location;
+  window.history.replaceState(null, '', pathname + hash);
 };

@@ -1,6 +1,7 @@
 import { trackEvent } from '@/analytics';
 import { getMonthsList } from '@/common/get-data-time-range';
 import { yyyymmToDate } from '@/common/yyyymm-to-date';
+import { useMounted } from '@/hooks/use-mounted';
 import { Link } from '@heroui/react';
 import { differenceInCalendarDays, format } from 'date-fns';
 import { AlertNotification } from '../common/alert-notification';
@@ -13,11 +14,12 @@ export function NewRedemptionAlert({
 }: {
   latestRedemptionAt: Date;
 }) {
+  const mounted = useMounted();
   const isNewRedemption =
     differenceInCalendarDays(new Date(), new Date(latestRedemptionAt)) <=
     NEW_REDEMPTION_WITHIN_NUM_DAYS;
 
-  if (!isNewRedemption) {
+  if (!mounted || !isNewRedemption) {
     return null;
   }
 

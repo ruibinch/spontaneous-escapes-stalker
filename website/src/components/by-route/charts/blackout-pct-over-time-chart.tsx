@@ -1,12 +1,12 @@
 import { getMonthsList } from '@/common/get-months-with-route-network-data';
-import { makeChartOptions } from '@/components/common/chart/chart-options';
 import { CardWrapper } from '@/components/common/card-wrapper';
+import { makeChartOptions } from '@/components/common/chart/chart-options';
 import { covidLinePlugin } from '@/components/common/chart/covid-line-plugin';
 import { flightClassColors } from '@/components/common/colors';
 import { YEAR_ALL } from '@/components/common/filters/year-filter';
 import { flightClassCodeOrder } from '@/components/common/flight-class-code-to-name';
 import { useTheme } from '@/components/common/use-theme';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams } from '@/hooks/use-search-params';
 import { Line } from 'react-chartjs-2';
 import { RouteDetailDatum } from '../helpers/make-route-details-list';
 
@@ -15,7 +15,7 @@ export function BlackoutPctOverTimeChart({
 }: {
   detailsListFiltered: RouteDetailDatum[];
 }) {
-  const searchParams = useSearchParams();
+  const { searchParams } = useSearchParams();
   const year = searchParams.get('year') ?? YEAR_ALL;
 
   const { isDarkTheme } = useTheme();

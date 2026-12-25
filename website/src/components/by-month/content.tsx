@@ -1,7 +1,11 @@
 'use client';
+import { excludeSilkairFlightsFromMonthRedemptionList } from '@/common/exclude-silkair-flights';
 import { monthNumToNameMap } from '@/common/months-map';
+import { decodeMonth } from '@/common/redemption-archive';
 import { useSilkairRoutesToggleContext } from '@/contexts/silkair-routes-toggle-context';
-import { MonthSummaryAnalysisEntry, RedemptionEntry } from '@/index';
+import { useSearchParams } from '@/hooks/use-search-params';
+import { MonthSummaryAnalysisEntry } from '@/index';
+import archive from '@/static/archive.generated.json';
 import { BreadcrumbItem, Breadcrumbs, Skeleton, cn } from '@heroui/react';
 import {
   ArcElement,
@@ -15,10 +19,11 @@ import {
   Tooltip,
 } from 'chart.js';
 import dynamic from 'next/dynamic';
-import { useSearchParams } from 'next/navigation';
+import { useMemo } from 'react';
 import { AlertInfo } from '../common/alert-info';
 import { FLIGHT_CLASS_ALL } from '../common/filters/flight-class-filter';
 import { REGION_ALL } from '../common/filters/region-filter';
+import { flightClassCodeToName } from '../common/flight-class-code-to-name';
 import { PageHeader } from '../common/page-header';
 import { SilkairRoutesToggle } from '../common/silkair-routes-toggle';
 import { CommonStyles } from '../common/styles';
@@ -64,21 +69,29 @@ const RedemptionsTable = dynamic(
 
 export function ByMonthContent({
   month,
-  redemptionsFull,
-  redemptionsSiaOnly,
   monthSummaryAnalysisEntry,
 }: {
   month: string;
-  redemptionsFull: RedemptionEntry[];
-  redemptionsSiaOnly: RedemptionEntry[];
   monthSummaryAnalysisEntry: MonthSummaryAnalysisEntry;
 }) {
+  const { redemptionsFull, redemptionsSiaOnly } = useMemo(() => {
+    const redemptionsFull = decodeMonth({
+      archive,
+      month,
+      flightClassCodeToName,
+    });
+    return {
+      redemptionsFull,
+      redemptionsSiaOnly:
+        excludeSilkairFlightsFromMonthRedemptionList(redemptionsFull),
+    };
+  }, [month]);
   const { showSilkairRoutes } = useSilkairRoutesToggleContext();
   const redemptions = showSilkairRoutes ? redemptionsFull : redemptionsSiaOnly;
   const shouldShowSilkairRoutesToggle =
     redemptionsFull.length !== redemptionsSiaOnly.length;
 
-  const searchParams = useSearchParams();
+  const { searchParams } = useSearchParams();
   const searchTerm = searchParams.get('searchTerm') ?? '';
   const flightClass = searchParams.get('flightClass') ?? FLIGHT_CLASS_ALL;
   const region = searchParams.get('region') ?? REGION_ALL;

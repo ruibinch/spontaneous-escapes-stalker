@@ -1,4 +1,3 @@
-import { usePathname, useRouter } from 'next/navigation';
 import { AutocompleteSearchTermFilter } from '../common/filters/autocomplete-search-term-filter';
 import { FlightClassFilter } from '../common/filters/flight-class-filter';
 import { MonthFilter } from '../common/filters/month-filter';
@@ -7,13 +6,6 @@ import { RegionFilter } from '../common/filters/region-filter';
 import { ResetAllFiltersButton } from '../common/filters/reset-all-filters';
 
 export function PlaygroundFilters() {
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const resetAllFilters = () => {
-    router.replace(pathname);
-  };
-
   return (
     <div>
       <div className="flex items-center gap-4">
@@ -33,7 +25,7 @@ export function PlaygroundFilters() {
           </div>
         </div>
 
-        <ResetAllFiltersButton resetAllFilters={resetAllFilters} />
+        <ResetAllFiltersButton />
       </div>
     </div>
   );

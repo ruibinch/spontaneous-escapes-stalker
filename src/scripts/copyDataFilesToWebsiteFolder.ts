@@ -1,20 +1,36 @@
 import fs from 'fs';
-
-const WEBSITE_DATA_FILES = [
-  /route-analysis.json/,
-  /month-summary-analysis.json/,
-];
+import { getFlightClassCode } from '../analysis/generateRouteAnalysis';
+import type { RedemptionJsonPostprocessed } from '../utils/types';
 
 export async function copyDataFilesToWebsiteFolder() {
-  const dataFiles = fs.readdirSync('data');
+  const readDataFile = (filename: string) =>
+    JSON.parse(fs.readFileSync(`data/${filename}`, 'utf8'));
+  const writeWebsiteDataFile = (filename: string, data: unknown) =>
+    fs.writeFileSync(`website/src/static/${filename}`, JSON.stringify(data));
 
-  dataFiles.forEach((dataFile) => {
-    if (WEBSITE_DATA_FILES.some((regex) => regex.test(dataFile))) {
-      const fileContent = fs.readFileSync(`data/${dataFile}`).toString();
-      const fileContentMinified = JSON.stringify(JSON.parse(fileContent));
-      fs.writeFileSync(`website/src/static/${dataFile}`, fileContentMinified);
-    }
+  const monthSummaryAnalysisList: { month: string }[] = readDataFile(
+    'month-summary-analysis.json',
+  );
+
+  // The route analysis loses the order of rows tied on region, cabin and miles.
+  // Keep just the ordered route and cabin keys, without copying the fares twice.
+  const redemptionOrderByMonth: Record<string, string[]> = {};
+  monthSummaryAnalysisList.forEach(({ month }) => {
+    const redemptions: RedemptionJsonPostprocessed[] = readDataFile(
+      `${month}-redemptions-postprocessed.json`,
+    );
+    redemptionOrderByMonth[month] = redemptions.map(
+      ({ originIata, destinationIata, flightClass }) =>
+        originIata + destinationIata + getFlightClassCode(flightClass),
+    );
   });
+
+  writeWebsiteDataFile(
+    'route-analysis.json',
+    readDataFile('route-analysis.json'),
+  );
+  writeWebsiteDataFile('month-summary-analysis.json', monthSummaryAnalysisList);
+  writeWebsiteDataFile('month-order.json', redemptionOrderByMonth);
 }
 
 (async () => {

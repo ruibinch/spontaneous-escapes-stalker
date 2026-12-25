@@ -1,10 +1,7 @@
 import { trackEvent } from '@/analytics';
 import { FlightClassIndicator } from '@/components/common/flight-class-indicator';
 import { useSearchParams } from '@/hooks/use-search-params';
-import { FlightClassSelectOption } from '@/index';
 import { Select, SelectItem, SelectedItems } from '@heroui/react';
-import { useRouter } from 'next/navigation';
-import { Dispatch, SetStateAction } from 'react';
 
 export const FLIGHT_CLASS_ALL = 'All';
 
@@ -28,9 +25,7 @@ const flightClassOptions = [
 ];
 
 export function FlightClassFilter() {
-  const { searchParams, generateUrlWithUpdatedSearchParams } =
-    useSearchParams();
-  const router = useRouter();
+  const { searchParams, setSearchParam } = useSearchParams();
   const flightClass = searchParams.get('flightClass') ?? FLIGHT_CLASS_ALL;
 
   return (
@@ -56,11 +51,7 @@ export function FlightClassFilter() {
           : FLIGHT_CLASS_ALL;
         trackEvent(['flightClassFilter'], { selectedFlightClassOption });
 
-        const url = generateUrlWithUpdatedSearchParams(
-          'flightClass',
-          selectedFlightClassOption,
-        );
-        router.replace(url);
+        setSearchParam('flightClass', selectedFlightClassOption);
       }}
     >
       {(option) => (

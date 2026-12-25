@@ -1,6 +1,6 @@
 'use client';
-import { useSilkairRoutesToggleContext } from '@/contexts/silkair-routes-toggle-context';
-import { RouteAnalysisEntry } from '@/index';
+import { useRouteAnalysis } from '@/hooks/use-route-analysis';
+import { useSearchParams } from '@/hooks/use-search-params';
 import { BreadcrumbItem, Breadcrumbs, Skeleton, cn } from '@heroui/react';
 import {
   BarElement,
@@ -14,7 +14,6 @@ import {
   Tooltip,
 } from 'chart.js';
 import dynamic from 'next/dynamic';
-import { useSearchParams } from 'next/navigation';
 import { AlertInfo } from '../common/alert-info';
 import { FLIGHT_CLASS_ALL } from '../common/filters/flight-class-filter';
 import { YEAR_ALL } from '../common/filters/year-filter';
@@ -66,8 +65,6 @@ const RouteHistoryTable = dynamic(
 
 export function ByRouteContent({
   routeMetadata: { origin, destination, originIata, destinationIata },
-  routeAnalysisListFull,
-  routeAnalysisListSiaOnly,
 }: {
   routeMetadata: {
     origin: string;
@@ -75,14 +72,9 @@ export function ByRouteContent({
     originIata: string;
     destinationIata: string;
   };
-  routeAnalysisListFull: RouteAnalysisEntry[];
-  routeAnalysisListSiaOnly: RouteAnalysisEntry[];
 }) {
-  const searchParams = useSearchParams();
-  const { showSilkairRoutes } = useSilkairRoutesToggleContext();
-  const routeAnalysisList = showSilkairRoutes
-    ? routeAnalysisListFull
-    : routeAnalysisListSiaOnly;
+  const { searchParams } = useSearchParams();
+  const routeAnalysisList = useRouteAnalysis();
   const routeAnalysisEntry = routeAnalysisList.find(
     (d) => d.originIata === originIata && d.destinationIata === destinationIata,
   );
@@ -142,7 +134,7 @@ export function ByRouteContent({
             <MonthYearFrequencyTable data={detailsListFiltered} />
           </div>
           <div className="col-span-2 xl:col-span-1">
-            <MonthView detailsListFiltered={detailsListFiltered} />
+            <MonthView key={year} detailsListFiltered={detailsListFiltered} />
           </div>
         </div>
 

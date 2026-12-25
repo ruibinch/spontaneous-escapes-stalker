@@ -1,5 +1,4 @@
 import { RedemptionEntry } from '@/index';
-import { usePathname, useRouter } from 'next/navigation';
 import { AutocompleteSearchTermFilter } from '../common/filters/autocomplete-search-term-filter';
 import { FlightClassFilter } from '../common/filters/flight-class-filter';
 import { RegionFilter } from '../common/filters/region-filter';
@@ -10,13 +9,6 @@ type Props = {
 };
 
 export function ByMonthFilters(props: Props) {
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const resetAllFilters = () => {
-    router.replace(pathname);
-  };
-
   return (
     <div>
       <div className="flex items-center gap-4">
@@ -30,7 +22,7 @@ export function ByMonthFilters(props: Props) {
           <FlightClassFilter />
         </div>
 
-        <ResetAllFiltersButton resetAllFilters={resetAllFilters} />
+        <ResetAllFiltersButton />
       </div>
     </div>
   );
