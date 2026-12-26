@@ -1,4 +1,3 @@
-import { IS_SERVER } from '@/common/env';
 import React, {
   ReactNode,
   createContext,
@@ -12,7 +11,7 @@ import React, {
 const STORAGE_KEY = 'showSilkairRoutes';
 
 interface SilkairRoutesToggleContext {
-  showSilkairRoutes: boolean | undefined;
+  showSilkairRoutes: boolean;
   setShowSilkairRoutes: (value: boolean) => void;
 }
 
@@ -28,9 +27,12 @@ export const useSilkairRoutesToggleContext = () => {
 export const SilkairRoutesToggleContextProvider = (props: {
   children: ReactNode;
 }) => {
-  const [showSilkairRoutes, setShowSilkairRoutesState] = useState(() =>
-    getShowSilkairRoutes(),
-  );
+  const [showSilkairRoutes, setShowSilkairRoutesState] = useState(true);
+
+  // Hydrate the same default that was rendered at build time.
+  useEffect(() => {
+    setShowSilkairRoutesState(getShowSilkairRoutes());
+  }, []);
 
   const setShowSilkairRoutes = useCallback(
     (value: boolean) => {
@@ -52,12 +54,12 @@ export const SilkairRoutesToggleContextProvider = (props: {
 
       // e.newValue is null if key is deleted
       const valueUpd = e.newValue === null || e.newValue === 'true';
-      setShowSilkairRoutes(valueUpd);
+      setShowSilkairRoutesState(valueUpd);
     };
 
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
-  }, [setShowSilkairRoutes]);
+  }, []);
 
   const providerValue = useMemo(
     () => ({
@@ -78,9 +80,6 @@ export const SilkairRoutesToggleContextProvider = (props: {
  * @returns `true` if the value is not saved, else returns the saved value
  */
 const getShowSilkairRoutes = () => {
-  // check relies on localStorage so can only be done on client-side
-  if (IS_SERVER) return undefined;
-
   try {
     const savedValue = localStorage.getItem(STORAGE_KEY);
     return savedValue === null || savedValue === 'true';

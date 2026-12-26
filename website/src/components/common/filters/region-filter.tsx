@@ -1,7 +1,6 @@
 import { trackEvent } from '@/analytics';
 import { useSearchParams } from '@/hooks/use-search-params';
 import { Select, SelectItem } from '@heroui/react';
-import { useRouter } from 'next/navigation';
 
 export const REGION_ALL = 'All';
 
@@ -17,9 +16,7 @@ const regionsList = [
 const regionsListWithAll = [REGION_ALL, ...regionsList] as const;
 
 export function RegionFilter() {
-  const { searchParams, generateUrlWithUpdatedSearchParams } =
-    useSearchParams();
-  const router = useRouter();
+  const { searchParams, setSearchParam } = useSearchParams();
   const region = searchParams.get('region') ?? REGION_ALL;
 
   // Do some manual tweaking of the selected regions list so that "All" option is correctly handled
@@ -55,11 +52,7 @@ export function RegionFilter() {
         const selectedRegions = tweakSelectedRegions(e.target.value);
         trackEvent(['regionFilter'], { selectedRegions });
 
-        const url = generateUrlWithUpdatedSearchParams(
-          'region',
-          selectedRegions,
-        );
-        router.replace(url);
+        setSearchParam('region', selectedRegions);
       }}
     >
       {(option) => <SelectItem key={option.label}>{option.value}</SelectItem>}

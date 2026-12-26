@@ -2,7 +2,6 @@ import { trackEvent } from '@/analytics';
 import { getYearsList } from '@/common/get-data-time-range';
 import { useSearchParams } from '@/hooks/use-search-params';
 import { Select, SelectItem } from '@heroui/react';
-import { useRouter } from 'next/navigation';
 
 export const YEAR_ALL = 'All';
 
@@ -10,9 +9,7 @@ const yearsOptions = getYearsList();
 const yearsOptionsWithAll = [YEAR_ALL, ...yearsOptions] as const;
 
 export function YearFilter() {
-  const { searchParams, generateUrlWithUpdatedSearchParams } =
-    useSearchParams();
-  const router = useRouter();
+  const { searchParams, setSearchParam } = useSearchParams();
   const year = searchParams.get('year') ?? YEAR_ALL;
 
   // Do some manual tweaking of the selected months list so that "All" option is correctly handled
@@ -48,8 +45,7 @@ export function YearFilter() {
         const selectedYears = tweakSelectedYears(e.target.value);
         trackEvent(['yearFilter'], { selectedYears });
 
-        const url = generateUrlWithUpdatedSearchParams('year', selectedYears);
-        router.replace(url);
+        setSearchParam('year', selectedYears);
       }}
     >
       {(option) => <SelectItem key={option.label}>{option.label}</SelectItem>}

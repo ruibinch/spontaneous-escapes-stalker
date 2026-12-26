@@ -14,6 +14,7 @@ import {
   isSameMonth,
   max,
   min,
+  parseISO,
   startOfMonth as startOfMonthFn,
   subMonths,
   subYears,
@@ -45,6 +46,27 @@ export function MonthView({
   const { searchParams } = useSearchParams();
   const year = searchParams.get('year') ?? YEAR_ALL;
   const months = getMonthsList({ years: year.split(',') });
+  if (!months.length) {
+    return (
+      <div className="flex flex-col gap-2">
+        <h3 className="text-lg font-semibold">Month view</h3>
+        <div className={cn(CommonStyles.CardWrapper, 'p-4')}>
+          No recorded months for the selected years.
+        </div>
+      </div>
+    );
+  }
+
+  return <Calendar months={months} detailsListFiltered={detailsListFiltered} />;
+}
+
+function Calendar({
+  months,
+  detailsListFiltered,
+}: {
+  months: string[];
+  detailsListFiltered: RouteDetailDatum[];
+}) {
   const minMonth = yyyymmToDate(months[0]);
   const maxMonth = yyyymmToDate(months[months.length - 1]);
   const [currDate, setCurrDate] = useState(maxMonth);
@@ -365,9 +387,13 @@ function BlackoutPeriods({
           const periodDuration = (() => {
             // period.from might be in the previous week/month, hence we override it when isFirstDayOfWeek=true
             const fromDate = isFirstDayOfWeek
-              ? new Date(monthDate.setDate(Number(day)))
-              : new Date(period.from);
-            const toDate = new Date(period.to);
+              ? new Date(
+                  monthDate.getFullYear(),
+                  monthDate.getMonth(),
+                  Number(day),
+                )
+              : parseISO(period.from);
+            const toDate = parseISO(period.to);
             return differenceInCalendarDays(toDate, fromDate) + 1;
           })();
           // prevent period bar from overflowing beyond the week

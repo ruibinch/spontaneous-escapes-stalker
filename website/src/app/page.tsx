@@ -1,32 +1,16 @@
-import { excludeSilkairFlightsFromRouteAnalysis } from '@/common/exclude-silkair-flights';
 import { getStaticFileContent } from '@/common/get-static-file-content';
 import { PlaygroundContent } from '@/components/playground/content';
-import { Suspense } from 'react';
-import { RouteAnalysisEntry } from '..';
+import { SearchParamsContextProvider } from '@/contexts/search-params-context';
 
 export default function Playground() {
   const latestRedemptionAt = getStaticFileContent<string>({
     filename: '.latest-redemption-at',
     filetype: 'string',
   });
-  const routeAnalysisListFull = getStaticFileContent<RouteAnalysisEntry[]>({
-    filename: 'route-analysis.json',
-  });
-  const routeAnalysisListSiaOnly = excludeSilkairFlightsFromRouteAnalysis(
-    routeAnalysisListFull,
-  );
-
-  // TODO: refer to common server-side getMonthsList fn
-  const monthsList = routeAnalysisListFull[0].details.map(({ month }) => month);
 
   return (
-    <Suspense>
-      <PlaygroundContent
-        latestRedemptionAt={new Date(latestRedemptionAt)}
-        routeAnalysisListFull={routeAnalysisListFull}
-        routeAnalysisListSiaOnly={routeAnalysisListSiaOnly}
-        monthsList={monthsList}
-      />
-    </Suspense>
+    <SearchParamsContextProvider>
+      <PlaygroundContent latestRedemptionAt={new Date(latestRedemptionAt)} />
+    </SearchParamsContextProvider>
   );
 }

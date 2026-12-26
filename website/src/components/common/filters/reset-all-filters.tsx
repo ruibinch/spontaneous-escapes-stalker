@@ -1,13 +1,12 @@
+import { useSearchParams } from '@/hooks/use-search-params';
 import { Button, cn } from '@heroui/react';
 import { RefreshIcon } from '../../icons/refresh';
 import { TooltipOrPopover } from '../tooltip-or-popover';
 import { CommonStyles } from '../styles';
 
-export function ResetAllFiltersButton({
-  resetAllFilters,
-}: {
-  resetAllFilters: () => void;
-}) {
+export function ResetAllFiltersButton() {
+  const { resetAllFilters } = useSearchParams();
+
   return (
     <TooltipOrPopover content="Reset all filters" placement="bottom">
       <div
@@ -18,6 +17,7 @@ export function ResetAllFiltersButton({
         onClick={resetAllFilters}
       >
         <Button
+          aria-label="Reset all filters"
           size="sm"
           variant="light"
           isIconOnly

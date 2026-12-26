@@ -1,10 +1,9 @@
 import { trackEvent } from '@/analytics';
 import { XIcon } from '@/components/icons/x';
 import { useSearchParams } from '@/hooks/use-search-params';
-import { RedemptionEntry, RouteAnalysisEntry } from '@/index';
-import routeAnalysisFile from '@/static/route-analysis.json';
+import { RedemptionEntry } from '@/index';
+import archive from '@/static/archive.generated.json';
 import { cn } from '@heroui/react';
-import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import ReactSelect, {
   ClearIndicatorProps,
@@ -26,9 +25,7 @@ export interface AutocompleteSearchTermFilterProps {
 export function AutocompleteSearchTermFilter({
   redemptions,
 }: AutocompleteSearchTermFilterProps) {
-  const { searchParams, generateUrlWithUpdatedSearchParams } =
-    useSearchParams();
-  const router = useRouter();
+  const { searchParams, setSearchParam } = useSearchParams();
   const searchTerms = (searchParams.get('searchTerm')?.split(',') ?? []).map(
     (term) => ({
       label: term,
@@ -57,11 +54,7 @@ export function AutocompleteSearchTermFilter({
       });
     }
 
-    const url = generateUrlWithUpdatedSearchParams(
-      'searchTerm',
-      searchTermsString,
-    );
-    router.replace(url);
+    setSearchParam('searchTerm', searchTermsString);
   };
 
   useEffect(() => {
@@ -78,6 +71,7 @@ export function AutocompleteSearchTermFilter({
 
   return (
     <ReactSelect<SelectOption, true>
+      instanceId="redemption-search"
       ref={searchRef}
       options={searchOptionsList}
       isMulti
@@ -177,8 +171,7 @@ export function AutocompleteSearchTermFilter({
  * @param redemptions Optional list of redemptions to extract search terms from; if not specified, the full route analysis file is used.
  */
 function getSearchOptionsList(inputRedemptions: RedemptionEntry[] | undefined) {
-  const redemptions =
-    inputRedemptions ?? (routeAnalysisFile as RouteAnalysisEntry[]);
+  const redemptions = inputRedemptions ?? archive.routes;
 
   const citiesList = redemptions.reduce(
     (_citiesList: Set<string>, redemption) => {

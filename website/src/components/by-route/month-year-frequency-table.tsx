@@ -1,15 +1,15 @@
 import { getMonthsList } from '@/common/get-data-time-range';
+import { monthShortNameToNumMap } from '@/common/months-map';
+import { yyyymmToDate } from '@/common/yyyymm-to-date';
+import { useSearchParams } from '@/hooks/use-search-params';
+import { useWindowSize } from '@/hooks/use-window-size';
+import { FlightClass, RedemptionInfoSingle } from '@/index';
 import {
   MONTHS_WITH_MISSING_DATA,
   MONTHS_WITH_NO_REDEMPTION,
 } from '@/common/months-data-info';
-import { monthShortNameToNumMap } from '@/common/months-map';
-import { yyyymmToDate } from '@/common/yyyymm-to-date';
-import { useWindowSize } from '@/hooks/use-window-size';
-import { FlightClass, RedemptionInfoSingle } from '@/index';
 import { cn } from '@heroui/react';
 import { isAfter, isBefore } from 'date-fns';
-import { useSearchParams } from 'next/navigation';
 import { BREAKPOINTS } from '../common/breakpoints';
 import { YEAR_ALL } from '../common/filters/year-filter';
 import { FlightClassIndicator } from '../common/flight-class-indicator';
@@ -40,7 +40,7 @@ export function MonthYearFrequencyTable({
   data: RouteDetailDatum[];
 }) {
   const windowSize = useWindowSize();
-  const searchParams = useSearchParams();
+  const { searchParams } = useSearchParams();
   const year = searchParams.get('year') ?? YEAR_ALL;
   const tableData = makeMonthYearFrequencyData({
     data,

@@ -2,7 +2,6 @@ import { trackEvent } from '@/analytics';
 import { getMonthsList } from '@/common/get-data-time-range';
 import { useSearchParams } from '@/hooks/use-search-params';
 import { Input } from '@heroui/react';
-import { useRouter } from 'next/navigation';
 
 const monthsList = getMonthsList();
 
@@ -10,9 +9,7 @@ const formatMonthDisplay = (month: string) =>
   `${month.slice(0, 4)}-${month.slice(4, 6)}`;
 
 export function MonthRangeFilter() {
-  const { searchParams, generateUrlWithUpdatedSearchParams } =
-    useSearchParams();
-  const router = useRouter();
+  const { searchParams, setSearchParam } = useSearchParams();
   const startMonth = searchParams.get('startMonth') ?? monthsList[0];
   const endMonth =
     searchParams.get('endMonth') ?? monthsList[monthsList.length - 1];
@@ -23,24 +20,13 @@ export function MonthRangeFilter() {
   const handleValueChange = (value: string, field: 'start' | 'end') => {
     const valueInYyyymm = value.replace('-', '');
 
-    let startMonthUpd = startMonth;
-    let endMonthUpd = endMonth;
-    let newUrl;
-    if (field === 'start') {
-      startMonthUpd = valueInYyyymm;
-      newUrl = generateUrlWithUpdatedSearchParams('startMonth', startMonthUpd);
-    } else if (field === 'end') {
-      endMonthUpd = valueInYyyymm;
-      newUrl = generateUrlWithUpdatedSearchParams('endMonth', endMonthUpd);
-    }
-
-    const selectedMonthRange = [startMonthUpd, endMonthUpd];
+    const isStart = field === 'start';
+    setSearchParam(isStart ? 'startMonth' : 'endMonth', valueInYyyymm);
     trackEvent(['monthRangeFilter'], {
-      selectedMonthRange: selectedMonthRange.join('-'),
+      selectedMonthRange: isStart
+        ? `${valueInYyyymm}-${endMonth}`
+        : `${startMonth}-${valueInYyyymm}`,
     });
-    if (newUrl) {
-      router.replace(newUrl);
-    }
   };
 
   return (

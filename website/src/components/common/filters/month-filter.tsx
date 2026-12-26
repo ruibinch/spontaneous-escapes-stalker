@@ -2,7 +2,6 @@ import { trackEvent } from '@/analytics';
 import { monthNameToNumMap } from '@/common/months-map';
 import { useSearchParams } from '@/hooks/use-search-params';
 import { Select, SelectItem } from '@heroui/react';
-import { useRouter } from 'next/navigation';
 
 export const MONTH_ALL = 'All';
 
@@ -10,9 +9,7 @@ const monthsOptions = Object.keys(monthNameToNumMap);
 const monthsOptionsWithAll = [MONTH_ALL, ...monthsOptions] as const;
 
 export function MonthFilter() {
-  const { searchParams, generateUrlWithUpdatedSearchParams } =
-    useSearchParams();
-  const router = useRouter();
+  const { searchParams, setSearchParam } = useSearchParams();
   const month = searchParams.get('month') ?? MONTH_ALL;
 
   // Do some manual tweaking of the selected months list so that "All" option is correctly handled
@@ -48,8 +45,7 @@ export function MonthFilter() {
         const selectedMonths = tweakSelectedMonths(e.target.value);
         trackEvent(['monthFilter'], { selectedMonths });
 
-        const url = generateUrlWithUpdatedSearchParams('month', selectedMonths);
-        router.replace(url);
+        setSearchParam('month', selectedMonths);
       }}
     >
       {(option) => <SelectItem key={option.label}>{option.label}</SelectItem>}

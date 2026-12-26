@@ -211,7 +211,7 @@ export function generateRouteAnalysis({
 }
 
 // FlightClass.FIRST is excluded from the mapping as it is never released on SE
-const getFlightClassCode = (flightClass: FlightClass): FlightClassCode => {
+export const getFlightClassCode = (flightClass: FlightClass): FlightClassCode => {
   if (flightClass === FlightClass.ECONOMY) {
     return 'Y';
   }

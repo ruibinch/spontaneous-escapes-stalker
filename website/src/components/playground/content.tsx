@@ -1,7 +1,8 @@
 'use client';
+import { getMonthsList } from '@/common/get-data-time-range';
 import { yyyymmToDate } from '@/common/yyyymm-to-date';
-import { useSilkairRoutesToggleContext } from '@/contexts/silkair-routes-toggle-context';
-import { RouteAnalysisEntry } from '@/index';
+import { useRouteAnalysis } from '@/hooks/use-route-analysis';
+import { useSearchParams } from '@/hooks/use-search-params';
 import { Skeleton, cn } from '@heroui/react';
 import {
   ArcElement,
@@ -16,7 +17,6 @@ import {
   Tooltip,
 } from 'chart.js';
 import dynamic from 'next/dynamic';
-import { useSearchParams } from 'next/navigation';
 import { FLIGHT_CLASS_ALL } from '../common/filters/flight-class-filter';
 import { MONTH_ALL } from '../common/filters/month-filter';
 import { REGION_ALL } from '../common/filters/region-filter';
@@ -58,23 +58,16 @@ const DetailsTable = dynamic(
   },
 );
 
+const monthsList = getMonthsList();
+
 export function PlaygroundContent({
   latestRedemptionAt,
-  routeAnalysisListFull,
-  routeAnalysisListSiaOnly,
-  monthsList,
 }: {
   latestRedemptionAt: Date;
-  routeAnalysisListFull: RouteAnalysisEntry[];
-  routeAnalysisListSiaOnly: RouteAnalysisEntry[];
-  monthsList: string[];
 }) {
-  const { showSilkairRoutes } = useSilkairRoutesToggleContext();
-  const routeAnalysisList = showSilkairRoutes
-    ? routeAnalysisListFull
-    : routeAnalysisListSiaOnly;
+  const routeAnalysisList = useRouteAnalysis();
 
-  const searchParams = useSearchParams();
+  const { searchParams } = useSearchParams();
   const searchTerm = searchParams.get('searchTerm') ?? '';
   const flightClass = searchParams.get('flightClass') ?? FLIGHT_CLASS_ALL;
   const region = searchParams.get('region') ?? REGION_ALL;

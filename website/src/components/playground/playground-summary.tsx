@@ -41,22 +41,16 @@ export function PlaygroundSummary({
         header="Redemptions"
         content={numFilteredRedemptions}
         subcontent={`out of ${numRedemptions}`}
-        showSkeletonOnCard
-        skeletonCardClassName="h-12"
       />
       <SummaryEntryCard
         header="Routes"
         content={numFilteredRoutes}
         subcontent={`out of ${numRoutes}`}
-        showSkeletonOnCard
-        skeletonCardClassName="h-12"
       />
       <SummaryEntryCard
         header="Months"
         content={numFilteredMonths}
         subcontent={`out of ${numMonths}`}
-        showSkeletonOnCard
-        skeletonCardClassName="h-12"
       />
     </div>
   );

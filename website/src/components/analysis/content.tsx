@@ -1,5 +1,7 @@
 'use client';
-import { MonthSummaryAnalysisEntry, RouteAnalysisEntry } from '@/index';
+import { useRouteAnalysis } from '@/hooks/use-route-analysis';
+import { MonthSummaryAnalysisEntry } from '@/index';
+import summaries from '@/static/month-summary-analysis.json';
 import { Divider, cn } from '@heroui/react';
 import {
   ArcElement,
@@ -18,7 +20,6 @@ import { SilkairRoutesToggle } from '../common/silkair-routes-toggle';
 import { CommonStyles } from '../common/styles';
 import { BlackoutPct } from './blackout-pct';
 import { ComparisonWithRouteNetwork } from './comparison-with-route-network';
-import { useSilkairRoutesToggleContext } from '@/contexts/silkair-routes-toggle-context';
 
 ChartJS.register(
   CategoryScale,
@@ -32,19 +33,10 @@ ChartJS.register(
   Legend,
 );
 
-export function AnalysisContent({
-  monthSummaryAnalysisList,
-  routeAnalysisListFull,
-  routeAnalysisListSiaOnly,
-}: {
-  monthSummaryAnalysisList: MonthSummaryAnalysisEntry[];
-  routeAnalysisListFull: RouteAnalysisEntry[];
-  routeAnalysisListSiaOnly: RouteAnalysisEntry[];
-}) {
-  const { showSilkairRoutes } = useSilkairRoutesToggleContext();
-  const routeAnalysisList = showSilkairRoutes
-    ? routeAnalysisListFull
-    : routeAnalysisListSiaOnly;
+const monthSummaryAnalysisList = summaries as MonthSummaryAnalysisEntry[];
+
+export function AnalysisContent() {
+  const routeAnalysisList = useRouteAnalysis();
 
   return (
     <div>
