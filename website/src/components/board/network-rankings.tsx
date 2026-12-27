@@ -31,7 +31,7 @@ function FrequencyChanges({ routes, months, last, historyHref }: RankingProps) {
     return (
       <div>
         <div className="change-row">
-          <h3>{rising ? 'More frequent' : 'Less frequent'}</h3>
+          <h3>{rising ? 'Rising' : 'Falling'}</h3>
           <span>Earlier</span>
           <span>Later</span>
           <span>Change</span>
