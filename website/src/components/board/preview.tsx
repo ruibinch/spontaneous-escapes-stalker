@@ -87,7 +87,7 @@ function Intro({ board }: { board: Board }) {
         </span>
         {!!filters.months.length && (
           <span>
-            <Icon name="repeat" />
+            <Icon name="months" />
             {filters.months.map((m) => monthNumToShortNameMap[m]).join(', ')}
           </span>
         )}

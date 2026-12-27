@@ -11,7 +11,6 @@ import {
 import { cabins } from '@/common/board/route-pairs';
 import { monthNumToNameMap, monthNumToShortNameMap } from '@/common/months-map';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
-import { CalendarIcon } from '@/components/icons/calendar';
 import { ChevronDownIcon } from '@/components/icons/chevron-down';
 import { RefreshIcon } from '@/components/icons/refresh';
 import { useState } from 'react';
@@ -69,7 +68,7 @@ export function MultiSelect<T extends string>({
         aria-label={label + ', ' + summary}
         onClick={() => setDraft(selection)}
       >
-        {seasonal && <CalendarIcon />}
+        {seasonal && <Icon name="months" />}
         <span className="truncate">{summary}</span>
         <ChevronDownIcon />
       </button>

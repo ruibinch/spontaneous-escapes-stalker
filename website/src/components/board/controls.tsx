@@ -13,8 +13,8 @@ const paths = {
     'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   swap: 'M3 8h17l-4-4 M21 16H4l4 4',
-  repeat:
-    'm16 2 4 4-4 4M20 6H7a4 4 0 0 0-4 4v2m5 10-4-4 4-4M4 18h13a4 4 0 0 0 4-4v-2',
+  months:
+    'M2 5h2v2H2z M8 5h2v2H8z M14 5h2v2h-2z M20 5h2v2h-2z M2 11h2v2H2z M8 11h2v2H8z M14 11h2v2h-2z M20 11h2v2h-2z M2 17h2v2H2z M8 17h2v2H8z M14 17h2v2h-2z M20 17h2v2h-2z',
   seat: 'M6 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 9l3 7h9M2 11l3 8h10M8 7l2 6h8l3 6',
   sort: 'M3 6h18M3 12h12M3 18h6',
   plane: 'M2 20h20M3 14l16-5q4-1 2-3l-2-.4-5 1.6-6-4-2 .8 4 5-5 2-3-1-1 1Z',
