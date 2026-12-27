@@ -118,7 +118,7 @@ export function BoardPreview() {
           <Intro board={board} />
           {!months.length ? (
             <div className="panel empty" role="status">
-              <h2>No matching travel months</h2>
+              <h2>No records for this period</h2>
               <p>
                 There are no records for the selected months in this period.
               </p>

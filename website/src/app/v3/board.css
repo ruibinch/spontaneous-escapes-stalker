@@ -491,6 +491,7 @@ body:has(.board dialog[open]) {
   position: relative;
   flex: 1;
   min-width: 0;
+  container-type: inline-size;
 }
 .board .search-box {
   height: 44px;
@@ -504,6 +505,13 @@ body:has(.board dialog[open]) {
   color: var(--secondary);
   font-weight: 400;
   padding-right: 11px;
+}
+@container (max-width: 224px) {
+  .board .search-box:has(kbd) {
+    font-size: 12px;
+    gap: 6px;
+    padding-inline: 7px;
+  }
 }
 .board kbd {
   display: inline-block;

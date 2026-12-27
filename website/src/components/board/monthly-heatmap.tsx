@@ -28,17 +28,16 @@ export function MonthlyHeatmap({
 
   function row(direction: Direction, group: string[], blocked: boolean) {
     const values = seasonality[direction];
+    const route =
+      direction === 'outbound'
+        ? pair.from.code + ' to ' + pair.to.code
+        : pair.to.code + ' to ' + pair.from.code;
     return (
       <div key={direction} className={'heat-row ' + direction}>
         <FlightCodes pair={pair} direction={direction} />
         {group.map((m) => {
           const selected = filters.months.includes(m);
-          const label =
-            monthNumToNameMap[m] +
-            ', ' +
-            (direction === 'outbound'
-              ? pair.from.code + ' to ' + pair.to.code
-              : pair.to.code + ' to ' + pair.from.code);
+          const label = route + ' in ' + monthNumToNameMap[m];
           const { count, total } = values[Number(m) - 1];
           if (
             !total ||
@@ -87,7 +86,7 @@ export function MonthlyHeatmap({
             );
           const title =
             label +
-            ', ' +
+            ' – ' +
             impact.blocked +
             ' of ' +
             impact.days +
@@ -118,8 +117,8 @@ export function MonthlyHeatmap({
       </h2>
       <p>
         {showYears
-          ? 'Select a month to filter the history below. Only years with a recorded travel month count.'
-          : 'The percentage of dates when all listed flights were blocked.'}
+          ? 'Select a month below to view its history.'
+          : 'The percentage of travel dates blocked on every listed flight.'}
       </p>
       <div className="heatmap">
         {[calendarMonths.slice(0, 6), calendarMonths.slice(6)].map((group) => (
