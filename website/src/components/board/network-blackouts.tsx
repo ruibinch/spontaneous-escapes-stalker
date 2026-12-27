@@ -4,8 +4,9 @@ import {
   type InsightSelection,
   type RestrictedRedemption,
 } from '@/common/board/insights';
-import { monthLabel, periodLabel } from '@/common/board/periods';
+import { monthLabel } from '@/common/board/periods';
 import { jointReleases } from '@/common/board/route-pairs';
+import { monthNumToShortNameMap } from '@/common/months-map';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
 import { ChevronRightIcon } from '@/components/icons/chevron-right';
 import { useState } from 'react';
@@ -26,7 +27,13 @@ export function NetworkBlackouts({
     .filter(([start]) =>
       fullyBlocked.some(({ fare }) => fare.jointRelease === start),
     )
-    .map(periodLabel);
+    .map(([start, end]) => {
+      const first =
+        start.slice(0, 4) === end.slice(0, 4)
+          ? monthNumToShortNameMap[start.slice(4)]
+          : monthLabel(start);
+      return first + '-' + monthLabel(end);
+    });
   const bands = [
     { label: 'No days blocked', count: unblocked },
     {
@@ -76,8 +83,8 @@ export function NetworkBlackouts({
             <Hint label="Fully blocked months in 2-month promotions">
               {fullyBlocked.length}{' '}
               {fullyBlocked.length === 1 ? 'redemption' : 'redemptions'} had a
-              fully blocked month within a 2-month promotion period (
-              {periods.join(' or ')}).
+              fully blocked month within a 2-month promotion period{' '}
+              <span className="inline-block">({periods.join(', ')}).</span>
             </Hint>
           )}
         </p>
@@ -100,7 +107,13 @@ export function NetworkBlackouts({
       {restricted.length > 0 && (
         <div>
           <div className="section-title">
-            <h3>Over 80% of days blocked</h3>
+            <div className="flex items-center">
+              <h3>Paper redemptions</h3>
+              <Hint label="What are paper redemptions?">
+                Redemptions with more than 80% of the month’s travel dates
+                blocked.
+              </Hint>
+            </div>
             {restricted.length > 3 && (
               <button
                 className="text-link"
@@ -116,7 +129,7 @@ export function NetworkBlackouts({
         </div>
       )}
       {open && (
-        <Dialog title="Over 80% of days blocked" onClose={() => setOpen(false)}>
+        <Dialog title="Paper redemptions" onClose={() => setOpen(false)}>
           <div className="network-list">{restricted.map(row)}</div>
         </Dialog>
       )}

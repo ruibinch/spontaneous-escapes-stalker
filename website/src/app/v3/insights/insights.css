@@ -143,9 +143,13 @@
   gap: 4px;
   width: fit-content;
 }
-.board .network-blackouts [role='tooltip'] {
+.board .network-blackouts p [role='tooltip'] {
   right: 0;
   width: min(280px, 80vw);
+}
+.board .network-blackouts .section-title [role='tooltip'] {
+  left: 50%;
+  transform: translateX(-50%);
 }
 .board .blackout-band {
   margin-top: 12px;

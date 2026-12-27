@@ -75,8 +75,8 @@ function FrequencyChanges({ routes, months, last, historyHref }: RankingProps) {
     <section className="panel network-changes">
       <h2>Changes in route frequency</h2>
       <p>
-        Routes are shown when the number of months with redemptions rose or fell
-        by at least 3.
+        Routes qualify only when the number of redemption months changed with a
+        delta of at least 3.
       </p>
       <div className="comparison-periods">
         <span>
