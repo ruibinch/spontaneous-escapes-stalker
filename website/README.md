@@ -26,6 +26,22 @@ The list of redemptions is scraped from the live and archived versions of the Kr
 
 Use Node.js 22.15 or later in the 22.x series. From `website/`, run `npm ci` and `npm run dev`. Open [localhost:3000](http://localhost:3000). Browsing the archive requires no API credentials. Only the feedback endpoint needs the two server-side settings in `.env.sample`.
 
+## v3 preview
+
+Visit [the Board preview](http://localhost:3000/v3) after starting the development server. The existing site still opens at `/`. Monthly redemptions, Insights, Changelog and Feedback link to the existing pages during this phase.
+
+- Press `/` to search by city, country, IATA code or city pair. [SFO to SIN](http://localhost:3000/v3?route=SFOSIN) opens the same history as SIN to SFO. Singapore comes first where applicable. Other city pairs use alphabetical city order.
+- Explore and individual routes default to Post-COVID, from April 2022 through the latest recorded month. Reset returns to this period. Shared links can specify another period, including [the full archive](http://localhost:3000/v3?period=all).
+- Try [Last 24 months](http://localhost:3000/v3?period=24) on a desktop and a phone. The chart and monthly pills show the whole period when it fits. Otherwise, use the arrows or month selector to browse up to 12 months at a time. Route totals and rankings always cover all selected travel months.
+- [Beijing](http://localhost:3000/v3?route=SINBJS&period=24) groups PEK and PKX. Select a cabin or calendar month, then open a redemption to see the flight numbers and restrictions.
+- [Johannesburg in April 2024](http://localhost:3000/v3?route=SINJNB&period=202404-202404&cabin=Y) shows how a fully blocked month can belong to a promotion spanning two months.
+
+The preview defaults to flights with an SQ flight number. To see historical SilkAir redemptions, enable them in About the data, then choose Full archive. The preview keeps this choice and the filters in the URL, independent of the current site's saved settings.
+
+The functions in `src/common/board/` group the existing archive by city pair. Frequency counts a direction once per recorded travel month. Blackout impact counts each cabin and direction separately. A day is blocked only when every included flight is excluded. The percentages pool calendar dates across matching redemptions. Months without records stay out of the denominators.
+
+Board components live in `src/components/board/`. Theme variables, fonts, controls and responsive layout styles are scoped to the preview in `src/app/v3/`.
+
 ## How data reaches the site
 
 The existing monthly pipeline copies three inputs into `website/src/static/` before deployment.
