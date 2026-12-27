@@ -1,25 +1,25 @@
 import {
   routeName,
   type Network,
-  type InsightSelection,
   type RestrictedRedemption,
 } from '@/common/board/insights';
 import { monthLabel } from '@/common/board/periods';
-import { jointReleases } from '@/common/board/route-pairs';
+import { jointReleases, type RoutePair } from '@/common/board/route-pairs';
 import { monthNumToShortNameMap } from '@/common/months-map';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
 import { ChevronRightIcon } from '@/components/icons/chevron-right';
 import { useState } from 'react';
-import { Dialog, FlightCodes, Hint } from './controls';
+import { FlightCodes, Hint } from './controls';
+import { NetworkDialog } from './network-dialog';
 
 export function NetworkBlackouts({
   blackouts: { total, unblocked, restricted },
-  onSelect,
+  historyHref,
 }: {
   blackouts: Network['blackouts'];
-  onSelect: (selection: InsightSelection) => void;
+  historyHref: (pair: RoutePair) => string;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<'all' | RestrictedRedemption>();
   const fullyBlocked = restricted.filter(
     ({ fare }) => fare.jointRelease && !fare.blackouts.eligibleDays,
   );
@@ -43,33 +43,34 @@ export function NetworkBlackouts({
     { label: 'Over 80% blocked', count: restricted.length },
   ];
 
-  function row({ pair, direction, fare }: RestrictedRedemption) {
+  function entry({ pair, direction, fare }: RestrictedRedemption) {
     const { cabin, month, blackouts, jointRelease } = fare;
-    return (
-      <button
-        className="network-entry restricted-fare"
-        aria-haspopup="dialog"
-        key={pair.code + direction + month + cabin}
-        onClick={() => onSelect({ pair, month, cabin })}
-      >
-        <span>
-          <b>{routeName(pair)}</b>
-          <FlightCodes pair={pair} direction={direction} />
-        </span>
-        <span>
-          {monthLabel(month)}
-          <small>{flightClassCodeToName[cabin]}</small>
-        </span>
-        <span>
-          <b>
-            {blackouts.blockedDays.length}/{blackouts.days}
-          </b>
-          <small>days blocked</small>
-        </span>
-        <ChevronRightIcon width={15} />
-        {jointRelease && <small>2-month promotion period</small>}
-      </button>
-    );
+    return {
+      id: pair.code + direction + month + cabin,
+      pair,
+      month,
+      cabins: [cabin],
+      label: (
+        <>
+          <span>
+            <b>{routeName(pair)}</b>
+            <FlightCodes pair={pair} direction={direction} />
+          </span>
+          <span>
+            {monthLabel(month)}
+            <small>{flightClassCodeToName[cabin]}</small>
+          </span>
+          <span>
+            <b>
+              {blackouts.blockedDays.length}/{blackouts.days}
+            </b>
+            <small>days blocked</small>
+          </span>
+          <ChevronRightIcon width={15} />
+          {jointRelease && <small>2-month promotion period</small>}
+        </>
+      ),
+    };
   }
 
   return (
@@ -117,20 +118,35 @@ export function NetworkBlackouts({
               <button
                 className="text-link"
                 aria-haspopup="dialog"
-                onClick={() => setOpen(true)}
+                onClick={() => setOpen('all')}
               >
                 View all {restricted.length}
                 <ChevronRightIcon width={15} />
               </button>
             )}
           </div>
-          {restricted.slice(0, 3).map(row)}
+          {restricted.slice(0, 3).map((row) => {
+            const { id, label } = entry(row);
+            return (
+              <button
+                className="network-entry restricted-fare"
+                aria-haspopup="dialog"
+                key={id}
+                onClick={() => setOpen(row)}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       )}
       {open && (
-        <Dialog title="Paper redemptions" onClose={() => setOpen(false)}>
-          <div className="network-list">{restricted.map(row)}</div>
-        </Dialog>
+        <NetworkDialog
+          title="Paper redemptions"
+          entries={(open === 'all' ? restricted : [open]).map(entry)}
+          historyHref={historyHref}
+          onClose={() => setOpen(undefined)}
+        />
       )}
     </section>
   );

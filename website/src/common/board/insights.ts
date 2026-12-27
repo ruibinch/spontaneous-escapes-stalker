@@ -28,12 +28,6 @@ export interface NetworkRoute {
   oneWay: number;
 }
 
-export interface InsightSelection {
-  pair: RoutePair;
-  month: string;
-  cabin?: FlightClass;
-}
-
 export interface RestrictedRedemption {
   pair: RoutePair;
   direction: Direction;

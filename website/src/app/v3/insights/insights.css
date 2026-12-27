@@ -26,7 +26,8 @@
 .board .network-filters .field-label {
   white-space: nowrap;
 }
-.board .network .panel p {
+.board .network .panel > p,
+.board .network-blackouts > div > p {
   margin: 6px 0 18px;
 }
 .board .network-calendar,
@@ -137,7 +138,7 @@
 .board .network-blackouts > div:only-child {
   grid-column: 1/-1;
 }
-.board .network-blackouts p {
+.board .network-blackouts > div > p {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -175,11 +176,91 @@
   font-size: 13px;
   gap: 2px;
 }
-.board .network-list {
-  max-height: 62dvh;
+.board dialog:has(.network-browser:not([data-compact])) {
+  width: 890px;
+}
+.board .network-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: minmax(0, 1fr);
+  max-height: min(555px, 90dvh - 104px);
+  border-top: 1px solid var(--line);
+}
+.board .network-browser:has(.restricted-fare) {
+  grid-template-columns: 47% 53%;
+}
+.board .network-browser > div:first-child:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+.board .network-summary {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.board .network-summary svg {
+  margin-left: 8px;
+}
+.board .network-list,
+.board .network-detail {
+  position: relative;
   overflow: auto;
   overscroll-behavior: contain;
-  margin-top: 12px;
+}
+.board .network-list .network-entry:first-child {
+  border-top: 0;
+}
+.board .network-list .network-entry:not(.restricted-fare) {
+  padding: 8px 14px;
+}
+.board .network-list .network-entry[aria-selected='true'] {
+  color: var(--brand);
+  background: var(--soft);
+  box-shadow: inset 3px 0 var(--brand);
+}
+.board .network-list [aria-selected='true'] .flight-codes {
+  color: var(--brand);
+}
+.board .network-detail {
+  border-left: 1px solid var(--line);
+  padding: 14px 0 4px 22px;
+}
+.board .network-detail:focus-visible {
+  outline-offset: -3px;
+}
+.board .network-detail .fare-route {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.board .network-browser[data-compact] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.board .network-browser[data-compact] .network-detail {
+  padding: 0;
+  border: 0;
+}
+.board .network-detail .text-link {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  width: 100%;
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: 13px;
+  gap: 3px;
+}
+.board .network-detail small {
+  display: block;
+  margin-bottom: 6px;
 }
 .board .network-entry {
   display: flex;

@@ -9,24 +9,35 @@ import { BlackoutDates } from './blackout-dates';
 import { ComparisonRow } from './comparison-row';
 import { CabinBadge, Dialog, FlightCodes, Icon } from './controls';
 
-export function RedemptionDetails({
-  month,
-  stats,
-  historyHref,
-  onClose,
-}: {
+interface RedemptionProps {
   month: string;
   stats: PairStats;
   historyHref?: string;
-  onClose: () => void;
-}) {
+}
+
+export function RedemptionDetails({
+  onClose,
+  ...props
+}: RedemptionProps & { onClose: () => void }) {
+  return (
+    <Dialog title={monthLabel(props.month, true)} onClose={onClose}>
+      <RedemptionContent {...props} />
+    </Dialog>
+  );
+}
+
+export function RedemptionContent({
+  month,
+  stats,
+  historyHref,
+}: RedemptionProps) {
   const fares = directions.flatMap((d) =>
     stats[d].rows.filter((r) => r.month === month),
   );
   const joint = fares.find((r) => r.jointRelease)?.jointRelease;
   return (
-    <Dialog title={monthLabel(month, true)} onClose={onClose}>
-      <p className="flex items-center gap-2">
+    <>
+      <p className="fare-route flex items-center gap-2">
         {stats.pair.from.name} <Icon name="swap" /> {stats.pair.to.name}
       </p>
       {joint && (
@@ -74,7 +85,7 @@ export function RedemptionDetails({
           View route history <Icon name="arrow" />
         </Link>
       )}
-    </Dialog>
+    </>
   );
 }
 

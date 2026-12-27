@@ -11,24 +11,19 @@ import {
   directionOptions,
   getNetwork,
   type NetworkDirection,
-  type InsightSelection,
 } from '@/common/board/insights';
 import { getPeriodMonths, periodLabel } from '@/common/board/periods';
-import { getPairStats } from '@/common/board/redemption-stats';
 import type { RoutePair } from '@/common/board/route-pairs';
-import { useState } from 'react';
 import { Select } from './controls';
 import { CabinFilter, PeriodControl } from './filters';
 import { BoardHeader } from './header';
 import { NetworkBlackouts } from './network-blackouts';
 import { NetworkCalendar } from './network-calendar';
 import { NetworkRankings } from './network-rankings';
-import { RedemptionDetails } from './redemptions';
 import { recordedMonths, useArchive } from './use-board';
 
 export function NetworkInsights() {
   const { pairs, filters: shared, searchParams } = useArchive();
-  const [selected, setSelected] = useState<InsightSelection>();
   const requested = searchParams.get('direction');
   const direction =
     requested === 'from' || requested === 'to' ? requested : 'all';
@@ -107,13 +102,13 @@ export function NetworkInsights() {
               first={first}
               last={last}
               direction={direction}
-              onSelect={setSelected}
+              historyHref={historyHref}
             />
             {network.routes.length ? (
               <>
                 <NetworkBlackouts
                   blackouts={network.blackouts}
-                  onSelect={setSelected}
+                  historyHref={historyHref}
                 />
                 <NetworkRankings
                   routes={network.routes}
@@ -140,17 +135,6 @@ export function NetworkInsights() {
               Show full history
             </button>
           </div>
-        )}
-        {selected && (
-          <RedemptionDetails
-            month={selected.month}
-            stats={getPairStats(selected.pair, [selected.month], {
-              cabins: selected.cabin ? [selected.cabin] : cabins,
-              hideBlocked: false,
-            })}
-            historyHref={historyHref(selected.pair)}
-            onClose={() => setSelected(undefined)}
-          />
         )}
       </main>
     </div>

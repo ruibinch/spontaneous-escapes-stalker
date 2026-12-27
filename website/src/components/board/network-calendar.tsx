@@ -1,15 +1,16 @@
 import {
   routeName,
   type Network,
-  type InsightSelection,
   type NetworkDirection,
 } from '@/common/board/insights';
 import { calendarMonths, monthLabel } from '@/common/board/periods';
+import type { RoutePair } from '@/common/board/route-pairs';
 import { monthNumToNameMap, monthNumToShortNameMap } from '@/common/months-map';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
 import type { FlightClass } from '@/index';
 import { useState } from 'react';
-import { Dialog, FlightCodes, Icon } from './controls';
+import { FlightCodes, Icon } from './controls';
+import { NetworkDialog } from './network-dialog';
 import { calendarYears } from './use-board';
 
 function MonthlyAverages({ averages }: Pick<Network, 'averages'>) {
@@ -55,14 +56,14 @@ export function NetworkCalendar({
   first,
   last,
   direction,
-  onSelect,
+  historyHref,
 }: {
   network: Network;
   cabins: FlightClass[];
   first: string;
   last: string;
   direction: NetworkDirection;
-  onSelect: (selection: InsightSelection) => void;
+  historyHref: (pair: RoutePair) => string;
 }) {
   const [selected, setSelected] = useState('');
   const matches = byMonth
@@ -159,39 +160,40 @@ export function NetworkCalendar({
         </div>
       </section>
       <MonthlyAverages averages={averages} />
-      {matches && (
-        <Dialog
+      {!!matches?.length && (
+        <NetworkDialog
           title={monthLabel(selected, true)}
-          onClose={() => setSelected('')}
-        >
-          <p className="flex flex-wrap items-center gap-2">
-            {matches.length} route{matches.length === 1 ? '' : 's'}
-            <Icon name="seat" size={15} />
-            {cabins.map((cabin) => flightClassCodeToName[cabin]).join(', ') ||
-              'Any cabin'}
-          </p>
-          <div className="network-list">
-            {matches.map(({ pair, outbound, both }) => {
-              const leg =
-                direction === 'all' && both.has(selected)
-                  ? 'both'
-                  : direction === 'to' || !outbound.months.has(selected)
-                  ? 'inbound'
-                  : 'outbound';
-              return (
-                <button
-                  className="network-entry"
-                  key={pair.code}
-                  aria-haspopup="dialog"
-                  onClick={() => onSelect({ pair, month: selected })}
-                >
+          monthSummary={
+            <>
+              {matches.length} route{matches.length === 1 ? '' : 's'}
+              <Icon name="seat" size={15} />
+              {cabins.map((cabin) => flightClassCodeToName[cabin]).join(', ') ||
+                'Any cabin'}
+            </>
+          }
+          entries={matches.map(({ pair, outbound, both }) => {
+            const leg =
+              direction === 'all' && both.has(selected)
+                ? 'both'
+                : direction === 'to' || !outbound.months.has(selected)
+                ? 'inbound'
+                : 'outbound';
+            return {
+              id: pair.code,
+              pair,
+              month: selected,
+              cabins,
+              label: (
+                <>
                   <b>{routeName(pair)}</b>
                   <FlightCodes pair={pair} direction={leg} />
-                </button>
-              );
-            })}
-          </div>
-        </Dialog>
+                </>
+              ),
+            };
+          })}
+          historyHref={historyHref}
+          onClose={() => setSelected('')}
+        />
       )}
     </div>
   );
