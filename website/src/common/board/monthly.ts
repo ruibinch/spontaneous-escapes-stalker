@@ -69,7 +69,7 @@ export function getMonthlyRedemptions(
   const { route, country, regions } = filters;
   const selectedCabins = filters.cabins.length ? filters.cabins : cabins;
   const index = recordedMonths.indexOf(month);
-  const prior = recordedMonths.slice(Math.max(0, index - 12), index);
+  const prior = recordedMonths.slice(Math.max(0, index - 24), index);
   const counts: Record<string, number> = Object.fromEntries(
     recordedMonths.map((m) => [m, 0]),
   );
