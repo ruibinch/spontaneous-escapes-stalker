@@ -4,11 +4,12 @@ import {
   type InsightSelection,
   type RestrictedRedemption,
 } from '@/common/board/insights';
-import { monthLabel } from '@/common/board/periods';
+import { monthLabel, periodLabel } from '@/common/board/periods';
+import { jointReleases } from '@/common/board/route-pairs';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
 import { ChevronRightIcon } from '@/components/icons/chevron-right';
 import { useState } from 'react';
-import { Dialog, FlightCodes } from './controls';
+import { Dialog, FlightCodes, Hint } from './controls';
 
 export function NetworkBlackouts({
   blackouts: { total, unblocked, restricted },
@@ -18,9 +19,14 @@ export function NetworkBlackouts({
   onSelect: (selection: InsightSelection) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const joint = restricted.filter(
+  const fullyBlocked = restricted.filter(
     ({ fare }) => fare.jointRelease && !fare.blackouts.eligibleDays,
-  ).length;
+  );
+  const periods = jointReleases
+    .filter(([start]) =>
+      fullyBlocked.some(({ fare }) => fare.jointRelease === start),
+    )
+    .map(periodLabel);
   const bands = [
     { label: 'No days blocked', count: unblocked },
     {
@@ -46,7 +52,6 @@ export function NetworkBlackouts({
         <span>
           {monthLabel(month)}
           <small>{flightClassCodeToName[cabin]}</small>
-          {jointRelease && <small>Two-month promotion</small>}
         </span>
         <span>
           <b>
@@ -55,6 +60,7 @@ export function NetworkBlackouts({
           <small>days blocked</small>
         </span>
         <ChevronRightIcon width={15} />
+        {jointRelease && <small>2-month promotion period</small>}
       </button>
     );
   }
@@ -64,16 +70,15 @@ export function NetworkBlackouts({
       <div>
         <h2>Blackout dates</h2>
         <p>
-          Across {total.toLocaleString('en-US')} redemption
-          {total === 1 ? '' : 's'}, a date counts as blocked only if every
-          listed flight was blocked.
-          {joint > 0 && (
-            <>
-              {' '}
-              <b>{joint}</b>{' '}
-              {joint === 1 ? 'redemption had' : 'redemptions had'} a fully
-              blocked month within a two-month promotion.
-            </>
+          A date is considered blocked if every listed flight was blocked on
+          that date.
+          {fullyBlocked.length > 0 && (
+            <Hint label="Fully blocked months in 2-month promotions">
+              {fullyBlocked.length}{' '}
+              {fullyBlocked.length === 1 ? 'redemption' : 'redemptions'} had a
+              fully blocked month within a 2-month promotion period (
+              {periods.join(' or ')}).
+            </Hint>
           )}
         </p>
         {bands.map(({ label, count }) => {
