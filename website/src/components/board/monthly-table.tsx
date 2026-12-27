@@ -8,51 +8,7 @@ import {
 } from '@/common/board/route-pairs';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
 import { ChevronRightIcon } from '@/components/icons/chevron-right';
-import { InfoIcon } from '@/components/icons/info';
-import { useId, useState, type ReactNode } from 'react';
-import { CabinBadge, FlightCodes, Fraction } from './controls';
-
-function MonthlyHint({
-  label,
-  warning = false,
-  children,
-}: {
-  label: string;
-  warning?: boolean;
-  children: ReactNode;
-}) {
-  const id = useId();
-  const [open, setOpen] = useState(false);
-  return (
-    <span className="monthly-hint">
-      <button
-        className={warning ? 'blackout-warning' : 'prior-info'}
-        aria-label={label}
-        aria-describedby={id}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onClick={(e) => {
-          e.currentTarget.focus();
-          setOpen(true);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') setOpen(false);
-        }}
-      >
-        {warning ? (
-          <span aria-hidden="true">!</span>
-        ) : (
-          <InfoIcon width={15} height={15} aria-hidden="true" />
-        )}
-      </button>
-      <span role="tooltip" id={id} hidden={!open}>
-        {children}
-      </span>
-    </span>
-  );
-}
+import { CabinBadge, FlightCodes, Fraction, Hint } from './controls';
 
 export function PriorMonths({ count }: { count: number }) {
   return (
@@ -61,9 +17,9 @@ export function PriorMonths({ count }: { count: number }) {
         ? 'Prior ' + count + (count === 1 ? ' month' : ' months')
         : 'No prior months'}
       {count > 0 && (
-        <MonthlyHint label="How prior months are counted">
-          A month counts once if this cabin appeared in one or both directions.
-        </MonthlyHint>
+        <Hint label="How prior months are counted">
+          A month is counted if this cabin appeared in either direction.
+        </Hint>
       )}
     </span>
   );
@@ -96,15 +52,15 @@ function BlackoutWarning({
     percent +
     '%).' +
     (jointRelease
-      ? ' Part of a two-month promotion starting in ' +
+      ? ' Part of a 2-month promotion period starting in ' +
         monthLabel(jointRelease) +
         '.'
       : '');
   return (
-    <MonthlyHint warning label={'Blackout dates for ' + caption}>
+    <Hint warning label={'Blackout dates for ' + caption}>
       <b>{caption}</b>
       {detail}
-    </MonthlyHint>
+    </Hint>
   );
 }
 
