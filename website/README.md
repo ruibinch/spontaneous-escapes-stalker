@@ -28,7 +28,7 @@ Use Node.js 22.15 or later in the 22.x series. From `website/`, run `npm ci` and
 
 ## v3 preview
 
-Visit [Explore](http://localhost:3000/v3), [Monthly redemptions](http://localhost:3000/v3/month) or [Insights](http://localhost:3000/v3/insights) after starting the development server. The existing site still opens at `/`. Changelog and Feedback link to the existing pages during this phase.
+Visit [Explore](http://localhost:3000/v3), [Monthly redemptions](http://localhost:3000/v3/month) or [Insights](http://localhost:3000/v3/insights) after starting the development server. The existing site still opens at `/`. The five preview pages are statically generated and excluded from indexing.
 
 - Press `/` to search by city, country, IATA code or city pair. [SFO to SIN](http://localhost:3000/v3?route=SFOSIN) opens the same history as SIN to SFO. Singapore comes first where applicable. Other city pairs use alphabetical city order.
 - Explore and individual routes default to Post-COVID, from April 2022 through the latest recorded month. Reset returns to this period. Shared links can specify another period, including [the full archive](http://localhost:3000/v3?period=all).
@@ -42,12 +42,27 @@ Visit [Explore](http://localhost:3000/v3), [Monthly redemptions](http://localhos
 - Select a heatmap cell to see matching routes and open a route for flight details. Each city pair counts once a month. Monthly averages include recorded months with zero matches and skip gaps. One-way rankings count months when only one direction matched the cabin filter.
 - Open the list of redemptions with over 80% of dates blocked to check the individual flights. Two-month promotions are marked separately.
 - Changes in route frequency compares the final two consecutive 12-month periods in the selected range. All 24 calendar months must have records. Each list shows up to ten routes with a change of at least three months. Select a route to see the comparison period in Explore.
+- Open **About the data** to visit [Changelog](http://localhost:3000/v3/changelog) or [Feedback](http://localhost:3000/v3/feedback). The back link returns to the last analysis tab with its filters. A direct visit in a new tab defaults to Explore.
+- Try drafting feedback, following the back link to check a route and reopening Feedback. The message and optional email stay in memory until a successful submission or a page reload. Sending uses the existing `/api/feedback` endpoint.
 
 The preview defaults to flights with an SQ flight number. To see historical SilkAir redemptions, enable them in About the data, then choose Full archive. The preview keeps this choice and the filters in the URL, independent of the current site's saved settings.
 
 The functions in `src/common/board/` group the existing archive by city pair. Frequency counts a direction once per recorded travel month. Blackout impact counts each cabin and direction separately. A day is blocked only when every included flight is excluded. The percentages pool calendar dates across matching redemptions. Months without records stay out of the denominators.
 
 Board components live in `src/components/board/`. Theme variables, fonts, controls and responsive layout styles are scoped to the preview in `src/app/v3/`.
+
+### Preparing v3.0.0 for release
+
+1. Review the About text and add a dated entry to `src/docs/changelog.md` when the release date is known. Both versions read the same file. Use a `# 3.0.0 - YYYY-MM-DD` heading followed by one `- ` line per change.
+2. Switch the public routes together. Keep links to `/changelog` and `/feedback` working and map `/analysis` to Insights. Check existing route links in both directions, lowercase codes, airport aliases and `flightClass` filters. Preserve the explanations for missing months such as `/month/201709` and `/month/202101`. The preview month picker only offers recorded months.
+3. Remove the preview indexing restriction from the public pages. Verify direct loads, browser Back and Forward, theme switching and the static build. Check the feedback success and retry paths with a mocked endpoint before using a live inbox.
+4. Keep the previous deployment available for rollback. After a monthly update, compare the latest month with the same redemptions in Explore and Insights, then check origin transfer and CPU over a full billing cycle.
+
+Draft release notes for v3.0.0
+
+- See both directions of a route together and compare redemption months with blackout dates across years.
+- Browse a month's redemptions and see how often each route and cabin appeared in the previous 24 recorded months.
+- Explore seasonal patterns, one-way redemptions and changes in route frequency across the network.
 
 ## How data reaches the site
 

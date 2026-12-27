@@ -13,7 +13,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Dialog, Icon } from './controls';
 import { useBoardLinks } from './navigation';
-import { latestMonth, recordedMonths, type UpdateFilters } from './use-board';
+import type { UpdateFilters } from './use-board';
 
 export function BoardHeader({
   filters,
@@ -23,12 +23,14 @@ export function BoardHeader({
   update: UpdateFilters;
 }) {
   const { includeSilkAir } = filters;
-  const { href, current } = useBoardLinks(filters);
+  const { href, current, months } = useBoardLinks(filters);
+  const latestMonth = months[months.length - 1];
+  const supportQuery = includeSilkAir ? '?silk=1' : '';
   const [about, setAbout] = useState(false);
   const { isDarkTheme, setTheme } = useTheme();
   return (
     <header className="board-header">
-      <Link href="/v3" className="wordmark">
+      <Link href="/v3" className="wordmark" prefetch={false}>
         <Image
           src="/android-chrome-192x192.png"
           alt=""
@@ -103,10 +105,9 @@ export function BoardHeader({
         <Dialog title="About the data" onClose={() => setAbout(false)}>
           <div className="about">
             <p>
-              Explore {recordedMonths.length} months of Singapore Airlines
-              Spontaneous Escapes redemptions, from{' '}
-              {periodLabel(recordedMonths)}. We count each direction and cabin
-              separately in a travel month.
+              Explore {months.length} months of Singapore Airlines Spontaneous
+              Escapes redemptions, from {periodLabel(months)}. We count each
+              direction and cabin separately in a travel month.
             </p>
             <h3>Route frequency</h3>
             <p>
@@ -143,11 +144,19 @@ export function BoardHeader({
             </label>
             <p>Changing this setting resets the filters.</p>
             <footer>
-              <Link href="/changelog" prefetch={false}>
+              <Link
+                href={'/v3/changelog' + supportQuery}
+                prefetch={false}
+                onClick={() => setAbout(false)}
+              >
                 <BookOpenIcon />
                 Changelog
               </Link>
-              <Link href="/feedback" prefetch={false}>
+              <Link
+                href={'/v3/feedback' + supportQuery}
+                prefetch={false}
+                onClick={() => setAbout(false)}
+              >
                 <MessageCircleIcon />
                 Feedback
               </Link>
