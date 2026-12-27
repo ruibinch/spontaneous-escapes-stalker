@@ -5,6 +5,7 @@ import { monthNumToShortNameMap } from '@/common/months-map';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
 import Link from 'next/link';
 import { useState } from 'react';
+import { BlackoutDates } from './blackout-dates';
 import { ComparisonRow } from './comparison-row';
 import { CabinBadge, Dialog, FlightCodes, Icon } from './controls';
 
@@ -44,43 +45,21 @@ export function RedemptionDetails({
         return (
           <div key={d} className="fare-leg">
             <h3>
-              <i className={'marker ' + d} />
               <FlightCodes pair={stats.pair} direction={d} />
+              {!fares.length && <span className="ml-auto">-</span>}
             </h3>
-            {!fares.length && <span>-</span>}
-            {fares.map(({ cabin, milesRequired, flightNos, blackouts }) => (
-              <div key={cabin} className="fare">
-                <div className="flex items-center justify-between gap-2">
-                  <b data-cabin={cabin}>{flightClassCodeToName[cabin]}</b>
-                  <b>{milesRequired.toLocaleString('en-US')} miles</b>
+            {fares.map((fare) => (
+              <div key={fare.cabin} className="fare">
+                <div className="fare-heading">
+                  <b>
+                    <CabinBadge cabin={fare.cabin} />
+                    <span aria-hidden="true">
+                      {flightClassCodeToName[fare.cabin]}
+                    </span>
+                  </b>
+                  <b>{fare.milesRequired.toLocaleString('en-US')} miles</b>
                 </div>
-                <small>{flightNos.join(', ')}</small>
-                {!!blackouts.intervals.length && (
-                  <details>
-                    <summary>
-                      Blackout dates{' '}
-                      <span>
-                        {blackouts.blockedDays.length
-                          ? blackouts.blockedDays.length +
-                            ' of ' +
-                            blackouts.days +
-                            ' days blocked'
-                          : 'Selected flights only'}
-                      </span>
-                    </summary>
-                    {blackouts.intervals.map(
-                      ({ start, end, flightNos: excluded }, i) => (
-                        <p key={i}>
-                          {start}
-                          {start !== end ? ' to ' + end : ''}{' '}
-                          {monthNumToShortNameMap[month.slice(4)]}
-                          {excluded.length < flightNos.length &&
-                            ' (' + excluded.join(', ') + ')'}
-                        </p>
-                      ),
-                    )}
-                  </details>
-                )}
+                <BlackoutDates fare={fare} />
               </div>
             ))}
           </div>

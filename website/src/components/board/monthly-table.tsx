@@ -8,8 +8,66 @@ import {
 } from '@/common/board/route-pairs';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
 import { ChevronRightIcon } from '@/components/icons/chevron-right';
-import { useId, useState } from 'react';
+import { InfoIcon } from '@/components/icons/info';
+import { useId, useState, type ReactNode } from 'react';
 import { CabinBadge, FlightCodes, Fraction } from './controls';
+
+function MonthlyHint({
+  label,
+  warning = false,
+  children,
+}: {
+  label: string;
+  warning?: boolean;
+  children: ReactNode;
+}) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  return (
+    <span className="monthly-hint">
+      <button
+        className={warning ? 'blackout-warning' : 'prior-info'}
+        aria-label={label}
+        aria-describedby={id}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onClick={(e) => {
+          e.currentTarget.focus();
+          setOpen(true);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setOpen(false);
+        }}
+      >
+        {warning ? (
+          <span aria-hidden="true">!</span>
+        ) : (
+          <InfoIcon width={15} height={15} aria-hidden="true" />
+        )}
+      </button>
+      <span role="tooltip" id={id} hidden={!open}>
+        {children}
+      </span>
+    </span>
+  );
+}
+
+export function PriorMonths({ count }: { count: number }) {
+  return (
+    <span className="prior-months">
+      {count
+        ? 'Prior ' + count + (count === 1 ? ' month' : ' months')
+        : 'No prior months'}
+      {count > 0 && (
+        <MonthlyHint label="How prior months are counted">
+          A month counts once if this cabin appeared in one or both directions.
+        </MonthlyHint>
+      )}
+    </span>
+  );
+}
 
 function BlackoutWarning({
   fare,
@@ -20,8 +78,6 @@ function BlackoutWarning({
   pair: RoutePair;
   direction: Direction;
 }) {
-  const id = useId();
-  const [open, setOpen] = useState(false);
   const { blackouts, jointRelease, cabin } = fare;
   const { blockedDays, days } = blackouts;
   const blocked = blockedDays.length;
@@ -45,30 +101,10 @@ function BlackoutWarning({
         '.'
       : '');
   return (
-    <span className="blackout-note">
-      <button
-        className="blackout-warning"
-        aria-label={'Blackout dates for ' + caption}
-        aria-describedby={id}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onClick={(e) => {
-          e.currentTarget.focus();
-          setOpen(true);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') setOpen(false);
-        }}
-      >
-        <span aria-hidden="true">!</span>
-      </button>
-      <span role="tooltip" id={id} hidden={!open}>
-        <b>{caption}</b>
-        {detail}
-      </span>
-    </span>
+    <MonthlyHint warning label={'Blackout dates for ' + caption}>
+      <b>{caption}</b>
+      {detail}
+    </MonthlyHint>
   );
 }
 
@@ -173,9 +209,7 @@ export function MonthlyTable({
                 <span>To SIN</span>
               </>
             )}
-            <span>
-              Prior {priorMonths || ''} month{priorMonths === 1 ? '' : 's'}
-            </span>
+            <PriorMonths count={priorMonths} />
             <span>Last seen</span>
           </div>
           {entries.map((row) => (

@@ -21,7 +21,7 @@ import { Icon, Select } from './controls';
 import { RegionAndCabinFilters } from './filters';
 import { BoardHeader } from './header';
 import { MonthPicker } from './month-picker';
-import { MonthlyTable } from './monthly-table';
+import { MonthlyTable, PriorMonths } from './monthly-table';
 import { MonthlyTrend } from './monthly-trend';
 import { RedemptionDetails } from './redemptions';
 import { Search } from './search';
@@ -120,13 +120,7 @@ export function MonthlyRedemptions() {
         {rows.length ? (
           <>
             <div className="month-order">
-              <p>
-                {!priorMonths
-                  ? 'This is the first recorded month.'
-                  : sort === 'both'
-                  ? 'Routes with redemptions in both directions in the same cabin appear first.'
-                  : 'Each prior month counts once if the same cabin was listed in either direction.'}
-              </p>
+              <PriorMonths count={priorMonths} />
               <Select
                 label="Sort monthly redemptions"
                 value={sort}
