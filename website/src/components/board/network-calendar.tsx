@@ -21,7 +21,7 @@ function MonthlyAverages({ averages }: Pick<Network, 'averages'>) {
       <h2>{repeated ? 'Average routes by month' : 'Months by route count'}</h2>
       <p>
         {repeated
-          ? 'Years with no records for that month are skipped.'
+          ? 'Years with no records for that month are not considered.'
           : 'Months ranked by the number of routes with redemptions.'}
       </p>
       <ol
