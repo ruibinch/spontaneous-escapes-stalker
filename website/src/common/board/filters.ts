@@ -79,19 +79,24 @@ export function getFilters(
   };
 }
 
-export function getFilterQuery(filters: BoardFilters) {
+export function getSharedParams(filters: BoardFilters) {
   const params = new URLSearchParams();
   if (filters.route) params.set('route', filters.route);
   if (filters.country) params.set('country', filters.country);
   if (filters.regions.length) params.set('region', filters.regions.join(','));
   if (filters.cabins.length) params.set('cabin', filters.cabins.join(''));
+  if (filters.includeSilkAir) params.set('silk', '1');
+  return params;
+}
+
+export function getFilterQuery(filters: BoardFilters) {
+  const params = getSharedParams(filters);
   if (filters.period !== defaultFilters.period)
     params.set('period', filters.period);
   if (filters.months.length) params.set('months', filters.months.join(','));
   if (filters.window) params.set('window', String(filters.window));
   if (filters.both) params.set('both', '1');
   if (filters.hideBlocked) params.set('exclude', '80');
-  if (filters.includeSilkAir) params.set('silk', '1');
   if (filters.sort !== defaultFilters.sort) params.set('sort', filters.sort);
   const query = params.toString();
   return query ? '?' + query : '';

@@ -1,0 +1,525 @@
+.board .monthly {
+  width: min(1234px, 92%);
+  margin: auto;
+  padding: 30px 0 60px;
+}
+.board .monthly-intro,
+.board .month-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.board .monthly-intro p {
+  margin-top: 7px;
+  font-size: 15px;
+}
+.board .month-picker {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--control);
+}
+.board .month-picker > button {
+  min-width: 42px;
+  min-height: 40px;
+  color: var(--brand);
+  border-radius: var(--control);
+}
+.board .month-picker > button:hover:enabled,
+.board :is(.year-picker, .month-grid) button:hover:enabled {
+  background: var(--hover);
+}
+.board .month-picker .choose-month {
+  min-width: 164px;
+  border-inline: 1px solid var(--line);
+  border-radius: 0;
+  flex: 1;
+  font-weight: 600;
+}
+.board .year-picker,
+.board .month-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.board .year-picker {
+  grid-template-columns: repeat(6, 1fr);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+}
+.board :is(.year-picker, .month-grid) button {
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 42px;
+  border-radius: var(--control);
+}
+.board .month-grid button:enabled {
+  border: 1px solid var(--edge);
+}
+.board :is(.year-picker, .month-grid) button[aria-pressed='true']:enabled {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.board .monthly-filters {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  padding: 18px 0;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.board .monthly-filters > div {
+  min-width: 0;
+  width: 180px;
+}
+.board .monthly-filters > div:first-child {
+  width: 335px;
+}
+.board .monthly-filters .search-box {
+  background: var(--surface);
+  height: 42px;
+  font-size: 14px;
+}
+.board .monthly-filters .text-link {
+  margin-left: auto;
+  min-height: 42px;
+  font-size: 13px;
+}
+.board .monthly-trend {
+  padding: 13px 18px;
+}
+.board .monthly-trend summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.board .monthly-trend summary::-webkit-details-marker {
+  display: none;
+}
+.board .monthly-trend[open] summary svg {
+  transform: rotate(180deg);
+}
+.board .trend-reading {
+  margin-left: auto;
+  color: var(--secondary);
+  font-size: 13px;
+  letter-spacing: normal;
+  text-align: right;
+  font-weight: 400;
+}
+.board .trend-reading b {
+  margin-left: 12px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.board .trend-plot {
+  position: relative;
+  height: 72px;
+  margin: 15px 14px 32px 34px;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(var(--line), var(--line)) center/100% 1px
+    no-repeat;
+  cursor: crosshair;
+  font-size: 11px;
+  color: var(--secondary);
+}
+.board .trend-plot > * {
+  position: absolute;
+  pointer-events: none;
+}
+.board .trend-top,
+.board .trend-zero {
+  right: calc(100% + 9px);
+  transform: translateY(-50%);
+}
+.board .trend-zero {
+  top: 100%;
+}
+.board .trend-plot svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--outbound);
+  overflow: visible;
+}
+.board .trend-gap {
+  top: 50%;
+  border-top: 1px dashed var(--secondary);
+  opacity: 0.55;
+}
+.board .trend-marker {
+  inset-block: 0;
+  width: 1px;
+  background: var(--outbound);
+  color: var(--brand);
+}
+.board .trend-marker + .trend-marker {
+  background: var(--secondary);
+  color: var(--secondary);
+}
+.board .trend-marker i {
+  position: absolute;
+  transform: translate(-45%, -50%);
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--surface);
+  border-radius: 50%;
+  background: currentColor;
+}
+.board .trend-year {
+  top: calc(100% + 5px);
+  transform: translateX(-50%);
+}
+.board #trend-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 23px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.board #trend-notes b {
+  font-weight: 550;
+  color: var(--ink);
+  margin-left: 3px;
+}
+.board #trend-notes span::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 16px;
+  border-top: 1px dashed;
+  margin-right: 6px;
+}
+.board .month-order {
+  margin: 15px 0 13px;
+}
+.board .month-order select {
+  font-size: 13px;
+  min-height: 38px;
+}
+.board .month-table {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.board .monthly-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.55fr 1.15fr repeat(4, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 17px;
+  min-height: 53px;
+  font-size: 14px;
+}
+.board .monthly-head {
+  background: var(--tint);
+  color: var(--secondary);
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-weight: 550;
+  font-size: 13px;
+  min-height: 46px;
+}
+.board .monthly-row + .monthly-row {
+  border-top: 1px solid var(--line);
+}
+.board .monthly-row:last-child {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.board .monthly-row:not(.monthly-head):hover {
+  background: var(--hover);
+}
+.board .monthly-destination {
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+.board .monthly-destination::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.board .monthly-destination:focus-visible {
+  outline: none;
+}
+.board .monthly-destination:focus-visible::after {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+.board .monthly-destination .iata {
+  font-size: 11px;
+}
+.board .monthly-row b,
+.board .monthly-price {
+  font-weight: 600;
+}
+.board .monthly-cabin,
+.board .monthly-price {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.board .monthly-cabin,
+.board .monthly-row > svg,
+.board .monthly-last {
+  color: var(--secondary);
+}
+.board .monthly-last {
+  font-size: 13px;
+}
+.board .monthly-last b {
+  color: var(--brand);
+}
+.board .monthly-fare {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  color: var(--secondary);
+}
+.board .monthly-price {
+  color: var(--ink);
+  gap: 3px;
+  white-space: nowrap;
+}
+.board .monthly-fare .flight-codes {
+  font-size: 12px;
+  color: var(--brand);
+}
+.board .monthly-fare.inbound .flight-codes {
+  color: var(--inbound-ink);
+}
+.board .blackout-note {
+  position: relative;
+}
+.board .blackout-warning {
+  min-width: 26px;
+  min-height: 26px;
+  color: var(--warning);
+}
+.board .blackout-warning > span:first-child {
+  border: 1px solid;
+  border-radius: 50%;
+  width: 17px;
+  line-height: 15px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.board .blackout-note [role='tooltip'] {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  width: 235px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--control);
+  box-shadow: 0 5px 14px #0c182d30;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  z-index: 1;
+}
+.board .blackout-note b {
+  display: block;
+}
+.board .view-history {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+@media (min-width: 801px) {
+  .board .month-table:not(.other-routes) .flight-codes,
+  .board .monthly-last > span,
+  .board .monthly-frequency > span:last-child {
+    display: none;
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .board .monthly-row {
+    grid-template-columns: 1.25fr 1fr 1fr 1fr 0.85fr 0.84fr 14px;
+    gap: 7px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .board .monthly-destination {
+    gap: 5px;
+  }
+  .board .monthly-destination .iata {
+    padding-inline: 4px;
+  }
+  .board .monthly-cabin,
+  .board .monthly-last {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .board .monthly {
+    width: 93%;
+    padding-top: 20px;
+  }
+  .board .monthly-intro {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .board .monthly-intro p {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .board .monthly-filters {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 12px;
+    padding: 18px 0 12px;
+    margin-bottom: 12px;
+  }
+  .board .monthly-filters > div,
+  .board .monthly-filters > div:first-child {
+    width: auto;
+  }
+  .board .monthly-filters > div:first-child,
+  .board .monthly-filters > div:last-of-type:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .board .monthly-filters .text-link {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    min-height: 34px;
+  }
+  .board .monthly-filters .board-input,
+  .board .monthly-filters .search-box {
+    font-size: 13px;
+    height: 39px;
+    min-height: 39px;
+  }
+  .board .monthly-trend {
+    padding: 10px 12px;
+  }
+  .board .monthly-trend summary {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .board .trend-reading {
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .board .trend-reading b {
+    display: block;
+    margin: 0;
+  }
+  .board .trend-plot {
+    margin: 12px 10px 28px 26px;
+    height: 62px;
+    font-size: 10px;
+  }
+  .board .trend-year[data-minor] {
+    display: none;
+  }
+  .board #trend-notes {
+    font-size: 11px;
+  }
+  .board .month-order {
+    gap: 9px;
+    margin: 10px 0;
+  }
+  .board .month-order p {
+    font-size: 11.5px;
+  }
+  .board .month-order .board-select select {
+    max-width: 154px;
+    padding-left: 9px;
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .board .month-order .board-select svg:first-child {
+    display: none;
+  }
+  .board .month-order .board-select {
+    flex: none;
+  }
+  .board .monthly-head {
+    display: none;
+  }
+  .board .monthly-head + .monthly-row {
+    border-top: 0;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+  }
+  .board .monthly-row:not(.monthly-head) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 14px;
+    gap: 6px 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .board .monthly-destination {
+    gap: 6px;
+  }
+  .board .monthly-cabin {
+    flex-direction: row-reverse;
+    font-size: 13px;
+  }
+  .board .monthly-row > svg {
+    grid-area: 1/3/4;
+  }
+  .board .monthly-fare {
+    align-self: start;
+  }
+  .board .monthly-fare.inbound {
+    justify-items: end;
+  }
+  .board .monthly-last,
+  .board .monthly-frequency {
+    text-align: right;
+    font-size: 12px;
+  }
+  .board .monthly-frequency {
+    text-align: left;
+    color: var(--secondary);
+  }
+  .board .monthly-frequency .fraction {
+    color: var(--ink);
+  }
+  .board .monthly-fare.inbound [role='tooltip'] {
+    right: 0;
+  }
+  .board .monthly-fare.outbound [role='tooltip'] {
+    left: -80px;
+  }
+}
+@media (max-width: 540px) {
+  .board .year-picker {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .board .monthly .dialog-actions small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 415px) {
+  .board .monthly-destination .iata {
+    display: none;
+  }
+  .board .monthly-cabin,
+  .board .monthly-last,
+  .board .monthly-frequency {
+    font-size: 11.5px;
+  }
+  .board .monthly-row:not(.monthly-head) {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .board .monthly-price {
+    font-size: 13px;
+  }
+}

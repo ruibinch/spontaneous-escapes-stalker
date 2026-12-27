@@ -47,7 +47,13 @@ function getResults(pairs: RoutePair[], term: string, other: boolean) {
   return results.sort((a, b) => rank(a) - rank(b));
 }
 
-export function Search({ board }: { board: Board }) {
+export function Search({
+  board,
+  title = 'Find route history',
+}: {
+  board: Pick<Board, 'pair' | 'pairs' | 'filters' | 'update'>;
+  title?: string;
+}) {
   const { pair, filters, update, pairs } = board;
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
@@ -124,7 +130,7 @@ export function Search({ board }: { board: Board }) {
         </button>
       )}
       {open && (
-        <Dialog title="Find route history" onClose={close}>
+        <Dialog title={title} onClose={close}>
           <input
             className="board-input"
             data-focus

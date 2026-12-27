@@ -13,11 +13,18 @@ import { useEffect, useMemo } from 'react';
 
 const routes = decodeRoutes(archive);
 export const recordedMonths = Object.keys(archive.months);
+export const latestMonth = recordedMonths[recordedMonths.length - 1];
+const firstYear = +recordedMonths[0].slice(0, 4);
+const latestYear = +latestMonth.slice(0, 4);
+export const calendarYears = Array.from(
+  { length: latestYear - firstYear + 1 },
+  (_, i) => String(firstYear + i),
+);
 export const regions = Array.from(new Set(routes.map((r) => r.region))).sort();
 
 export type UpdateFilters = (changes: Partial<BoardFilters>) => void;
 
-export function useBoard() {
+export function useArchive() {
   const { searchParams } = useSearchParams();
   const includeSilkAir = searchParams.get('silk') === '1';
   const pairs = useMemo(
@@ -26,12 +33,6 @@ export function useBoard() {
   );
   const filters = getFilters(searchParams, pairs, regions);
   const pair = pairs.find((p) => p.code === filters.route);
-  const period = getPeriodMonths(recordedMonths, filters.period);
-  const months = period.filter(
-    (m) => !filters.months.length || filters.months.includes(m.slice(4)),
-  );
-  const windows = getMonthWindows(months);
-  const index = windows[filters.window] ? filters.window : 0;
 
   useEffect(() => {
     if (filters.route && searchParams.get('route') !== filters.route) {
@@ -40,6 +41,18 @@ export function useBoard() {
       window.history.replaceState(null, '', url);
     }
   }, [filters.route, searchParams]);
+
+  return { pairs, pair, filters, searchParams };
+}
+
+export function useBoard() {
+  const { pairs, pair, filters } = useArchive();
+  const period = getPeriodMonths(recordedMonths, filters.period);
+  const months = period.filter(
+    (m) => !filters.months.length || filters.months.includes(m.slice(4)),
+  );
+  const windows = getMonthWindows(months);
+  const index = windows[filters.window] ? filters.window : 0;
 
   const update = (
     changes: Partial<BoardFilters>,
@@ -69,7 +82,8 @@ export function useBoard() {
     update,
     showFullHistory: (changes: Partial<BoardFilters> = {}) =>
       update({ ...changes, period: 'all', months: [] }, 'push'),
-    reset: () => update({ ...defaultFilters, includeSilkAir }),
+    reset: () =>
+      update({ ...defaultFilters, includeSilkAir: filters.includeSilkAir }),
   };
 }
 

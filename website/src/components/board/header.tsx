@@ -1,4 +1,8 @@
-import { defaultFilters } from '@/common/board/filters';
+import {
+  defaultFilters,
+  getSharedParams,
+  type BoardFilters,
+} from '@/common/board/filters';
 import { monthLabel, periodLabel } from '@/common/board/periods';
 import { useTheme } from '@/components/common/use-theme';
 import { BookOpenIcon } from '@/components/icons/book-open';
@@ -12,17 +16,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Dialog, Icon } from './controls';
-import { recordedMonths, type UpdateFilters } from './use-board';
-
-const latest = recordedMonths[recordedMonths.length - 1];
+import { latestMonth, recordedMonths, type UpdateFilters } from './use-board';
 
 export function BoardHeader({
-  includeSilkAir,
+  filters,
   update,
+  monthly = false,
 }: {
-  includeSilkAir: boolean;
+  filters: BoardFilters;
   update: UpdateFilters;
+  monthly?: boolean;
 }) {
+  const { includeSilkAir } = filters;
+  const shared = getSharedParams(filters).toString();
+  const query = shared ? '?' + shared : '';
   const [about, setAbout] = useState(false);
   const { isDarkTheme, setTheme } = useTheme();
   return (
@@ -45,11 +52,19 @@ export function BoardHeader({
         </span>
       </Link>
       <nav aria-label="Main">
-        <Link href="/v3" aria-current="page">
+        <Link
+          href={'/v3' + (monthly ? query : '')}
+          prefetch={false}
+          aria-current={monthly ? undefined : 'page'}
+        >
           <Icon name="chart" />
           Explore
         </Link>
-        <Link href="/month" prefetch={false}>
+        <Link
+          href={'/v3/month' + query}
+          prefetch={false}
+          aria-current={monthly ? 'page' : undefined}
+        >
           <CalendarIcon />
           Monthly redemptions
         </Link>
@@ -60,14 +75,14 @@ export function BoardHeader({
       </nav>
       <div className="header-actions">
         <Link
-          href={'/month/' + latest}
+          href={'/v3/month?month=' + latestMonth}
           prefetch={false}
           className="latest"
-          aria-label={monthLabel(latest) + ' redemptions'}
+          aria-label={monthLabel(latestMonth) + ' redemptions'}
         >
           <CalendarIcon />
           <span>
-            {monthLabel(latest)}
+            {monthLabel(latestMonth)}
             <span> redemptions</span>
           </span>
           <Icon name="arrow" />
