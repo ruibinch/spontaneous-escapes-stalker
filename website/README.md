@@ -36,7 +36,7 @@ Visit [Explore](http://localhost:3000/v3) or [Monthly redemptions](http://localh
 - [Beijing](http://localhost:3000/v3?route=SINBJS&period=24) groups PEK and PKX. Select a cabin or calendar month, then open a redemption to see the flight numbers and restrictions.
 - [Johannesburg in April 2024](http://localhost:3000/v3?route=SINJNB&period=202404-202404&cabin=Y) shows how a fully blocked month can belong to a promotion spanning two months.
 - Monthly redemptions opens on the latest recorded month. Use the month picker, arrows or trend chart to change months. The chart counts each direction and cabin separately and leaves gaps for months without records.
-- Rarest first ranks each route and cabin by appearances in the previous 12 recorded months, counting a month once if either direction appeared. Ties favour first listings, then the oldest previous appearance. Last seen looks back through the full archive.
+- Rarest first ranks each route and cabin by appearances in the previous 24 recorded months, counting a month once if either direction appeared. Ties favour first listings, then the oldest previous appearance. Last seen looks back through the full archive.
 - Open [April 2024](http://localhost:3000/v3/month?month=202404&route=SINJNB) and hover over, focus or tap a warning to see how many dates were blocked. Select a row for flight details and a link to the route history.
 
 The preview defaults to flights with an SQ flight number. To see historical SilkAir redemptions, enable them in About the data, then choose Full archive. The preview keeps this choice and the filters in the URL, independent of the current site's saved settings.
