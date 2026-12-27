@@ -171,7 +171,7 @@ function RedemptionRow({
       <span className="monthly-last">
         {lastSeen ? (
           <>
-            <span>Previous </span>
+            <span>Last seen in </span>
             {monthLabel(lastSeen)}
           </>
         ) : (

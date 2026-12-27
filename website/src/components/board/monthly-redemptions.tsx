@@ -143,7 +143,7 @@ export function MonthlyRedemptions() {
               Clear filters
             </button>
             <Link className="text-link" href={historyHref()} prefetch={false}>
-              View history
+              View route history
             </Link>
           </div>
         )}
