@@ -89,7 +89,7 @@ export function MonthlyRedemptions() {
 
   return (
     <div className="board">
-      <BoardHeader monthly filters={filters} update={update} />
+      <BoardHeader filters={filters} update={update} />
       <main className="monthly">
         <div className="monthly-intro">
           <div>

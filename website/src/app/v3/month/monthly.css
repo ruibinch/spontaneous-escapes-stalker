@@ -350,13 +350,6 @@
 .board .monthly-hint b {
   display: block;
 }
-.board .view-history {
-  margin-top: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
 @media (min-width: 801px) {
   .board .month-order {
     justify-content: flex-end;

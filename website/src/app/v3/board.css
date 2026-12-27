@@ -156,6 +156,13 @@
   border-radius: var(--control);
   padding: 0 16px;
 }
+.board .view-history {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
 .board .primary:not(:disabled):hover {
   color: var(--on-brand);
   filter: brightness(1.15);

@@ -237,6 +237,26 @@ export function PeriodControl({
   );
 }
 
+export function CabinFilter({
+  filters,
+  update,
+}: {
+  filters: BoardFilters;
+  update: UpdateFilters;
+}) {
+  return (
+    <MultiSelect
+      label="Cabin"
+      plural="cabins"
+      all="Any cabin"
+      options={cabins}
+      names={flightClassCodeToName}
+      selection={filters.cabins}
+      onChange={(cabins) => update({ cabins })}
+    />
+  );
+}
+
 export function RegionAndCabinFilters({
   filters,
   update,
@@ -257,15 +277,7 @@ export function RegionAndCabinFilters({
           onChange={(regions) => update({ regions })}
         />
       )}
-      <MultiSelect
-        label="Cabin"
-        plural="cabins"
-        all="Any cabin"
-        options={cabins}
-        names={flightClassCodeToName}
-        selection={filters.cabins}
-        onChange={(cabins) => update({ cabins })}
-      />
+      <CabinFilter filters={filters} update={update} />
     </>
   );
 }
