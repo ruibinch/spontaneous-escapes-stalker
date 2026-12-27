@@ -88,10 +88,15 @@ export function MonthlyTrend({
         onPointerMove={(e) => {
           if (e.pointerType === 'mouse') setPreview(point(e));
         }}
-        onPointerLeave={() => setPreview('')}
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'mouse') setPreview('');
+        }}
+        onBlur={() => setPreview('')}
         onClick={(e) => {
           const value = point(e);
-          if (recordedMonths.includes(value)) onChange(value);
+          if (!recordedMonths.includes(value)) return setPreview(value);
+          setPreview('');
+          onChange(value);
         }}
         onKeyDown={(e) => {
           const last = recordedMonths.length - 1;
@@ -181,12 +186,8 @@ export function MonthlyTrend({
           </span>
         ))}
       </div>
-      <div id="trend-notes">
-        {notes.map(({ label, reason }) => (
-          <span key={label}>
-            {label} <b>{reason}</b>
-          </span>
-        ))}
+      <div id="trend-notes" hidden>
+        {notes.map(({ label, reason }) => label + ', ' + reason).join('. ')}
       </div>
     </details>
   );

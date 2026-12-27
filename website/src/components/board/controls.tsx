@@ -1,9 +1,10 @@
 import type { Direction, RoutePair } from '@/common/board/route-pairs';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
 import { ChevronDownIcon } from '@/components/icons/chevron-down';
+import { InfoIcon } from '@/components/icons/info';
 import { XIcon } from '@/components/icons/x';
 import type { FlightClass } from '@/index';
-import { type ReactNode, useEffect, useId, useRef } from 'react';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 
 const paths = {
   chart: 'M3 20h18 M5 16V9m7 7V4m7 12v-5',
@@ -41,6 +42,48 @@ export function Icon({
     >
       <path d={paths[name]} />
     </svg>
+  );
+}
+
+export function Hint({
+  label,
+  warning = false,
+  children,
+}: {
+  label: string;
+  warning?: boolean;
+  children: ReactNode;
+}) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  return (
+    <span className="hint">
+      <button
+        className={warning ? 'blackout-warning' : undefined}
+        aria-label={label}
+        aria-describedby={id}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onClick={(e) => {
+          e.currentTarget.focus();
+          setOpen(true);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setOpen(false);
+        }}
+      >
+        {warning ? (
+          <span aria-hidden="true">!</span>
+        ) : (
+          <InfoIcon width={15} height={15} aria-hidden="true" />
+        )}
+      </button>
+      <span role="tooltip" id={id} hidden={!open}>
+        {children}
+      </span>
+    </span>
   );
 }
 

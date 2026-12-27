@@ -176,26 +176,6 @@
   top: calc(100% + 5px);
   transform: translateX(-50%);
 }
-.board #trend-notes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 23px;
-  font-size: 12px;
-  color: var(--secondary);
-}
-.board #trend-notes b {
-  font-weight: 550;
-  color: var(--ink);
-  margin-left: 3px;
-}
-.board #trend-notes span::before {
-  content: '';
-  display: inline-block;
-  vertical-align: middle;
-  width: 16px;
-  border-top: 1px dashed;
-  margin-right: 6px;
-}
 .board .month-order {
   margin: 15px 0 13px;
 }
@@ -294,27 +274,15 @@
 .board .monthly-fare.inbound .flight-codes {
   color: var(--inbound-ink);
 }
-.board .prior-months,
-.board .monthly-hint {
+.board .prior-months {
   display: inline-flex;
   align-items: center;
-}
-.board .prior-months {
   font-size: 12px;
   font-weight: 550;
   color: var(--secondary);
 }
 .board .monthly-head .prior-months {
   white-space: nowrap;
-}
-.board .monthly-hint {
-  position: relative;
-}
-.board .monthly-hint button {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  outline-offset: -2px;
 }
 .board .prior-months [role='tooltip'] {
   right: 0;
@@ -329,26 +297,6 @@
   line-height: 15px;
   font-size: 12px;
   font-weight: 650;
-}
-.board .monthly-hint [role='tooltip'] {
-  pointer-events: none;
-  position: absolute;
-  bottom: calc(100% + 4px);
-  width: 235px;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  background: var(--ink);
-  color: var(--surface);
-  border-radius: var(--control);
-  box-shadow: 0 5px 14px #0c182d30;
-  font-size: 13px;
-  font-weight: 400;
-  text-align: left;
-  white-space: normal;
-  z-index: 1;
-}
-.board .monthly-hint b {
-  display: block;
 }
 .board .view-history {
   margin-top: 18px;
@@ -449,9 +397,6 @@
   }
   .board .trend-year[data-minor] {
     display: none;
-  }
-  .board #trend-notes {
-    font-size: 11px;
   }
   .board .month-order {
     gap: 9px;

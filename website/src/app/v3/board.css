@@ -169,6 +169,37 @@
 .board .icon-button:not(:disabled):hover {
   background: var(--tint);
 }
+.board .hint {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+.board .hint button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  outline-offset: -2px;
+}
+.board .hint [role='tooltip'] {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  width: 235px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--control);
+  box-shadow: 0 5px 14px #0c182d30;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  z-index: 1;
+}
+.board .hint b {
+  display: block;
+}
 .board .iata,
 .board .flight-codes {
   font: 550 13px/1.4 var(--mono);
