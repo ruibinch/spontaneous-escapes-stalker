@@ -24,10 +24,7 @@ function Comparisons({ board, stats }: { board: Board; stats: PairStats }) {
             const { last } = stats[d];
             return (
               <div className={d} key={d}>
-                <span className="flex items-center gap-2">
-                  <i className={'marker ' + d} />
-                  <FlightCodes pair={pair} direction={d} />
-                </span>
+                <FlightCodes pair={pair} direction={d} />
                 <Fraction count={stats[d].months.size} total={months.length} />
                 <small>
                   {last
@@ -96,9 +93,8 @@ function BlackoutImpact({ stats }: { stats: PairStats }) {
     <section className="panel">
       <h2>Blackout impact</h2>
       <p>
-        Each cabin and travel month counts as one redemption per direction. A
-        date is eligible if at least one listed flight falls outside the
-        blackout.
+        A travel date is considered eligible if at least one associated flight
+        falls outside any stated blackout periods
       </p>
       <ComparisonRow title="Redemptions">
         {(d) => <FlightCodes pair={stats.pair} direction={d} />}
