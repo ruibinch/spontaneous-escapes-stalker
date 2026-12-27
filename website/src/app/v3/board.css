@@ -133,7 +133,7 @@
   z-index: 1;
 }
 .board button:not(:disabled):hover,
-.board a:hover {
+.board a:where(:not(.wordmark)):hover {
   color: var(--brand);
 }
 .board svg {
@@ -305,7 +305,7 @@
 }
 .board
   .board-header
-  :is(nav a, .wordmark, .header-actions a, .header-actions button):hover {
+  :is(nav a, .header-actions a, .header-actions button):hover {
   color: white;
   background: #ffffff12;
 }

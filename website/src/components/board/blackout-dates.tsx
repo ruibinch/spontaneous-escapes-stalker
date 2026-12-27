@@ -11,10 +11,9 @@ function dateRanges(days: number[]) {
   return ranges.join(', ');
 }
 
-// Flights sharing the same dates need just one strip, even if the source
-// lists their restrictions as separate or overlapping intervals.
+// Group by the actual days so separate or overlapping intervals can match.
 function flightSchedules({ flightNos, blackouts }: Redemption) {
-  const groups = new Map<string, { flights: string[]; blocked: Set<number> }>();
+  const groups = new Map<string, { flights: string[]; count: number }>();
   for (const flight of flightNos) {
     const blocked = new Set<number>();
     for (const interval of blackouts.intervals) {
@@ -22,7 +21,7 @@ function flightSchedules({ flightNos, blackouts }: Redemption) {
       for (let d = interval.start; d <= interval.end; d++) blocked.add(d);
     }
     const dates = dateRanges(Array.from(blocked).sort((a, b) => a - b));
-    const group = groups.get(dates) ?? { flights: [], blocked };
+    const group = groups.get(dates) ?? { flights: [], count: blocked.size };
     group.flights.push(flight);
     groups.set(dates, group);
   }
@@ -43,51 +42,24 @@ export function BlackoutDates({ fare }: { fare: Redemption }) {
             : 'Blackout dates vary by flight'}
         </div>
       )}
-      {schedules.map(({ flights, blocked, dates }) => {
-        const showStrip = blocked.size > 0 && blocked.size < days;
-        return (
-          <div key={flights[0]} className="blackout-schedule">
-            <div className="flight-dates">
-              <span>{flights.join(', ')}</span>
-              <span>
-                {!blocked.size
-                  ? 'No blackout dates'
-                  : blocked.size === days
-                  ? 'All ' + days + ' days blocked'
-                  : blocked.size + ' of ' + days + ' days blocked'}
-              </span>
-            </div>
-            {showStrip && (
-              <>
-                <div className="blackout-strip" aria-hidden="true">
-                  {Array.from({ length: days }, (_, i) => {
-                    const day = i + 1;
-                    const excluded = blocked.has(day);
-                    return (
-                      <span
-                        key={day}
-                        className={excluded ? 'blacked-out' : ''}
-                        title={
-                          day +
-                          ' ' +
-                          month +
-                          (excluded ? ', blackout date' : ', no blackout')
-                        }
-                      />
-                    );
-                  })}
-                </div>
-                <div className="blackout-ranges">
-                  <span>Blackout dates</span>
-                  <b>
-                    {dates} {month}
-                  </b>
-                </div>
-              </>
-            )}
-          </div>
-        );
-      })}
+      {schedules.map(({ flights, count, dates }) => (
+        <div key={flights[0]} className="flight-dates">
+          <span>{flights.join(', ')}</span>
+          {count > 0 && count < days && (
+            <span className="blackout-ranges">
+              {!varies && 'Blackout dates '}
+              {dates} {month}
+            </span>
+          )}
+          <span>
+            {!count
+              ? 'No blackout dates'
+              : count === days
+              ? 'All ' + days + ' days blocked'
+              : count + ' of ' + days + ' days blocked'}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

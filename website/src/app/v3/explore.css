@@ -623,9 +623,7 @@
   margin-top: 6px;
 }
 .board .fare-heading,
-.board .fare-heading b:first-child,
-.board .flight-dates,
-.board .blackout-ranges {
+.board .fare-heading b:first-child {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -643,49 +641,34 @@
   margin-top: 5px;
 }
 .board .blackout-total {
-  margin-block: 6px;
+  margin-bottom: 6px;
   color: var(--ink);
-}
-.board .blackout-schedule + .blackout-schedule {
-  margin-top: 12px;
 }
 .board .flight-dates {
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
+  gap: 2px 12px;
+}
+.board .flight-dates + .flight-dates {
+  margin-top: 6px;
+}
+.board .flight-dates span:first-child {
+  font-weight: 550;
 }
 .board .flight-dates span:last-child {
-  flex: none;
-}
-.board .blackout-strip {
-  display: flex;
-  gap: 2px;
-  margin-block: 7px;
-}
-.board .blackout-strip span {
-  flex: 1;
-  height: 12px;
-  border-radius: 2px;
-  background: var(--tint);
-  border: 1px solid var(--edge);
-}
-.board .blackout-strip .blacked-out {
-  border-color: var(--secondary);
-  background: linear-gradient(
-      -45deg,
-      transparent 43%,
-      var(--surface) 44% 56%,
-      transparent 57%
-    ),
-    var(--secondary);
+  grid-column: -2;
 }
 .board .blackout-ranges {
-  justify-content: flex-start;
-  align-items: baseline;
-  flex-wrap: wrap;
-  row-gap: 2px;
+  grid-area: 2 / 1 / auto / -1;
 }
-.board .blackout-ranges b {
-  color: var(--ink);
-  font-weight: 550;
+@media (min-width: 501px) {
+  .board .flight-dates:not(:only-child) {
+    grid-template-columns: fit-content(30%) 1fr auto;
+  }
+  .board .flight-dates:not(:only-child) .blackout-ranges {
+    grid-area: auto;
+  }
 }
 @media (max-width: 500px) {
   .board .blackout-dates {
@@ -694,9 +677,6 @@
   .board .fare {
     padding-inline: 0;
     font-size: 13px;
-  }
-  .board .blackout-strip {
-    gap: 1px;
   }
 }
 @media (max-width: 1220px) {
