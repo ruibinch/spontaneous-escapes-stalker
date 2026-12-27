@@ -8,7 +8,7 @@ import { periodLabel } from '@/common/board/periods';
 import type { RoutePair } from '@/common/board/route-pairs';
 import { ChevronRightIcon } from '@/components/icons/chevron-right';
 import Link from 'next/link';
-import { FlightCodes, Fraction } from './controls';
+import { Fraction } from './controls';
 import { latestMonth } from './use-board';
 
 interface RankingProps {
@@ -17,6 +17,19 @@ interface RankingProps {
   direction: NetworkDirection;
   last: string;
   historyHref: (pair: RoutePair, period?: string) => string;
+}
+
+function RouteLabel({ pair }: { pair: RoutePair }) {
+  return (
+    <span className="ranking-route">
+      <span className="iata">
+        {pair.from.code === 'SIN'
+          ? pair.to.code
+          : pair.from.code + ' / ' + pair.to.code}
+      </span>
+      <b>{routeName(pair)}</b>
+    </span>
+  );
 }
 
 function FrequencyChanges({ routes, months, last, historyHref }: RankingProps) {
@@ -43,14 +56,7 @@ function FrequencyChanges({ routes, months, last, historyHref }: RankingProps) {
             href={historyHref(pair, period)}
             prefetch={false}
           >
-            <span>
-              <span className="iata">
-                {pair.from.code === 'SIN'
-                  ? pair.to.code
-                  : pair.from.code + ' / ' + pair.to.code}
-              </span>
-              <b>{routeName(pair)}</b>
-            </span>
+            <RouteLabel pair={pair} />
             <span>
               <span className="sr-only">Earlier months </span>
               {before}
@@ -129,17 +135,7 @@ export function NetworkRankings(props: RankingProps) {
               href={historyHref(pair)}
               prefetch={false}
             >
-              <FlightCodes
-                pair={pair}
-                direction={
-                  direction === 'all'
-                    ? 'both'
-                    : direction === 'from'
-                    ? 'outbound'
-                    : 'inbound'
-                }
-              />
-              <b>{routeName(pair)}</b>
+              <RouteLabel pair={pair} />
               <Fraction count={score(row)} total={months.length} />
               <span className="sr-only"> months</span>
               <ChevronRightIcon width={15} />

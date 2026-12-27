@@ -337,13 +337,13 @@
   text-align: left;
   color: var(--ink);
 }
-.board .change-row > span:first-child {
+.board .ranking-route {
   display: flex;
   gap: 9px;
   align-items: center;
   text-align: left;
 }
-.board .change-row .iata {
+.board .ranking-route .iata {
   white-space: nowrap;
 }
 .board .rank-entry {
@@ -478,10 +478,10 @@
   .board .change-row:first-child {
     font-size: 11px;
   }
-  .board .change-row > span:first-child {
+  .board .ranking-route {
     gap: 5px;
   }
-  .board .change-row .iata {
+  .board .ranking-route .iata {
     padding: 2px 4px;
     font-size: 11px;
   }
@@ -510,7 +510,7 @@
     padding-left: 8px;
     font-size: 12px;
   }
-  .board .change-row > span:first-child {
+  .board .ranking-route {
     flex-wrap: wrap;
     padding-block: 5px;
     row-gap: 1px;

@@ -21,7 +21,7 @@ function MonthlyAverages({ averages }: Pick<Network, 'averages'>) {
       <h2>{repeated ? 'Average routes by month' : 'Months by route count'}</h2>
       <p>
         {repeated
-          ? 'We skip years with no records for that month.'
+          ? 'Years with no records for that month are skipped.'
           : 'Months ranked by the number of routes with redemptions.'}
       </p>
       <ol
@@ -124,7 +124,7 @@ export function NetworkCalendar({
         <h2>Routes by travel month</h2>
         <p>
           {direction === 'all'
-            ? 'Each city pair counts once a month, even if both directions appeared.'
+            ? 'Each city pair is counted at most once.'
             : 'Each route ' +
               direction +
               ' Singapore counts once a month, even if several cabins appeared.'}
