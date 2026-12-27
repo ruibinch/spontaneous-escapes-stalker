@@ -110,8 +110,7 @@ export function NetworkBlackouts({
             <div className="flex items-center">
               <h3>Paper redemptions</h3>
               <Hint label="What are paper redemptions?">
-                Redemptions with more than 80% of the month’s travel dates
-                blocked.
+                Redemptions with &gt;80% blackout dates.
               </Hint>
             </div>
             {restricted.length > 3 && (

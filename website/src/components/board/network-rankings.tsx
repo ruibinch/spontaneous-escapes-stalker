@@ -114,7 +114,11 @@ export function NetworkRankings(props: RankingProps) {
         : direction + ' Singapore' + (oneWay ? ' only' : '');
     return (
       <section className="panel">
-        <h2>{oneWay ? 'One-way redemptions' : 'Most frequent routes'}</h2>
+        <h2 className="text-pretty">
+          {oneWay
+            ? 'Most frequent one-way redemption routes'
+            : 'Most frequent redemption routes'}
+        </h2>
         <p>Months with a redemption {scope}.</p>
         {rows.map((row) => {
           const { pair } = row;
