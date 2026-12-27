@@ -11,6 +11,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Dialog, Icon, Segment } from './controls';
 import type { Board } from './use-board';
 
+const searchPrompt = 'City, country or IATA code';
+
 function normalize(value: string) {
   return value
     .normalize('NFD')
@@ -104,14 +106,14 @@ export function Search({ board }: { board: Board }) {
   return (
     <div className="search-control">
       <button
-        aria-label={'Destination, ' + (selected || 'City, country or code')}
+        aria-label={'Destination, ' + (selected || searchPrompt)}
         aria-haspopup="dialog"
         aria-keyshortcuts="/"
         className="search-box"
         onClick={() => setOpen(true)}
       >
         <SearchIcon />
-        <span className="truncate">{selected || 'City, country or code'}</span>
+        <span className="truncate">{selected || searchPrompt}</span>
         {!selected && <kbd>/</kbd>}
       </button>
       {selected && (
@@ -129,8 +131,8 @@ export function Search({ board }: { board: Board }) {
             className="board-input"
             data-focus
             type="search"
-            aria-label="Search city, country or code"
-            placeholder="City, country or code"
+            aria-label="Search city, country or IATA code"
+            placeholder={searchPrompt}
             ref={field}
             value={text}
             onChange={(e) => {

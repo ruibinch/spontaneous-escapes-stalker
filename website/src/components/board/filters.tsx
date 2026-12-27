@@ -74,7 +74,7 @@ export function MultiSelect<T extends string>({
       </button>
       {draft && (
         <Dialog
-          title={seasonal ? 'Compare travel months' : 'Select ' + plural}
+          title={seasonal ? 'Choose travel months' : 'Select ' + plural}
           compact
           onClose={() => setDraft(null)}
         >
@@ -137,11 +137,11 @@ function CustomPeriod({
   );
   const error =
     start > end
-      ? 'Choose an end month on or after the start month.'
+      ? 'The end month can’t come before the start month.'
       : start < first || end > last
       ? 'Choose dates within the archive.'
       : !months.length
-      ? 'No recorded travel months in this period. Try a wider range.'
+      ? 'No records for this period. Try a wider date range.'
       : '';
 
   function boundary(

@@ -141,8 +141,8 @@ export function RouteOverview({ board }: { board: Board }) {
       />
       {both && (
         <p className="mt-3">
-          These destinations had redemptions in both directions in at least one
-          shared month. Cabins may differ.
+          Each destination had at least one month with 2-way redemptions,
+          irrespective of cabin class.
         </p>
       )}
       <div className="section-title history-heading">
