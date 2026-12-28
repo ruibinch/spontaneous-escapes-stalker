@@ -1,4 +1,4 @@
-import { getSharedParams, type BoardFilters } from '@/common/board/filters';
+import type { BoardFilters } from '@/common/board/filters';
 import { monthLabel } from '@/common/board/periods';
 import { useTheme } from '@/components/common/use-theme';
 import { CalendarIcon } from '@/components/icons/calendar';
@@ -10,20 +10,18 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { AboutDialog } from './about';
 import { Icon } from './controls';
+import { useBoardLinks } from './navigation';
 import { latestMonth, type UpdateFilters } from './use-board';
 
 export function BoardHeader({
   filters,
   update,
-  monthly = false,
 }: {
   filters: BoardFilters;
   update: UpdateFilters;
-  monthly?: boolean;
 }) {
   const { includeSilkAir } = filters;
-  const shared = getSharedParams(filters).toString();
-  const query = shared ? '?' + shared : '';
+  const { href, current } = useBoardLinks(filters);
   const [about, setAbout] = useState(false);
   const { isDarkTheme, setTheme } = useTheme();
   return (
@@ -46,23 +44,23 @@ export function BoardHeader({
         </span>
       </Link>
       <nav aria-label="Main">
-        <Link
-          href={'/v3' + (monthly ? query : '')}
-          prefetch={false}
-          aria-current={monthly ? undefined : 'page'}
-        >
+        <Link href={href('/v3')} prefetch={false} aria-current={current('/v3')}>
           <Icon name="chart" />
           Explore
         </Link>
         <Link
-          href={'/v3/month' + query}
+          href={href('/v3/month')}
           prefetch={false}
-          aria-current={monthly ? 'page' : undefined}
+          aria-current={current('/v3/month')}
         >
           <CalendarIcon />
           Monthly redemptions
         </Link>
-        <Link href="/analysis" prefetch={false}>
+        <Link
+          href={href('/v3/insights')}
+          prefetch={false}
+          aria-current={current('/v3/insights')}
+        >
           <Icon name="compass" />
           Insights
         </Link>

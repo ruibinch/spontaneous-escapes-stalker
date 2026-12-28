@@ -1,3 +1,4 @@
+import { BoardNavigation } from '@/components/board/navigation';
 import { SearchParamsContextProvider } from '@/contexts/search-params-context';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -9,5 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function BoardLayout({ children }: { children: ReactNode }) {
-  return <SearchParamsContextProvider>{children}</SearchParamsContextProvider>;
+  return (
+    <SearchParamsContextProvider>
+      <BoardNavigation>{children}</BoardNavigation>
+    </SearchParamsContextProvider>
+  );
 }

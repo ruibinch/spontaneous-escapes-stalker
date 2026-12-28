@@ -38,7 +38,7 @@ export interface RoutePair {
   inbound: Redemption[];
 }
 
-const jointReleases = [
+export const jointReleases = [
   ['202204', '202205'],
   ['202403', '202404'],
 ];

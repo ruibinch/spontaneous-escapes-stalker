@@ -215,15 +215,15 @@ export function FlightCodes({
   direction,
 }: {
   pair: RoutePair;
-  direction: Direction;
+  direction: Direction | 'both';
 }) {
   const { from, to } = pair;
-  const outbound = direction === 'outbound';
+  const outbound = direction !== 'inbound';
   return (
     <span className="flight-codes">
       {outbound ? from.code : to.code}
-      <span className="sr-only"> to </span>
-      <Icon name="arrow" size={14} />
+      <span className="sr-only">{direction === 'both' ? ' and ' : ' to '}</span>
+      <Icon name={direction === 'both' ? 'swap' : 'arrow'} size={14} />
       {outbound ? to.code : from.code}
     </span>
   );
