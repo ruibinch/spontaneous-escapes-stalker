@@ -1,0 +1,95 @@
+import { calendarMonths, monthLabel } from '@/common/board/periods';
+import { monthNumToShortNameMap } from '@/common/months-map';
+import { CalendarIcon } from '@/components/icons/calendar';
+import { ChevronLeftIcon } from '@/components/icons/chevron-left';
+import { ChevronRightIcon } from '@/components/icons/chevron-right';
+import { useState } from 'react';
+import { Dialog } from './controls';
+import { calendarYears, latestMonth, recordedMonths } from './use-board';
+
+const years = [...calendarYears].reverse();
+
+export interface TravelMonthProps {
+  month: string;
+  onChange: (month: string) => void;
+}
+
+export function MonthPicker({ month, onChange }: TravelMonthProps) {
+  const [year, setYear] = useState('');
+  const index = recordedMonths.indexOf(month);
+
+  function select(value: string) {
+    onChange(value);
+    setYear('');
+  }
+
+  return (
+    <div className="month-picker">
+      <button
+        aria-label="Previous recorded month"
+        disabled={!index}
+        onClick={() => select(recordedMonths[index - 1])}
+      >
+        <ChevronLeftIcon width={17} />
+      </button>
+      <button
+        className="choose-month"
+        aria-haspopup="dialog"
+        aria-label={'Travel month, ' + monthLabel(month, true)}
+        onClick={() => setYear(month.slice(0, 4))}
+      >
+        <CalendarIcon width={17} />
+        {monthLabel(month, true)}
+      </button>
+      <button
+        aria-label="Next recorded month"
+        disabled={month === latestMonth}
+        onClick={() => select(recordedMonths[index + 1])}
+      >
+        <ChevronRightIcon width={17} />
+      </button>
+      {year && (
+        <Dialog title="Travel month" onClose={() => setYear('')}>
+          <div className="year-picker">
+            {years.map((y) => (
+              <button
+                key={y}
+                aria-pressed={year === y}
+                disabled={!recordedMonths.some((m) => m.startsWith(y))}
+                onClick={() => setYear(y)}
+              >
+                {y}
+              </button>
+            ))}
+          </div>
+          <div className="month-grid" aria-label={year} role="group">
+            {calendarMonths.map((m) => {
+              const date = year + m;
+              return (
+                <button
+                  key={m}
+                  data-focus={month === date || undefined}
+                  aria-label={monthLabel(date)}
+                  aria-pressed={month === date}
+                  disabled={!recordedMonths.includes(date)}
+                  onClick={() => select(date)}
+                >
+                  {monthNumToShortNameMap[m]}
+                </button>
+              );
+            })}
+          </div>
+          <div className="dialog-actions">
+            <small>Months without records are disabled.</small>
+            <button
+              className="text-link whitespace-nowrap"
+              onClick={() => select(latestMonth)}
+            >
+              Latest month
+            </button>
+          </div>
+        </Dialog>
+      )}
+    </div>
+  );
+}

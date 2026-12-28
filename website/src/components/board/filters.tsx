@@ -237,6 +237,39 @@ export function PeriodControl({
   );
 }
 
+export function RegionAndCabinFilters({
+  filters,
+  update,
+}: {
+  filters: BoardFilters;
+  update: UpdateFilters;
+}) {
+  const hasRegion = !filters.route && !filters.country;
+  return (
+    <>
+      {hasRegion && (
+        <MultiSelect
+          label="Region"
+          plural="regions"
+          all="All regions"
+          options={regions}
+          selection={filters.regions}
+          onChange={(regions) => update({ regions })}
+        />
+      )}
+      <MultiSelect
+        label="Cabin"
+        plural="cabins"
+        all="Any cabin"
+        options={cabins}
+        names={flightClassCodeToName}
+        selection={filters.cabins}
+        onChange={(cabins) => update({ cabins })}
+      />
+    </>
+  );
+}
+
 export function Filters({ board }: { board: Board }) {
   const [expanded, setExpanded] = useState(false);
   const { filters, pair, update, reset } = board;
@@ -272,25 +305,7 @@ export function Filters({ board }: { board: Board }) {
         </button>
       </div>
       <div id="filter-fields" className={expanded ? 'expanded' : ''}>
-        {hasRegion && (
-          <MultiSelect
-            label="Region"
-            plural="regions"
-            all="All regions"
-            options={regions}
-            selection={filters.regions}
-            onChange={(regions) => update({ regions })}
-          />
-        )}
-        <MultiSelect
-          label="Cabin"
-          plural="cabins"
-          all="Any cabin"
-          options={cabins}
-          names={flightClassCodeToName}
-          selection={filters.cabins}
-          onChange={(cabins) => update({ cabins })}
-        />
+        <RegionAndCabinFilters filters={filters} update={update} />
         <PeriodControl filters={filters} update={update} />
         <MultiSelect
           label="Travel months"

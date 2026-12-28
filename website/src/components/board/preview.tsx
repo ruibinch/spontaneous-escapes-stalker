@@ -111,7 +111,7 @@ export function BoardPreview() {
   const { pair, filters, months, update } = board;
   return (
     <div className="board">
-      <BoardHeader includeSilkAir={filters.includeSilkAir} update={update} />
+      <BoardHeader filters={filters} update={update} />
       <main className="board-layout">
         <Filters board={board} />
         <div className="board-stage">

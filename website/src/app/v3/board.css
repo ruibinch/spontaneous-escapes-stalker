@@ -84,16 +84,14 @@
   min-width: 26px;
   min-height: 21px;
 }
-.board :is(.check, .cabin-row, .fare) [data-cabin]::before {
+.board :is(.check, .cabin-row) [data-cabin]::before {
   content: '';
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   margin-right: 6px;
-  background: var(--dot);
-}
-.dark .board :is(.check, .cabin-row, .fare) [data-cabin]::before {
+  border: 1px solid var(--dot);
   background: var(--fill);
 }
 .board :is(h1, h2, h3, .cabin-heading) {
@@ -135,7 +133,7 @@
   z-index: 1;
 }
 .board button:not(:disabled):hover,
-.board a:hover {
+.board a:where(:not(.wordmark)):hover {
   color: var(--brand);
 }
 .board svg {
@@ -170,6 +168,37 @@
 }
 .board .icon-button:not(:disabled):hover {
   background: var(--tint);
+}
+.board .hint {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+.board .hint button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  outline-offset: -2px;
+}
+.board .hint [role='tooltip'] {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  width: 235px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--control);
+  box-shadow: 0 5px 14px #0c182d30;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  z-index: 1;
+}
+.board .hint b {
+  display: block;
 }
 .board .iata,
 .board .flight-codes {
@@ -307,7 +336,7 @@
 }
 .board
   .board-header
-  :is(nav a, .wordmark, .header-actions a, .header-actions button):hover {
+  :is(nav a, .header-actions a, .header-actions button):hover {
   color: white;
   background: #ffffff12;
 }

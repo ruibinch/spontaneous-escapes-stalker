@@ -605,36 +605,79 @@
   color: var(--warning);
 }
 .board .fare-leg {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .board .fare-leg h3 {
   display: flex;
-  gap: 8px;
   align-items: center;
   background: var(--tint);
-  padding: 8px;
+  padding: 7px 9px;
   border-radius: 4px;
 }
 .board .fare {
-  padding: 9px 5px 5px;
+  padding: 12px 5px 6px;
   font-size: 14px;
 }
 .board .fare + .fare {
   border-top: 1px solid var(--line);
+  margin-top: 6px;
 }
-.board .fare small {
-  display: block;
-  margin: 3px 0;
+.board .fare-heading,
+.board .fare-heading b:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
 }
-.board .fare details {
-  color: var(--secondary);
+.board .fare-heading b {
+  font-weight: 600;
+}
+.board .fare-heading b:last-child {
+  white-space: nowrap;
+}
+.board .blackout-dates {
   font-size: 13px;
+  color: var(--secondary);
+  margin-top: 5px;
 }
-.board .fare summary {
-  cursor: pointer;
+.board .blackout-total {
+  margin-bottom: 6px;
+  color: var(--ink);
 }
-.board .fare summary span {
-  float: right;
+.board .flight-dates {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.board .flight-dates + .flight-dates {
+  margin-top: 6px;
+}
+.board .flight-dates span:first-child {
+  font-weight: 550;
+}
+.board .flight-dates span:last-child {
+  grid-column: -2;
+}
+.board .blackout-ranges {
+  grid-area: 2 / 1 / auto / -1;
+}
+@media (min-width: 501px) {
+  .board .flight-dates:not(:only-child) {
+    grid-template-columns: fit-content(30%) 1fr auto;
+  }
+  .board .flight-dates:not(:only-child) .blackout-ranges {
+    grid-area: auto;
+  }
+}
+@media (max-width: 500px) {
+  .board .blackout-dates {
+    font-size: 12px;
+  }
+  .board .fare {
+    padding-inline: 0;
+    font-size: 13px;
+  }
 }
 @media (max-width: 1220px) {
   .board .board-stage {

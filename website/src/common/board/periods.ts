@@ -1,6 +1,7 @@
 import { monthNumToNameMap, monthNumToShortNameMap } from '../months-map';
 
 export const calendarMonths = Object.keys(monthNumToNameMap).sort();
+export const postCovidStart = '202204';
 
 export function monthLabel(month: string, full = false) {
   const names = full ? monthNumToNameMap : monthNumToShortNameMap;
@@ -17,7 +18,7 @@ export function periodLabel(months: string[]) {
 
 export function getPeriodMonths(months: string[], period: string) {
   if (period === '12' || period === '24') return months.slice(-Number(period));
-  if (period === 'post-covid') return months.filter((m) => m >= '202204');
+  if (period === 'post-covid') return months.filter((m) => m >= postCovidStart);
   if (period === 'all') return months;
   const [start, end] = period.split('-');
   return months.filter((m) => m >= start && m <= end);

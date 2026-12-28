@@ -3,88 +3,77 @@ import type { PairStats } from '@/common/board/redemption-stats';
 import { cabins, directions } from '@/common/board/route-pairs';
 import { monthNumToShortNameMap } from '@/common/months-map';
 import { flightClassCodeToName } from '@/components/common/flight-class-code-to-name';
+import Link from 'next/link';
 import { useState } from 'react';
+import { BlackoutDates } from './blackout-dates';
 import { ComparisonRow } from './comparison-row';
 import { CabinBadge, Dialog, FlightCodes, Icon } from './controls';
 
 export function RedemptionDetails({
   month,
   stats,
+  historyHref,
   onClose,
 }: {
   month: string;
   stats: PairStats;
+  historyHref?: string;
   onClose: () => void;
 }) {
+  const fares = directions.flatMap((d) =>
+    stats[d].rows.filter((r) => r.month === month),
+  );
+  const joint = fares.find((r) => r.jointRelease)?.jointRelease;
   return (
     <Dialog title={monthLabel(month, true)} onClose={onClose}>
       <p className="flex items-center gap-2">
         {stats.pair.from.name} <Icon name="swap" /> {stats.pair.to.name}
       </p>
+      {joint && (
+        <p className="mt-2">
+          {fares.every((r) => r.jointRelease)
+            ? 'This route was'
+            : 'Some fares were'}{' '}
+          part of the{' '}
+          {joint === '202403' ? 'March and April 2024' : 'April and May 2022'}{' '}
+          promotion. Blackout dates below cover{' '}
+          {monthNumToShortNameMap[month.slice(4)]} only.
+        </p>
+      )}
       {directions.map((d) => {
         const fares = stats[d].rows.filter((r) => r.month === month);
         return (
           <div key={d} className="fare-leg">
             <h3>
-              <i className={'marker ' + d} />
               <FlightCodes pair={stats.pair} direction={d} />
+              {!fares.length && <span className="ml-auto">-</span>}
             </h3>
-            {!fares.length && <span>-</span>}
-            {fares.map(
-              ({
-                cabin,
-                milesRequired,
-                flightNos,
-                blackouts,
-                jointRelease,
-              }) => (
-                <div key={cabin} className="fare">
-                  <div className="flex items-center justify-between gap-2">
-                    <b data-cabin={cabin}>{flightClassCodeToName[cabin]}</b>
-                    <b>{milesRequired.toLocaleString('en-US')} miles</b>
-                  </div>
-                  <small>{flightNos.join(', ')}</small>
-                  {jointRelease && (
-                    <p>
-                      Part of the{' '}
-                      {jointRelease === '202403'
-                        ? 'March and April 2024'
-                        : 'April and May 2022'}{' '}
-                      promotion.
-                    </p>
-                  )}
-                  {!!blackouts.intervals.length && (
-                    <details>
-                      <summary>
-                        Blackout dates{' '}
-                        <span>
-                          {blackouts.blockedDays.length
-                            ? blackouts.blockedDays.length +
-                              ' of ' +
-                              blackouts.days +
-                              ' days blocked'
-                            : 'Selected flights only'}
-                        </span>
-                      </summary>
-                      {blackouts.intervals.map(
-                        ({ start, end, flightNos: excluded }, i) => (
-                          <p key={i}>
-                            {start}
-                            {start !== end ? ' to ' + end : ''}{' '}
-                            {monthNumToShortNameMap[month.slice(4)]}
-                            {excluded.length < flightNos.length &&
-                              ' (' + excluded.join(', ') + ')'}
-                          </p>
-                        ),
-                      )}
-                    </details>
-                  )}
+            {fares.map((fare) => (
+              <div key={fare.cabin} className="fare">
+                <div className="fare-heading">
+                  <b>
+                    <CabinBadge cabin={fare.cabin} />
+                    <span aria-hidden="true">
+                      {flightClassCodeToName[fare.cabin]}
+                    </span>
+                  </b>
+                  <b>{fare.milesRequired.toLocaleString('en-US')} miles</b>
                 </div>
-              ),
-            )}
+                <BlackoutDates fare={fare} />
+              </div>
+            ))}
           </div>
         );
       })}
+      {historyHref && (
+        <Link
+          className="primary view-history"
+          href={historyHref}
+          prefetch={false}
+        >
+          View route history <Icon name="arrow" />
+        </Link>
+      )}
     </Dialog>
   );
 }

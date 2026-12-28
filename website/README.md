@@ -28,13 +28,16 @@ Use Node.js 22.15 or later in the 22.x series. From `website/`, run `npm ci` and
 
 ## v3 preview
 
-Visit [the Board preview](http://localhost:3000/v3) after starting the development server. The existing site still opens at `/`. Monthly redemptions, Insights, Changelog and Feedback link to the existing pages during this phase.
+Visit [Explore](http://localhost:3000/v3) or [Monthly redemptions](http://localhost:3000/v3/month) after starting the development server. The existing site still opens at `/`. Insights, Changelog and Feedback link to the existing pages during this phase.
 
 - Press `/` to search by city, country, IATA code or city pair. [SFO to SIN](http://localhost:3000/v3?route=SFOSIN) opens the same history as SIN to SFO. Singapore comes first where applicable. Other city pairs use alphabetical city order.
 - Explore and individual routes default to Post-COVID, from April 2022 through the latest recorded month. Reset returns to this period. Shared links can specify another period, including [the full archive](http://localhost:3000/v3?period=all).
 - Try [Last 24 months](http://localhost:3000/v3?period=24) on a desktop and a phone. The chart and monthly pills show the whole period when it fits. Otherwise, use the arrows or month selector to browse up to 12 months at a time. Route totals and rankings always cover all selected travel months.
 - [Beijing](http://localhost:3000/v3?route=SINBJS&period=24) groups PEK and PKX. Select a cabin or calendar month, then open a redemption to see the flight numbers and restrictions.
 - [Johannesburg in April 2024](http://localhost:3000/v3?route=SINJNB&period=202404-202404&cabin=Y) shows how a fully blocked month can belong to a promotion spanning two months.
+- Monthly redemptions opens on the latest recorded month. Use the month picker, arrows or trend chart to change months. The chart counts each direction and cabin separately and leaves gaps for months without records.
+- Rarest first ranks each route and cabin by appearances in the previous 24 recorded months, counting a month once if either direction appeared. Ties favour first listings, then the oldest previous appearance. Last seen looks back through the full archive.
+- Open [April 2024](http://localhost:3000/v3/month?month=202404&route=SINJNB) and hover over, focus or tap a warning to see how many dates were blocked. Select a row for flight details and a link to the route history.
 
 The preview defaults to flights with an SQ flight number. To see historical SilkAir redemptions, enable them in About the data, then choose Full archive. The preview keeps this choice and the filters in the URL, independent of the current site's saved settings.
 
