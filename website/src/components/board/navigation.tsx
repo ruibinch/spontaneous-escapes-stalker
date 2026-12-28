@@ -20,7 +20,7 @@ const tabs = {
 type Tab = keyof typeof tabs;
 
 interface Navigation {
-  months: string[];
+  latestMonth: string;
   queries: Partial<Record<Tab, string>>;
   lastTab: Tab;
   reset: () => void;
@@ -53,10 +53,10 @@ function savedParams(tab: Tab, queries: Navigation['queries']) {
 // or travel month. Only the three analysis tabs have filters to remember.
 export function BoardNavigation({
   children,
-  months,
+  latestMonth,
 }: {
   children: ReactNode;
-  months: string[];
+  latestMonth: string;
 }) {
   const path = usePathname();
   const { searchParams } = useSearchParams();
@@ -74,7 +74,7 @@ export function BoardNavigation({
 
   return (
     <NavigationContext.Provider
-      value={{ months, queries, lastTab, reset: () => setQueries({}) }}
+      value={{ latestMonth, queries, lastTab, reset: () => setQueries({}) }}
     >
       {children}
     </NavigationContext.Provider>
@@ -83,7 +83,8 @@ export function BoardNavigation({
 
 export function useBoardLinks(filters: BoardFilters) {
   const path = usePathname();
-  const { months, queries, lastTab, reset } = useContext(NavigationContext)!;
+  const { latestMonth, queries, lastTab, reset } =
+    useContext(NavigationContext)!;
 
   function href(tab: Tab) {
     if (tab === '/v3' && path === tab) return tab;
@@ -103,7 +104,7 @@ export function useBoardLinks(filters: BoardFilters) {
     href,
     current: (tab: Tab) => (path === tab ? ('page' as const) : undefined),
     back: { href: href(lastTab), label: tabs[lastTab] },
-    months,
+    latestMonth,
     reset,
   };
 }

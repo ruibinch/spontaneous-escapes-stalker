@@ -11,10 +11,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const months = Object.keys(archive.months);
+
 export default function BoardLayout({ children }: { children: ReactNode }) {
   return (
     <SearchParamsContextProvider>
-      <BoardNavigation months={Object.keys(archive.months)}>
+      <BoardNavigation latestMonth={months[months.length - 1]}>
         <FeedbackDraftProvider>{children}</FeedbackDraftProvider>
       </BoardNavigation>
     </SearchParamsContextProvider>

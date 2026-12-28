@@ -21,8 +21,7 @@ export function BoardHeader({
   update: UpdateFilters;
 }) {
   const { includeSilkAir } = filters;
-  const { href, current, months } = useBoardLinks(filters);
-  const latestMonth = months[months.length - 1];
+  const { href, current, latestMonth } = useBoardLinks(filters);
   const [about, setAbout] = useState(false);
   const { isDarkTheme, setTheme } = useTheme();
   return (
@@ -100,7 +99,6 @@ export function BoardHeader({
       </div>
       {about && (
         <AboutDialog
-          months={months}
           includeSilkAir={includeSilkAir}
           update={update}
           onClose={() => setAbout(false)}
