@@ -89,7 +89,6 @@ export function BoardHeader({
       </div>
       {about && (
         <AboutDialog
-          months={recordedMonths}
           includeSilkAir={includeSilkAir}
           update={update}
           onClose={() => setAbout(false)}
