@@ -1,4 +1,4 @@
-# 3.0.0
+# 3.0.0 - 2026-12-28
 
 - Revamped the site with a fresh look and a more responsive browsing experience on both desktop and mobile
 - Explore now includes the individual route breakdown with more detailed analysis on past redemption trends
