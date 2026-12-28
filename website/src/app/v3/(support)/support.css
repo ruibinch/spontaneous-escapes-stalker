@@ -48,18 +48,18 @@
 }
 .board .release-entry span {
   border-radius: 5px;
-  background: var(--soft);
-  color: var(--brand);
+  background: #eee;
   padding: 3px 9px;
   min-width: 66px;
   text-align: center;
   font-size: 13px;
   font-weight: 600;
 }
+.dark .board .release-entry span {
+  background: #404040;
+}
 .board .release-entry ul {
   line-height: 1.55;
-}
-.board .release-entry ul:has(li + li) {
   list-style: disc;
   padding-left: 17px;
 }
@@ -101,9 +101,6 @@
   resize: vertical;
   min-height: 120px;
   margin-bottom: 9px;
-}
-.board .feedback-form ::placeholder {
-  color: var(--secondary);
 }
 .board .feedback-actions {
   display: flex;

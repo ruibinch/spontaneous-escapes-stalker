@@ -34,7 +34,6 @@ export function FeedbackForm() {
       <textarea
         id="feedback-message"
         name="message"
-        placeholder="If it's about a redemption, include the route, travel month and cabin."
         required
         rows={6}
         readOnly={sending}
