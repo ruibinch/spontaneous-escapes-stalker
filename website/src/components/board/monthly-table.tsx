@@ -71,7 +71,7 @@ function RedemptionRow({
 }: {
   row: MonthlyRow;
   priorMonths: number;
-  onSelect: (pair: RoutePair) => void;
+  onSelect: (row: MonthlyRow) => void;
 }) {
   const { pair, cabin, destination, frequency, lastSeen } = row;
   const singapore = pair.from.code === 'SIN';
@@ -80,7 +80,7 @@ function RedemptionRow({
       <button
         className="monthly-destination"
         aria-haspopup="dialog"
-        onClick={() => onSelect(pair)}
+        onClick={() => onSelect(row)}
       >
         {singapore && <span className="iata">{pair.to.code}</span>}
         <b>{destination}</b>
@@ -146,7 +146,7 @@ export function MonthlyTable({
 }: {
   rows: MonthlyRow[];
   priorMonths: number;
-  onSelect: (pair: RoutePair) => void;
+  onSelect: (row: MonthlyRow) => void;
 }) {
   function table(entries: MonthlyRow[], other = false) {
     if (!entries.length) return null;

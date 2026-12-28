@@ -1,3 +1,4 @@
+import { trackCabins } from '@/analytics/board';
 import {
   eligibleDayThresholds,
   getBlackoutImpact,
@@ -60,12 +61,12 @@ function Comparisons({ board, stats }: { board: Board; stats: PairStats }) {
                 'cabin-row' +
                 (filters.cabins.length && !selected ? ' muted' : '')
               }
-              onClick={() =>
-                update({
-                  cabins:
-                    selected && filters.cabins.length === 1 ? [] : [cabin],
-                })
-              }
+              onClick={() => {
+                const selection =
+                  selected && filters.cabins.length === 1 ? [] : [cabin];
+                trackCabins(selection, 'comparison');
+                update({ cabins: selection });
+              }}
             >
               <ComparisonRow
                 title={
@@ -138,7 +139,7 @@ export function RouteSummary({
           <button
             className="text-link"
             onClick={() =>
-              showFullHistory({
+              showFullHistory('empty', {
                 cabins: [],
                 hideBlocked: false,
                 includeSilkAir: filters.includeSilkAir || !hasFlights,

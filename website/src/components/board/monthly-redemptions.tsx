@@ -1,5 +1,7 @@
 'use client';
 
+import { trackEvent } from '@/analytics';
+import { trackDetails } from '@/analytics/board';
 import {
   defaultFilters,
   getExploreHref,
@@ -22,7 +24,7 @@ import { useState } from 'react';
 import { Icon, Select } from './controls';
 import { RegionAndCabinFilters } from './filters';
 import { BoardHeader } from './header';
-import { MonthPicker } from './month-picker';
+import { MonthPicker, type TravelMonthProps } from './month-picker';
 import { MonthlyTable, PriorMonths } from './monthly-table';
 import { MonthlyTrend } from './monthly-trend';
 import { RedemptionDetails } from './redemptions';
@@ -50,12 +52,16 @@ function useMonthlyBoard() {
     window.history.replaceState(null, '', getPageHref('/month', params));
   }
 
-  const reset = () =>
-    update({
-      ...defaultFilters,
-      includeSilkAir: filters.includeSilkAir,
-      monthSort: 'rare',
-    });
+  const reset = (source: 'filters' | 'empty') => {
+    const next = { ...defaultFilters, includeSilkAir: filters.includeSilkAir };
+    if (
+      getSharedParams(filters).toString() !==
+        getSharedParams(next).toString() ||
+      sort !== 'rare'
+    )
+      trackEvent(['resetFilters'], { source, month });
+    update({ ...next, monthSort: 'rare' });
+  };
   return { filters, pairs, pair, update, reset, month, sort };
 }
 
@@ -63,7 +69,18 @@ export function MonthlyRedemptions() {
   const board = useMonthlyBoard();
   const { filters, pairs, update, reset, month, sort } = board;
   const [selected, setSelected] = useState<RoutePair>();
-  const travelMonth = { month, onChange: (month: string) => update({ month }) };
+  const travelMonth: TravelMonthProps = {
+    month,
+    onChange: (value, source) => {
+      if (month === value) return;
+      trackEvent(['travelMonth'], {
+        month: value,
+        source,
+        latest: value === latestMonth,
+      });
+      update({ month: value });
+    },
+  };
   if (!recordedMonths.includes(month)) {
     const paused = month >= '202004' && month <= '202203';
     const reason = MONTHS_WITH_NO_REDEMPTION.includes(month)
@@ -90,7 +107,7 @@ export function MonthlyRedemptions() {
             </p>
             <button
               className="primary"
-              onClick={() => update({ month: latestMonth })}
+              onClick={() => travelMonth.onChange(latestMonth, 'latest')}
             >
               View latest month
             </button>
@@ -147,7 +164,7 @@ export function MonthlyRedemptions() {
           <button
             className="text-link"
             aria-label="Reset filters"
-            onClick={reset}
+            onClick={() => reset('filters')}
           >
             <RefreshIcon /> Reset
           </button>
@@ -162,23 +179,46 @@ export function MonthlyRedemptions() {
                 value={sort}
                 options={monthlySortOptions}
                 icon={<Icon name="sort" size={15} />}
-                onChange={(monthSort) => update({ monthSort })}
+                onChange={(monthSort) => {
+                  trackEvent(['sort'], { sort: monthSort });
+                  update({ monthSort });
+                }}
               />
             </div>
             <MonthlyTable
               rows={rows}
               priorMonths={priorMonths}
-              onSelect={setSelected}
+              onSelect={({ pair, cabin, frequency, outbound, inbound }) => {
+                trackDetails('monthly', pair.code, month, {
+                  cabin,
+                  frequency,
+                  priorMonths,
+                  warning: !!(
+                    outbound?.blackouts.over80Percent ||
+                    inbound?.blackouts.over80Percent
+                  ),
+                  sort,
+                  latest: month === latestMonth,
+                });
+                setSelected(pair);
+              }}
             />
           </>
         ) : (
           <div className="panel empty mt-4">
             <h2>No matching redemptions this month</h2>
             <p>Choose another month or clear your filters.</p>
-            <button className="primary" onClick={reset}>
+            <button className="primary" onClick={() => reset('empty')}>
               Clear filters
             </button>
-            <Link className="text-link" href={historyHref()} prefetch={false}>
+            <Link
+              className="text-link"
+              href={historyHref()}
+              prefetch={false}
+              onClick={() =>
+                trackEvent(['fullHistory'], { source: 'empty', month })
+              }
+            >
               View route history
             </Link>
           </div>
@@ -190,7 +230,7 @@ export function MonthlyRedemptions() {
               cabins: filters.cabins,
               hideBlocked: false,
             })}
-            historyHref={historyHref(selected)}
+            history={{ href: historyHref(selected), source: 'monthly' }}
             onClose={() => setSelected(undefined)}
           />
         )}

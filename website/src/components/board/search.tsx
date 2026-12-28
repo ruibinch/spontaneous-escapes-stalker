@@ -1,3 +1,4 @@
+import { trackEvent } from '@/analytics';
 import {
   airportCodes,
   getRoutePair,
@@ -134,7 +135,13 @@ export function Search({
         </button>
       )}
       {open && (
-        <Dialog title={title} onClose={close}>
+        <Dialog
+          title={title}
+          onClose={() => {
+            if (term && !results.length) trackEvent(['searchNoResults']);
+            close();
+          }}
+        >
           <input
             className="board-input"
             data-focus
@@ -187,6 +194,12 @@ export function Search({
               <button
                 key={country}
                 onClick={() => {
+                  trackEvent(['autocompleteSearchTermFilter'], {
+                    searchTerms: country,
+                    destinationCountry: country,
+                    type: 'country',
+                    source: 'search',
+                  });
                   update({ country, route: '', regions: [] });
                   close();
                 }}
@@ -202,6 +215,20 @@ export function Search({
                 <button
                   key={p.code}
                   onClick={() => {
+                    trackEvent(['autocompleteSearchTermFilter'], {
+                      searchTerms: from.code === 'SIN' ? to.name : p.code,
+                      ...(from.code === 'SIN' && {
+                        destinationCountry: to.country,
+                        destinationCity: to.name,
+                      }),
+                      type: 'route',
+                      route: p.code,
+                      source: term
+                        ? 'search'
+                        : other
+                        ? 'connections'
+                        : 'browse',
+                    });
                     update({
                       route: p.code,
                       country: '',

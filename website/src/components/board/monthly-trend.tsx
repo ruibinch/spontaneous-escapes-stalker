@@ -94,7 +94,7 @@ export function MonthlyTrend({
           const value = point(e);
           if (!recordedMonths.includes(value)) return setPreview(value);
           setPreview('');
-          onChange(value);
+          onChange(value, 'trend');
         }}
         onKeyDown={(e) => {
           const last = recordedMonths.length - 1;
@@ -111,7 +111,10 @@ export function MonthlyTrend({
           if (!Object.hasOwn(next, e.key)) return;
           e.preventDefault();
           setPreview('');
-          onChange(recordedMonths[Math.min(last, Math.max(0, next[e.key]))]);
+          onChange(
+            recordedMonths[Math.min(last, Math.max(0, next[e.key]))],
+            'trend',
+          );
         }}
       >
         <span className="trend-top">{max}</span>

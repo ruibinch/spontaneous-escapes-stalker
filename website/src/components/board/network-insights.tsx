@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/analytics';
 import {
   defaultFilters,
   getExploreHref,
@@ -88,7 +89,10 @@ export function NetworkInsights() {
                 label="Direction"
                 value={direction}
                 options={directionOptions}
-                onChange={(direction) => update({ direction })}
+                onChange={(direction) => {
+                  trackEvent(['directionFilter'], { direction });
+                  update({ direction });
+                }}
               />
             </div>
             <CabinFilter filters={filters} update={update} />
@@ -131,7 +135,10 @@ export function NetworkInsights() {
             <h2>No records for this period</h2>
             <button
               className="primary"
-              onClick={() => update({ period: 'all' })}
+              onClick={() => {
+                trackEvent(['fullHistory'], { source: 'empty' });
+                update({ period: 'all' });
+              }}
             >
               Show full history
             </button>
