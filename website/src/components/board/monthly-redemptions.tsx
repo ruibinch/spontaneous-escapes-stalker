@@ -105,7 +105,11 @@ export function MonthlyRedemptions() {
         <div className="monthly-filters">
           <div>
             <span className="field-label">Destination</span>
-            <Search board={board} title="Select destination" />
+            <Search
+              board={board}
+              title="Select destination"
+              otherRoutesLabel="Non-Singapore routes"
+            />
           </div>
           <RegionAndCabinFilters filters={filters} update={update} />
           <button
