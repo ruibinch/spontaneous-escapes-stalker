@@ -152,7 +152,7 @@ export function MonthlyTable({
     if (!entries.length) return null;
     return (
       <>
-        {other && <h2 className="mt-6 mb-3">Other routes</h2>}
+        {other && <h2 className="mt-6 mb-3">Non-Singapore routes</h2>}
         <div className={'month-table' + (other ? ' other-routes' : '')}>
           <div className="monthly-row monthly-head">
             <span>{other ? 'Route' : 'Destination'}</span>
