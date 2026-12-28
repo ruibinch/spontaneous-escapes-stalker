@@ -1,5 +1,5 @@
 import {
-  calendarMonths,
+  getCalendarMonths,
   monthLabel,
   periodLabel,
 } from '@/common/board/periods';
@@ -7,12 +7,10 @@ import { MONTHS_WITH_NO_REDEMPTION } from '@/common/months-data-info';
 import { ChevronDownIcon } from '@/components/icons/chevron-down';
 import { useState, type MouseEvent } from 'react';
 import type { TravelMonthProps } from './month-picker';
-import { calendarYears, latestMonth, recordedMonths } from './use-board';
+import { latestMonth, recordedMonths } from './use-board';
 
 function getTimeline() {
-  const months = calendarYears
-    .flatMap((year) => calendarMonths.map((m) => year + m))
-    .filter((m) => m >= recordedMonths[0] && m <= latestMonth);
+  const months = getCalendarMonths(recordedMonths[0], latestMonth);
   const series: string[][] = [];
   const gaps: string[][] = [];
   const recorded = new Set(recordedMonths);

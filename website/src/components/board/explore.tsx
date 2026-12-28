@@ -22,12 +22,15 @@ function CityName({ city }: { city: City }) {
 
 function Intro({ board }: { board: Board }) {
   const { pair, filters, period, update, showFullHistory } = board;
-  const place = filters.country || filters.regions.join(', ');
+  const place =
+    filters.country ||
+    filters.searchTerms.join(', ') ||
+    filters.regions.join(', ');
   const airports = pair
     ? [pair.from, pair.to].flatMap((c) => airportCodes[c.code] ?? [])
     : [];
   const showFull =
-    (pair || filters.country) &&
+    (pair || filters.country || filters.searchTerms.length > 0) &&
     (period.length !== recordedMonths.length || filters.months.length > 0);
   return (
     <>
@@ -75,7 +78,9 @@ function Intro({ board }: { board: Board }) {
         </span>
         <span>
           <CalendarIcon />
-          {periodLabel(period)}
+          {filters.period.includes(',')
+            ? filters.period.split(',').join(', ')
+            : periodLabel(period)}
           {showFull && (
             <button
               className="text-link underline underline-offset-4"
@@ -106,7 +111,7 @@ function Intro({ board }: { board: Board }) {
   );
 }
 
-export function BoardPreview() {
+export function Explore() {
   const board = useBoard();
   const { pair, filters, months, update } = board;
   return (

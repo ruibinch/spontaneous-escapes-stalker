@@ -296,7 +296,7 @@
 .board .fares button:hover {
   background: var(--hover);
 }
-.board .route-list button:focus-visible {
+.board .route-list :is(a, button):focus-visible {
   outline-offset: -3px;
 }
 .board .history-labels,

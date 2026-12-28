@@ -1,5 +1,6 @@
+import { getPageHref } from './urls';
 import { calendarMonths } from './periods';
-import { cabins, getRoutePair, type RoutePair } from './route-pairs';
+import { cabins, getCityCodes, type RoutePair } from './route-pairs';
 import type { RedemptionFilters } from './redemption-stats';
 
 export const sortOptions = {
@@ -12,6 +13,7 @@ export const sortOptions = {
 export interface BoardFilters extends RedemptionFilters {
   route: string;
   country: string;
+  searchTerms: string[];
   regions: string[];
   period: string;
   months: string[];
@@ -24,6 +26,7 @@ export interface BoardFilters extends RedemptionFilters {
 export const defaultFilters: BoardFilters = {
   route: '',
   country: '',
+  searchTerms: [],
   regions: [],
   cabins: [],
   period: 'post-covid',
@@ -47,9 +50,9 @@ export function getFilters(
   pairs: RoutePair[],
   regions: string[],
 ): BoardFilters {
-  const route = getRoutePair(pairs, params.get('route') ?? '')?.code ?? '';
+  const route = params.get('route') ?? '';
   const country = params.get('country') ?? '';
-  const cabin = params.get('cabin') ?? params.get('flightClass') ?? '';
+  const cabin = params.get('cabin') ?? '';
   const period = params.get('period') ?? '';
   const months = params.get('months')?.split(',') ?? [];
   const selectedRegions = params.get('region')?.split(',') ?? [];
@@ -60,12 +63,22 @@ export function getFilters(
     route,
     country:
       !route && pairs.some((p) => p.to.country === country) ? country : '',
+    searchTerms:
+      !route && !country
+        ? params
+            .get('searchTerm')
+            ?.split(',')
+            .map((term) => term.trim())
+            .filter(Boolean) ?? []
+        : [],
     regions: regions.filter((region) => selectedRegions.includes(region)),
     cabins: /^[YWJ,]+$/.test(cabin)
       ? cabins.filter((c) => cabin.includes(c))
       : [],
     period:
-      Object.keys(periodOptions).includes(period) || custom
+      Object.keys(periodOptions).includes(period) ||
+      custom ||
+      /^\d{4}(,\d{4})+$/.test(period)
         ? period
         : defaultFilters.period,
     months: calendarMonths.filter((m) => months.includes(m)),
@@ -79,17 +92,29 @@ export function getFilters(
   };
 }
 
+// Older searches could include several cities, countries and airport codes.
+export function matchesSearch(pair: RoutePair, terms: string[]) {
+  if (!terms.length) return true;
+  return [pair.from, pair.to].some((city) =>
+    [city.name, city.country, ...getCityCodes(city.code)].some((value) =>
+      terms.some((term) => term.toLowerCase() === value.toLowerCase()),
+    ),
+  );
+}
+
 export function getSharedParams(filters: BoardFilters) {
   const params = new URLSearchParams();
   if (filters.route) params.set('route', filters.route);
   if (filters.country) params.set('country', filters.country);
+  if (!filters.route && !filters.country && filters.searchTerms.length)
+    params.set('searchTerm', filters.searchTerms.join(','));
   if (filters.regions.length) params.set('region', filters.regions.join(','));
   if (filters.cabins.length) params.set('cabin', filters.cabins.join(''));
   if (filters.includeSilkAir) params.set('silk', '1');
   return params;
 }
 
-export function getFilterQuery(filters: BoardFilters) {
+export function getExploreHref(filters: BoardFilters) {
   const params = getSharedParams(filters);
   if (filters.period !== defaultFilters.period)
     params.set('period', filters.period);
@@ -98,6 +123,5 @@ export function getFilterQuery(filters: BoardFilters) {
   if (filters.both) params.set('both', '1');
   if (filters.hideBlocked) params.set('exclude', '80');
   if (filters.sort !== defaultFilters.sort) params.set('sort', filters.sort);
-  const query = params.toString();
-  return query ? '?' + query : '';
+  return getPageHref('/', params);
 }

@@ -1,4 +1,9 @@
-import { sortOptions, type BoardFilters } from '@/common/board/filters';
+import {
+  getExploreHref,
+  matchesSearch,
+  sortOptions,
+  type BoardFilters,
+} from '@/common/board/filters';
 import {
   getTimelineLayout,
   monthLabel,
@@ -9,6 +14,7 @@ import { directions } from '@/common/board/route-pairs';
 import { CalendarIcon } from '@/components/icons/calendar';
 import { ChevronLeftIcon } from '@/components/icons/chevron-left';
 import { ChevronRightIcon } from '@/components/icons/chevron-right';
+import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import {
   DestinationChart,
@@ -96,6 +102,7 @@ export function RouteOverview({ board }: { board: Board }) {
     .filter(
       (pair) =>
         pair.from.code === 'SIN' &&
+        matchesSearch(pair, filters.searchTerms) &&
         (!country || pair.to.country === country) &&
         (!regions.length || regions.includes(pair.region)),
     )
@@ -175,10 +182,19 @@ export function RouteOverview({ board }: { board: Board }) {
           </div>
         </div>
         {results.map((r) => (
-          <button
+          <Link
             className="history-row"
             key={r.pair.code}
-            onClick={() => selectRoute(r.pair.code)}
+            href={getExploreHref({
+              ...filters,
+              route: r.pair.code,
+              country: '',
+            })}
+            prefetch={false}
+            onNavigate={(event) => {
+              event.preventDefault();
+              selectRoute(r.pair.code);
+            }}
           >
             <span className="destination">
               <span className="iata">{r.pair.to.code}</span>
@@ -212,7 +228,7 @@ export function RouteOverview({ board }: { board: Board }) {
               })}
             </span>
             <ChevronRightIcon width={16} />
-          </button>
+          </Link>
         ))}
       </div>
     </>

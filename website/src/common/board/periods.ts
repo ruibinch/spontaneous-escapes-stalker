@@ -3,6 +3,17 @@ import { monthNumToNameMap, monthNumToShortNameMap } from '../months-map';
 export const calendarMonths = Object.keys(monthNumToNameMap).sort();
 export const postCovidStart = '202204';
 
+export function getCalendarMonths(start: string, end: string) {
+  const months = [];
+  for (let year = +start.slice(0, 4); year <= +end.slice(0, 4); year++) {
+    for (const m of calendarMonths) {
+      const month = year + m;
+      if (month >= start && month <= end) months.push(month);
+    }
+  }
+  return months;
+}
+
 export function monthLabel(month: string, full = false) {
   const names = full ? monthNumToNameMap : monthNumToShortNameMap;
   return names[month.slice(4)] + ' ' + month.slice(0, 4);
@@ -20,6 +31,10 @@ export function getPeriodMonths(months: string[], period: string) {
   if (period === '12' || period === '24') return months.slice(-Number(period));
   if (period === 'post-covid') return months.filter((m) => m >= postCovidStart);
   if (period === 'all') return months;
+  if (period.includes(',')) {
+    const years = period.split(',');
+    return months.filter((m) => years.includes(m.slice(0, 4)));
+  }
   const [start, end] = period.split('-');
   return months.filter((m) => m >= start && m <= end);
 }

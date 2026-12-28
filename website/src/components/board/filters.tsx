@@ -123,9 +123,10 @@ function CustomPeriod({
   onClose: () => void;
   update: UpdateFilters;
 }) {
-  const period = Object.hasOwn(periodOptions, filters.period)
-    ? getPeriodMonths(recordedMonths, filters.period)
-    : filters.period.split('-');
+  const period =
+    filters.period.includes(',') || Object.hasOwn(periodOptions, filters.period)
+      ? getPeriodMonths(recordedMonths, filters.period)
+      : filters.period.split('-');
   const first = recordedMonths[0];
   const last = recordedMonths[recordedMonths.length - 1];
   const [start, setStart] = useState(period[0] ?? first);
@@ -221,7 +222,12 @@ export function PeriodControl({
       <Select
         label="Period"
         value={custom ? 'custom' : filters.period}
-        options={{ ...periodOptions, custom: 'Custom range' }}
+        options={{
+          ...periodOptions,
+          custom: filters.period.includes(',')
+            ? filters.period.split(',').join(', ')
+            : 'Custom range',
+        }}
         onChange={(period) =>
           period === 'custom' ? setOpen(true) : update({ period })
         }

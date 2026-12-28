@@ -133,7 +133,7 @@ export function AboutDialog({
         </p>
         <footer>
           <Link
-            href={'/v3/changelog' + supportQuery}
+            href={'/changelog' + supportQuery}
             prefetch={false}
             onClick={onClose}
           >
@@ -141,7 +141,7 @@ export function AboutDialog({
             Changelog
           </Link>
           <Link
-            href={'/v3/feedback' + supportQuery}
+            href={'/feedback' + supportQuery}
             prefetch={false}
             onClick={onClose}
           >

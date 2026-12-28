@@ -2,6 +2,7 @@ import { FeedbackForm } from '@/components/board/feedback-form';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/feedback' },
   title: 'Feedback | Spontaneous Escapes Analysis Tool',
 };
 

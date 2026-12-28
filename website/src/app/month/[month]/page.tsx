@@ -1,40 +1,32 @@
-import { getMonthsList } from '@/common/get-data-time-range';
+import { getCalendarMonths } from '@/common/board/periods';
+import { getPageTitle } from '@/common/board/urls';
 import { MONTHS_WITH_MISSING_DATA } from '@/common/months-data-info';
-import { yyyymmToDate } from '@/common/yyyymm-to-date';
-import { ByMonthContent } from '@/components/by-month/content';
-import { MissingMonthData } from '@/components/by-month/missing-month-data';
-import { SearchParamsContextProvider } from '@/contexts/search-params-context';
-import monthSummaryAnalysisList from '@/static/month-summary-analysis.json';
-import { eachMonthOfInterval, format } from 'date-fns';
-
-type ByMonthParams = Promise<{ month: string }>;
+import { MonthlyRedemptions } from '@/components/board/monthly-redemptions';
+import archive from '@/static/archive.generated.json';
+import type { Metadata } from 'next';
+import '../monthly.css';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  // Include the historical gaps so bookmarks still explain missing data.
-  const months = getMonthsList();
-  return eachMonthOfInterval({
-    start: yyyymmToDate(MONTHS_WITH_MISSING_DATA[0]),
-    end: yyyymmToDate(months[months.length - 1]),
-  }).map((date) => ({ month: format(date, 'yyyyMM') }));
+  const months = Object.keys(archive.months);
+  const start = MONTHS_WITH_MISSING_DATA[0];
+  const end = months[months.length - 1];
+  return getCalendarMonths(start, end).map((month) => ({ month }));
 }
 
-export default async function ByMonth({ params }: { params: ByMonthParams }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ month: string }>;
+}): Promise<Metadata> {
   const { month } = await params;
-  const monthSummaryAnalysisEntry = monthSummaryAnalysisList.find(
-    (entry) => entry.month === month,
-  );
-  if (!monthSummaryAnalysisEntry) {
-    return <MissingMonthData monthsList={getMonthsList()} month={month} />;
-  }
+  return {
+    title: getPageTitle('/month', undefined, month),
+    alternates: { canonical: '/month/' + month },
+  };
+}
 
-  return (
-    <SearchParamsContextProvider>
-      <ByMonthContent
-        month={month}
-        monthSummaryAnalysisEntry={monthSummaryAnalysisEntry}
-      />
-    </SearchParamsContextProvider>
-  );
+export default function MonthPage() {
+  return <MonthlyRedemptions />;
 }

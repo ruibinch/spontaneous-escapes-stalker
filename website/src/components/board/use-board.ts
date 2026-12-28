@@ -1,14 +1,22 @@
+import { getBookmarkParams } from '@/common/board/bookmarks';
 import {
   defaultFilters,
-  getFilterQuery,
+  getExploreHref,
   getFilters,
   type BoardFilters,
 } from '@/common/board/filters';
 import { getMonthWindows, getPeriodMonths } from '@/common/board/periods';
 import { getRoutePairs } from '@/common/board/route-pairs';
+import {
+  getPageHref,
+  getPageTitle,
+  getTab,
+  siteUrl,
+} from '@/common/board/urls';
 import { decodeRoutes } from '@/common/redemption-archive';
 import { useSearchParams } from '@/hooks/use-search-params';
 import archive from '@/static/archive.generated.json';
+import { usePathname } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
 
 const routes = decodeRoutes(archive);
@@ -25,22 +33,44 @@ export const regions = Array.from(new Set(routes.map((r) => r.region))).sort();
 export type UpdateFilters = (changes: Partial<BoardFilters>) => void;
 
 export function useArchive() {
-  const { searchParams } = useSearchParams();
-  const includeSilkAir = searchParams.get('silk') === '1';
+  const path = usePathname();
+  const { searchParams: query } = useSearchParams();
+  const includeSilkAir = query.get('silk') === '1';
   const pairs = useMemo(
     () => getRoutePairs(routes, includeSilkAir),
     [includeSilkAir],
+  );
+  const searchParams = useMemo(
+    () => getBookmarkParams(path, query, pairs, recordedMonths),
+    [path, query, pairs],
   );
   const filters = getFilters(searchParams, pairs, regions);
   const pair = pairs.find((p) => p.code === filters.route);
 
   useEffect(() => {
-    if (filters.route && searchParams.get('route') !== filters.route) {
-      const url = new URL(window.location.href);
-      url.searchParams.set('route', filters.route);
-      window.history.replaceState(null, '', url);
+    const tab = getTab(path);
+    const url = new URL(window.location.href);
+    // The search params listener runs after the static page has hydrated.
+    if (
+      !tab ||
+      path !== url.pathname ||
+      query.toString() !== url.searchParams.toString()
+    )
+      return;
+    const href = getPageHref(tab, searchParams);
+    if (href !== path + url.search) {
+      window.history.replaceState(null, '', href + url.hash);
     }
-  }, [filters.route, searchParams]);
+    // Route and month changes use native history, so Next keeps the metadata
+    // from the previous page until the next server navigation.
+    const title = getPageTitle(tab, pair, searchParams.get('month'));
+    if (document.title !== title) document.title = title;
+    const canonical = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+    if (canonical && canonical.href !== siteUrl + window.location.pathname)
+      canonical.href = siteUrl + window.location.pathname;
+  }, [pair, path, query, searchParams]);
 
   return { pairs, pair, filters, searchParams };
 }
@@ -60,7 +90,7 @@ export function useBoard() {
   ) => {
     const next = { ...filters, ...changes };
     if (changes.period || changes.months) next.window = 0;
-    const url = window.location.pathname + getFilterQuery(next);
+    const url = getExploreHref(next);
     const placeChanged =
       next.route !== filters.route || next.country !== filters.country;
     if (placeChanged || history === 'push') {

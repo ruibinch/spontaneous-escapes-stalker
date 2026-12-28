@@ -75,6 +75,43 @@ function getRedemptions(route: RouteAnalysisEntry, includeSilkAir: boolean) {
   return redemptions;
 }
 
+type Route = Omit<RouteAnalysisEntry, 'details'>;
+
+function getRouteCities(route: Route) {
+  const origin = {
+    name: route.origin,
+    code: route.originIata,
+    country: route.originCountry,
+  };
+  const destination = {
+    name: route.destination,
+    code: route.destinationIata,
+    country: route.destinationCountry,
+  };
+  const outbound =
+    origin.code === 'SIN' ||
+    (destination.code !== 'SIN' &&
+      (origin.name.localeCompare(destination.name, 'en') ||
+        origin.code.localeCompare(destination.code, 'en')) < 0);
+  const [from, to] = outbound ? [origin, destination] : [destination, origin];
+  const code = from.code + to.code;
+  return { from, to, code, outbound };
+}
+
+export function getCityPairs(routes: Route[]) {
+  return new Map(
+    routes.map((route) => {
+      const pair = getRouteCities(route);
+      return [pair.code, pair];
+    }),
+  );
+}
+
+export function getCityCodes(city: string) {
+  const airports = airportCodes[city] ?? [];
+  return airports.includes(city) ? airports : [city, ...airports];
+}
+
 /**
  * Group by city, keeping Singapore first and otherwise sorting by city name.
  * A pair can have records in only one direction.
@@ -85,23 +122,7 @@ export function getRoutePairs(
 ) {
   const pairs = new Map<string, RoutePair>();
   for (const route of routes) {
-    const origin = {
-      name: route.origin,
-      code: route.originIata,
-      country: route.originCountry,
-    };
-    const destination = {
-      name: route.destination,
-      code: route.destinationIata,
-      country: route.destinationCountry,
-    };
-    const outbound =
-      origin.code === 'SIN' ||
-      (destination.code !== 'SIN' &&
-        (origin.name.localeCompare(destination.name, 'en') ||
-          origin.code.localeCompare(destination.code, 'en')) < 0);
-    const [from, to] = outbound ? [origin, destination] : [destination, origin];
-    const code = from.code + to.code;
+    const { from, to, code, outbound } = getRouteCities(route);
     const pair: RoutePair = pairs.get(code) ?? {
       from,
       to,
@@ -128,10 +149,8 @@ export function getRoutePair(pairs: RoutePair[], value: string) {
   const code = value.toUpperCase().replace(/[\s/↔→⇄-]/g, '');
   if (code.length !== 6) return;
   return pairs.find(({ from, to }) =>
-    [from.code, ...(airportCodes[from.code] ?? [])].some((a) =>
-      [to.code, ...(airportCodes[to.code] ?? [])].some(
-        (b) => a + b === code || b + a === code,
-      ),
+    getCityCodes(from.code).some((a) =>
+      getCityCodes(to.code).some((b) => a + b === code || b + a === code),
     ),
   );
 }
