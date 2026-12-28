@@ -1,0 +1,976 @@
+.board-layout {
+  display: grid;
+  grid-template-columns: clamp(245px, 20%, 300px) minmax(0, 1fr);
+  min-height: calc(100vh - 72px);
+  max-width: 2048px;
+  margin: auto;
+}
+.board .board-filters {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 28px 22px;
+}
+.board .filters-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-height: 27px;
+}
+.board .filters-heading h2 {
+  font-size: 16px;
+}
+.board .filters-heading > svg {
+  color: var(--brand);
+}
+.board .filters-heading button {
+  margin-left: auto;
+  font-size: 13px;
+}
+.board .text-link svg {
+  width: 14px;
+  height: 14px;
+}
+.board .toggle-filters,
+.board .mobile-actions {
+  display: none;
+}
+.board #filter-fields {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.board .exclude {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 4px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.board .exclude input {
+  margin-top: 2px;
+}
+.board .board-stage {
+  padding: 29px clamp(24px, 3.1vw, 55px) 55px;
+  min-width: 0;
+}
+.board .board-intro,
+.board .section-title,
+.board .window-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.board .window-control small {
+  font-weight: 400;
+}
+.board .board-context {
+  display: flex;
+  align-items: center;
+  gap: 8px 21px;
+  color: var(--secondary);
+  flex-wrap: wrap;
+  margin: 10px 0 22px;
+  font-size: 14px;
+}
+.board .board-context > span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.board .board-context svg {
+  width: 15px;
+  height: 15px;
+}
+.board .window-control {
+  padding: 9px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.board .empty {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: 42px 15px;
+  text-align: center;
+}
+.board .history-heading {
+  margin: 24px 0 8px;
+}
+.board .history-heading small {
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left: 8px;
+}
+.board .history-heading select {
+  font-size: 13px;
+  min-height: 36px;
+  max-width: 210px;
+}
+.board .legend,
+.board .legend > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.board .legend {
+  gap: 9px 17px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.board .outbound {
+  --series: var(--outbound);
+  color: var(--brand);
+}
+.board .inbound {
+  --series: var(--inbound);
+  color: var(--inbound-ink);
+}
+.board .both {
+  --series: var(--brand);
+  color: var(--brand);
+}
+.board .marker,
+.board .tiles i {
+  border: 1px solid var(--series, #788cab);
+  background: var(--series, transparent);
+  border-radius: 2px;
+}
+.board .marker {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+.board .trend {
+  padding: 18px 22px 16px;
+}
+.board .trend h2 {
+  font-size: 16px;
+}
+.board .column-chart {
+  position: relative;
+  display: flex;
+  height: 110px;
+  margin: 28px 0 23px;
+  background: repeating-linear-gradient(
+    to top,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+}
+.board .y-axis {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  top: -7px;
+  bottom: -7px;
+  left: -23px;
+  width: 18px;
+  font-size: 10px;
+  color: var(--secondary);
+}
+.board .column-chart button {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.board .column-chart button:hover {
+  background: var(--hover);
+}
+.board .bar-group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+}
+.board .bar {
+  max-width: 28px;
+  width: 31%;
+  position: relative;
+  border-radius: 3px 3px 0 0;
+  background: var(--series);
+}
+.board .bar b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 550;
+  font-size: 12px;
+  bottom: 100%;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 0 2px;
+}
+@container (width < 48px) {
+  .board .bar b {
+    display: none;
+  }
+  .board .bar-group {
+    gap: 2px;
+  }
+}
+.board .month-axis {
+  display: grid;
+  text-align: center;
+  width: 100%;
+  font-size: 11px;
+  line-height: 1.2;
+  row-gap: 6px;
+  color: var(--secondary);
+}
+.board .axis-year {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  font-weight: 600;
+  container-type: inline-size;
+}
+.board .axis-year::before,
+.board .axis-year::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--edge);
+}
+.board .axis-year span {
+  padding-inline: 5px;
+}
+.board .axis-year span:last-child {
+  display: none;
+}
+@container (width < 38px) {
+  .board .axis-year span:first-child {
+    display: none;
+  }
+  .board .axis-year span:last-child {
+    display: block;
+    padding: 0;
+  }
+}
+.board .column-chart .month-axis {
+  position: absolute;
+  inset-inline: 0;
+  font-size: 12px;
+  top: calc(100% + 4px);
+}
+.board .column-chart:has(.axis-year) {
+  margin-bottom: 42px;
+}
+.board .column-chart .axis-year {
+  order: 1;
+  margin-inline: 2px;
+}
+.board .route-list {
+  overflow: hidden;
+  margin-top: 12px;
+}
+.board .history-row {
+  display: grid;
+  grid-template-columns:
+    min(24%, 220px) min(11%, 96px) min(11%, 96px) minmax(0, 1fr)
+    16px;
+  font-weight: 550;
+  min-height: 51px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 9px 16px;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.board .history-row:hover,
+.board .fares button:hover {
+  background: var(--hover);
+}
+.board .route-list button:focus-visible {
+  outline-offset: -3px;
+}
+.board .history-labels,
+.board .history-labels:hover {
+  background: var(--tint);
+  color: var(--secondary);
+  font-size: 12px;
+  min-height: 44px;
+  border: none;
+}
+.board .history-labels button {
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: left;
+}
+.board .history-labels button:not(:first-child),
+.board .history-row > :is(.outbound, .inbound) {
+  justify-content: center;
+  text-align: center;
+}
+.board .history-labels button[aria-pressed='true'] {
+  color: var(--brand);
+  font-weight: 650;
+}
+.board .destination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 7px;
+  line-height: 1.2;
+}
+.board .destination .iata {
+  font-size: 11px;
+}
+.board .fraction {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.board .fraction small {
+  font-size: 0.85em;
+  font-weight: 500;
+}
+.board .track {
+  display: flex;
+  gap: 3px;
+  text-align: center;
+  margin-inline: 12px;
+}
+.board .track .month-axis {
+  column-gap: inherit;
+}
+.board .tiles {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+.board .tiles i {
+  height: 9px;
+}
+.board .tiles[data-year-start] i {
+  margin-left: 2px;
+}
+.board .tiles:has(+ [data-year-start]) i {
+  margin-right: 2px;
+}
+.board .route-title,
+.board .city {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.board .city .iata {
+  font-size: 20px;
+  padding: 2px 9px;
+}
+.board .route-title svg {
+  color: var(--secondary);
+}
+.board .route-summary,
+.board .comparisons {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.board .comparisons {
+  grid-template-columns: 1fr 1.33fr;
+}
+.board .direction-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 24px;
+}
+.board .direction-totals .flight-codes {
+  color: var(--ink);
+  font-size: 14px;
+}
+.board .direction-totals .fraction {
+  font-size: 34px;
+  display: block;
+  letter-spacing: -0.04em;
+}
+.board .direction-totals .fraction small {
+  font-size: 0.55em;
+  letter-spacing: 0;
+}
+.board .direction-totals > div + div {
+  padding-left: 23px;
+  border-left: 1px solid var(--line);
+}
+.board .direction-totals > div > small {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.board .comparison-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 14px;
+  min-height: 42px;
+  font-weight: 500;
+}
+.board .comparison-row > span:not(:first-child) {
+  text-align: right;
+}
+.board .comparison-row + .comparison-row,
+.board .cabin-row,
+.board .fares button {
+  border-top: 1px solid var(--line);
+}
+.board .comparisons .panel:last-child {
+  padding-block: 9px;
+}
+.board .cabin-row,
+.board .fares button {
+  width: 100%;
+  display: flex;
+}
+.board .cabin-row:hover,
+.board .cabin-row:focus-visible {
+  background: var(--hover);
+}
+.board .cabin-row.muted:not(:hover) .comparison-row {
+  filter: grayscale(1);
+  color: var(--secondary);
+}
+.board .cabin-row.muted:not(:hover) .comparison-row * {
+  color: inherit;
+}
+.board .meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  justify-content: flex-end;
+}
+.board .meter > span:first-child {
+  background: var(--line);
+  border-radius: 2px;
+  height: 6px;
+  flex: 1;
+}
+.board .meter i {
+  display: block;
+  background: var(--series);
+  border-radius: inherit;
+  height: 100%;
+}
+.board .route-summary h2 + p {
+  margin: 4px 0 10px;
+}
+.board .heatmap {
+  display: grid;
+  grid-template-columns: calc(50% + 48px) 1fr;
+  gap: 4px;
+}
+.board .heatmap > div + div h3 {
+  visibility: hidden;
+}
+.board .heat-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.board .heat-row.heat-labels > span:first-child,
+.board .heat-row > .flight-codes {
+  width: 96px;
+  flex: none;
+}
+.board .heat-row > span:not(.flight-codes),
+.board .heat-row button {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 4px;
+}
+.board .heat-row.heat-labels > span {
+  height: 20px;
+  font-weight: 400;
+  color: var(--secondary);
+}
+.board .heatmap > div + div .heat-row .flight-codes,
+.board .heatmap > div + div .heat-labels span:first-child {
+  display: none;
+}
+.board .heatmap h3 {
+  margin: 14px 0 8px;
+}
+.board .years,
+.board .blocked {
+  background: var(--tint);
+  color: var(--secondary);
+}
+.board .years[data-level='1'] {
+  background: #d5e6ff;
+  color: #183f78;
+}
+.board .years[data-level='2'] {
+  background: #b4d2ff;
+  color: #183662;
+}
+.board .years[data-level='3'] {
+  background: #84abea;
+  color: #122f58;
+}
+.board .years[data-level='4'] {
+  background: #3460b5;
+  color: white;
+}
+.board .years[data-level='5'] {
+  background: var(--navy);
+  color: white;
+}
+.board .years:hover,
+.board .years[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+}
+.board .blocked[data-level='1'] {
+  background: #ffebe3;
+  color: #842413;
+}
+.board .blocked[data-level='2'] {
+  background: #ffcab9;
+  color: #842413;
+}
+.board .blocked[data-level='3'] {
+  background: #ff927b;
+  color: #611809;
+}
+.board .blocked[data-level='4'] {
+  background: #b93423;
+  color: white;
+}
+.board .blocked[data-level='5'] {
+  background: #861f12;
+  color: white;
+}
+.board .missing {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--tint) 0 4px,
+    var(--edge) 4px 5px
+  );
+}
+.board .no-fare {
+  border: 1px solid var(--line);
+  color: var(--secondary);
+}
+.board .heat-scale {
+  display: inline-flex;
+  gap: 2px;
+}
+.board .heat-scale i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+.board .fares .comparison-row {
+  padding: 8px 16px;
+}
+.board .fares > .comparison-row {
+  background: var(--tint);
+  font-size: 13px;
+  color: var(--secondary);
+}
+.board .fare-badges,
+.board .fare-badges > span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.board .fare-badges > span {
+  gap: 3px;
+}
+.board .warning {
+  color: var(--warning);
+}
+.board .fare-leg {
+  margin-top: 18px;
+}
+.board .fare-leg h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--tint);
+  padding: 8px;
+  border-radius: 4px;
+}
+.board .fare {
+  padding: 9px 5px 5px;
+  font-size: 14px;
+}
+.board .fare + .fare {
+  border-top: 1px solid var(--line);
+}
+.board .fare small {
+  display: block;
+  margin: 3px 0;
+}
+.board .fare details {
+  color: var(--secondary);
+  font-size: 13px;
+}
+.board .fare summary {
+  cursor: pointer;
+}
+.board .fare summary span {
+  float: right;
+}
+@media (max-width: 1220px) {
+  .board .board-stage {
+    padding-inline: 25px;
+  }
+  .board .history-row {
+    grid-template-columns: 24% 12% 12% minmax(0, 1fr) 16px;
+    padding-inline: 12px;
+  }
+  .board .comparisons {
+    grid-template-columns: 1fr;
+  }
+  .board .direction-totals {
+    margin-top: 12px;
+  }
+  .board .direction-totals .fraction {
+    font-size: 28px;
+  }
+  .board .heat-row {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1040px) {
+  .board .board-stage {
+    padding-inline: 20px;
+  }
+  .board .board-filters {
+    padding-inline: 16px;
+  }
+  .board .history-row {
+    font-size: 13px;
+  }
+  .board .history-labels {
+    font-size: 11px;
+  }
+  .board .destination {
+    gap: 6px;
+  }
+  .board .destination .iata {
+    padding: 2px 5px;
+    font-size: 10px;
+  }
+  .board .track {
+    gap: 2px;
+    margin-inline: 4px;
+  }
+  .board .track .month-axis {
+    font-size: 10px;
+  }
+  .board .city .iata {
+    font-size: 16px;
+  }
+  .board .bar b {
+    display: none;
+  }
+  .board .column-chart {
+    margin-left: 15px;
+  }
+}
+@media (max-width: 860px) {
+  .board-layout {
+    display: block;
+    min-height: 0;
+  }
+  .board .board-filters {
+    padding: 12px 4%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .board .filters-heading,
+  .board #filter-fields:not(.expanded),
+  .board kbd {
+    display: none;
+  }
+  .board .toggle-filters {
+    display: flex;
+    width: auto;
+    color: var(--brand);
+    font-size: 13px;
+    min-height: 40px;
+    flex: none;
+  }
+  .board .toggle-filters span {
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 600;
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 20px;
+  }
+  .board .search-box {
+    height: 40px;
+    min-height: 40px;
+  }
+  .board .mobile-actions {
+    display: flex;
+    margin-top: 0;
+  }
+  .board .board-stage {
+    padding: 20px 4% 48px;
+  }
+  .board .board-context {
+    margin: 10px 0 16px;
+    gap: 6px 14px;
+    font-size: 12px;
+  }
+  .board .board-context .text-link {
+    font-size: 12px;
+  }
+  .board .board-context svg {
+    width: 13px;
+    height: 13px;
+  }
+  .board .window-control {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .board .window-control select {
+    font-size: 13px;
+  }
+  .board .history-heading select {
+    font-size: 12px;
+    max-width: 180px;
+  }
+  .board .history-heading svg:first-child {
+    display: none;
+  }
+  .board .history-heading svg + select {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .board .board-intro {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .board .board-intro .segment button {
+    flex: 1;
+    padding: 4px;
+    font-size: 12px;
+  }
+  .board .trend {
+    padding: 14px;
+  }
+  .board .trend h2 {
+    font-size: 15px;
+  }
+  .board .trend .legend {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .board .column-chart {
+    height: 87px;
+    margin-top: 14px;
+    margin-left: 20px;
+    margin-bottom: 24px;
+  }
+  .board .column-chart .month-axis,
+  .board .y-axis {
+    font-size: 10px;
+  }
+  .board .bar-group {
+    gap: 2px;
+  }
+  .board .bar {
+    width: 36%;
+    border-radius: 2px 2px 0 0;
+  }
+  .board .history-heading small {
+    display: block;
+    font-size: 12px;
+    margin: 4px 0 0;
+  }
+  .board .history-row {
+    grid-template-columns: 1.65fr 1fr 1fr;
+    row-gap: 10px;
+    padding: 12px 9px;
+    text-align: center;
+  }
+  .board .history-labels {
+    padding-block: 9px;
+    row-gap: 13px;
+  }
+  .board .history-labels button {
+    justify-content: center;
+  }
+  .board .history-labels button:first-child {
+    justify-content: flex-start;
+  }
+  .board .history-row > svg {
+    display: none;
+  }
+  .board .track {
+    grid-column: 1/-1;
+    margin: 0;
+    gap: 3px;
+  }
+  .board .tiles {
+    gap: 2px;
+  }
+  .board .tiles i {
+    height: 7px;
+  }
+  .board .destination {
+    text-align: left;
+  }
+  .board .window-control {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .board .route-title {
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 21px;
+  }
+  .board .city {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+  .board .route-title svg {
+    width: 18px;
+  }
+  .board .route-summary,
+  .board .comparisons {
+    gap: 12px;
+  }
+  .board .direction-totals > div + div {
+    padding-left: 12px;
+  }
+  .board .direction-totals .flight-codes {
+    font-size: 13px;
+  }
+  .board .direction-totals .fraction {
+    font-size: 26px;
+  }
+  .board .direction-totals > div > small {
+    font-size: 11px;
+    white-space: normal;
+  }
+  .board .comparison-row {
+    font-size: 12px;
+    grid-template-columns: 1.45fr 1fr 1fr;
+    gap: 6px;
+  }
+  .board .comparison-row > span:not(:first-child) {
+    text-align: center;
+  }
+  .board .flight-codes {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .board .meter {
+    font-size: 12px;
+    justify-content: center;
+  }
+  .board .meter > span:first-child {
+    display: none;
+  }
+  .board .meter span:only-child {
+    display: block;
+  }
+  .board .heatmap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .board .heatmap > div + div .heat-row .flight-codes {
+    display: inline-flex;
+  }
+  .board .heatmap > div + div .heat-labels span:first-child {
+    display: block;
+  }
+  .board .heatmap > div + div h3 {
+    visibility: visible;
+  }
+  .board .heat-row > .flight-codes,
+  .board .heat-row.heat-labels > span:first-child {
+    flex: none;
+    width: 70px;
+  }
+  .board .heat-row {
+    gap: 3px;
+  }
+  .board .heat-row .flight-codes {
+    font-size: 10px;
+    gap: 1px;
+  }
+  .board .heatmap h3 {
+    font-size: 15px;
+  }
+  .board .fares .comparison-row {
+    grid-template-columns: 0.9fr 1fr 1fr;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .board .fare-badges {
+    gap: 3px;
+    justify-content: center;
+  }
+  .board .cabin-badge {
+    font-size: 11px;
+    min-width: 23px;
+  }
+  .board .check {
+    font-size: 13px;
+  }
+  .board .section-title {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .board .trend .marker {
+    width: 8px;
+    height: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .board .board-stage {
+    padding-inline: 10px;
+  }
+  .board .panel {
+    padding: 12px 10px;
+  }
+  .board .heat-row {
+    gap: 2px;
+    font-size: 10px;
+  }
+  .board .route-title {
+    font-size: 19px;
+    gap: 9px;
+  }
+  .board .comparison-row .flight-codes {
+    font-size: 10px;
+    gap: 2px;
+  }
+  .board .column-chart .month-axis {
+    font-size: 9px;
+  }
+}
