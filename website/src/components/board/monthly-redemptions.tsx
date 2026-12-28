@@ -2,7 +2,7 @@
 
 import {
   defaultFilters,
-  getFilterQuery,
+  getExploreHref,
   getSharedParams,
   type BoardFilters,
 } from '@/common/board/filters';
@@ -11,9 +11,11 @@ import {
   monthlySortOptions,
   type MonthlySort,
 } from '@/common/board/monthly';
-import { postCovidStart } from '@/common/board/periods';
+import { monthLabel, postCovidStart } from '@/common/board/periods';
 import { getPairStats } from '@/common/board/redemption-stats';
 import type { RoutePair } from '@/common/board/route-pairs';
+import { getPageHref } from '@/common/board/urls';
+import { MONTHS_WITH_NO_REDEMPTION } from '@/common/months-data-info';
 import { RefreshIcon } from '@/components/icons/refresh';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -29,8 +31,7 @@ import { latestMonth, recordedMonths, useArchive } from './use-board';
 
 function useMonthlyBoard() {
   const { searchParams, filters, pairs, pair } = useArchive();
-  const requested = searchParams.get('month') ?? '';
-  const month = recordedMonths.includes(requested) ? requested : latestMonth;
+  const month = searchParams.get('month') || latestMonth;
   const order = searchParams.get('sort') ?? '';
   const sort = Object.hasOwn(monthlySortOptions, order)
     ? (order as MonthlySort)
@@ -46,11 +47,7 @@ function useMonthlyBoard() {
     params.set('month', changes.month ?? month);
     const nextSort = changes.monthSort ?? sort;
     if (nextSort !== 'rare') params.set('sort', nextSort);
-    window.history.replaceState(
-      null,
-      '',
-      window.location.pathname + '?' + params,
-    );
+    window.history.replaceState(null, '', getPageHref('/month', params));
   }
 
   const reset = () =>
@@ -66,6 +63,42 @@ export function MonthlyRedemptions() {
   const board = useMonthlyBoard();
   const { filters, pairs, update, reset, month, sort } = board;
   const [selected, setSelected] = useState<RoutePair>();
+  const travelMonth = { month, onChange: (month: string) => update({ month }) };
+  if (!recordedMonths.includes(month)) {
+    const paused = month >= '202004' && month <= '202203';
+    const reason = MONTHS_WITH_NO_REDEMPTION.includes(month)
+      ? 'No redemptions'
+      : 'Missing records';
+    return (
+      <div className="board">
+        <BoardHeader filters={filters} update={update} />
+        <main className="monthly">
+          <div className="monthly-intro">
+            <h1>Monthly redemptions</h1>
+            <MonthPicker {...travelMonth} />
+          </div>
+          <section className="panel empty mt-4">
+            <h2>
+              {paused
+                ? 'Spontaneous Escapes was paused'
+                : reason + ' for ' + monthLabel(month, true)}
+            </h2>
+            <p>
+              {paused
+                ? 'There were no releases from April 2020 to March 2022 due to COVID-19.'
+                : 'This month is excluded from the archive totals.'}
+            </p>
+            <button
+              className="primary"
+              onClick={() => update({ month: latestMonth })}
+            >
+              View latest month
+            </button>
+          </section>
+        </main>
+      </div>
+    );
+  }
   const { rows, counts, routes, priorMonths } = getMonthlyRedemptions(
     pairs,
     recordedMonths,
@@ -74,13 +107,12 @@ export function MonthlyRedemptions() {
     sort,
   );
   const total = counts[month];
-  const travelMonth = { month, onChange: (month: string) => update({ month }) };
   const historyHref = (pair?: RoutePair) =>
-    '/v3' +
-    getFilterQuery({
+    getExploreHref({
       ...defaultFilters,
       route: pair?.code ?? filters.route,
       country: pair ? '' : filters.country,
+      searchTerms: pair ? [] : filters.searchTerms,
       regions: pair ? [] : filters.regions,
       cabins: filters.cabins,
       includeSilkAir: filters.includeSilkAir,

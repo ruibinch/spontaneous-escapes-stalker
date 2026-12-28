@@ -1,9 +1,11 @@
+import { getPageTitle } from '@/common/board/urls';
 import { NetworkInsights } from '@/components/board/network-insights';
 import type { Metadata } from 'next';
 import './insights.css';
 
 export const metadata: Metadata = {
-  title: 'Insights | Spontaneous Escapes Analysis Tool',
+  alternates: { canonical: '/insights' },
+  title: getPageTitle('/insights'),
 };
 
 export default function InsightsPage() {

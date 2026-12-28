@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import path from 'path';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/changelog' },
   title: 'Changelog | Spontaneous Escapes Analysis Tool',
 };
 

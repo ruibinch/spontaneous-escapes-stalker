@@ -1,11 +1,19 @@
 import { AnalyticsScript } from '@/analytics';
+import { siteUrl } from '@/common/board/urls';
+import archive from '@/static/archive.generated.json';
 import type { Metadata } from 'next';
 import { Providers } from './providers';
 import '../styles/globals.css';
+import './board.css';
+import './explore.css';
+
+const months = Object.keys(archive.months);
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'KrisFlyer Spontaneous Escapes Analysis Tool',
-  description: 'Analysis of past KrisFlyer Spontaneous Escapes redemptions',
+  description:
+    'Explore Singapore Airlines Spontaneous Escapes redemptions by route, cabin and travel month. Compare both directions, seasonal patterns and blackout dates.',
   applicationName: 'KrisFlyer SEAT',
   icons: {
     icon: [
@@ -42,7 +50,9 @@ export default function RootLayout({
       <AnalyticsScript />
 
       <body>
-        <Providers>{children}</Providers>
+        <Providers latestMonth={months[months.length - 1]}>
+          {children}
+        </Providers>
       </body>
     </html>
   );

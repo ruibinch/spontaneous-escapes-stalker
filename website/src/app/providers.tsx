@@ -1,20 +1,25 @@
 'use client';
 
-import { HeroUIProvider } from '@heroui/react';
 import { ThemeProvider } from 'next-themes';
-import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
-import { Layout } from '../layout/layout';
+import type { ReactNode } from 'react';
+import { FeedbackDraftProvider } from '@/components/board/feedback-draft';
+import { BoardNavigation } from '@/components/board/navigation';
+import { SearchParamsContextProvider } from '@/contexts/search-params-context';
 
-export function Providers({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  const segment = useSelectedLayoutSegment();
-
+export function Providers({
+  children,
+  latestMonth,
+}: {
+  children: ReactNode;
+  latestMonth: string;
+}) {
   return (
-    // HeroUI Link component will use nextjs' router for navigation
-    <HeroUIProvider navigate={router.push}>
-      <ThemeProvider defaultTheme="light" attribute="class" enableSystem>
-        {segment === 'v3' ? children : <Layout>{children}</Layout>}
-      </ThemeProvider>
-    </HeroUIProvider>
+    <ThemeProvider defaultTheme="light" attribute="class" enableSystem>
+      <SearchParamsContextProvider>
+        <BoardNavigation latestMonth={latestMonth}>
+          <FeedbackDraftProvider>{children}</FeedbackDraftProvider>
+        </BoardNavigation>
+      </SearchParamsContextProvider>
+    </ThemeProvider>
   );
 }

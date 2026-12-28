@@ -1,34 +1,31 @@
-import { ByRouteContent } from '@/components/by-route/content';
-import { SearchParamsContextProvider } from '@/contexts/search-params-context';
+import { getCityPairs } from '@/common/board/route-pairs';
+import { getPageTitle } from '@/common/board/urls';
+import { Explore } from '@/components/board/explore';
 import archive from '@/static/archive.generated.json';
-import { notFound } from 'next/navigation';
-
-type ByRouteParams = Promise<{ route: string }>;
+import type { Metadata } from 'next';
 
 export const dynamicParams = false;
 
+const pairs = getCityPairs(archive.routes);
+
 export function generateStaticParams() {
-  return archive.routes.map(({ originIata, destinationIata }) => ({
-    route: originIata + destinationIata,
-  }));
+  return Array.from(pairs.keys(), (route) => ({ route }));
 }
 
-export default async function ByRoute({ params }: { params: ByRouteParams }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ route: string }>;
+}): Promise<Metadata> {
   const { route } = await params;
-  const routeAnalysisEntry = archive.routes.find(
-    ({ originIata, destinationIata }) => originIata + destinationIata === route,
-  );
-  if (!routeAnalysisEntry) {
-    notFound();
-  }
+  const pair = pairs.get(route);
+  if (!pair) return {};
+  return {
+    title: getPageTitle('/', pair),
+    alternates: { canonical: '/route/' + route },
+  };
+}
 
-  const { origin, destination, originIata, destinationIata } =
-    routeAnalysisEntry;
-  return (
-    <SearchParamsContextProvider>
-      <ByRouteContent
-        routeMetadata={{ origin, destination, originIata, destinationIata }}
-      />
-    </SearchParamsContextProvider>
-  );
+export default function RoutePage() {
+  return <Explore />;
 }

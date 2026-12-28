@@ -68,7 +68,7 @@ export function Search({
     ? pair.from.code === 'SIN'
       ? pair.to.name
       : pair.from.code + ' / ' + pair.to.code
-    : filters.country;
+    : filters.country || filters.searchTerms.join(', ');
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -128,7 +128,7 @@ export function Search({
         <button
           className="clear-place"
           aria-label={'Clear ' + selected}
-          onClick={() => update({ route: '', country: '' })}
+          onClick={() => update({ route: '', country: '', searchTerms: [] })}
         >
           <XIcon />
         </button>

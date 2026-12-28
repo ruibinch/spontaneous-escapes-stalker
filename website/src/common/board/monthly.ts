@@ -1,5 +1,5 @@
 import type { FlightClass } from '../../index';
-import type { BoardFilters } from './filters';
+import { matchesSearch, type BoardFilters } from './filters';
 import {
   cabins,
   directions,
@@ -76,6 +76,7 @@ export function getMonthlyRedemptions(
   const rows: MonthlyRow[] = [];
   for (const pair of pairs) {
     const singapore = pair.from.code === 'SIN';
+    if (!matchesSearch(pair, filters.searchTerms)) continue;
     if (route && route !== pair.code) continue;
     if (country && (!singapore || pair.to.country !== country)) continue;
     if (!route && !country && regions.length && !regions.includes(pair.region))

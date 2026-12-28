@@ -16,7 +16,8 @@ export interface TravelMonthProps {
 
 export function MonthPicker({ month, onChange }: TravelMonthProps) {
   const [year, setYear] = useState('');
-  const index = recordedMonths.indexOf(month);
+  const previous = recordedMonths.filter((m) => m < month).at(-1);
+  const next = recordedMonths.find((m) => m > month);
 
   function select(value: string) {
     onChange(value);
@@ -27,8 +28,8 @@ export function MonthPicker({ month, onChange }: TravelMonthProps) {
     <div className="month-picker">
       <button
         aria-label="Previous recorded month"
-        disabled={!index}
-        onClick={() => select(recordedMonths[index - 1])}
+        disabled={!previous}
+        onClick={() => previous && select(previous)}
       >
         <ChevronLeftIcon width={17} />
       </button>
@@ -43,8 +44,8 @@ export function MonthPicker({ month, onChange }: TravelMonthProps) {
       </button>
       <button
         aria-label="Next recorded month"
-        disabled={month === latestMonth}
-        onClick={() => select(recordedMonths[index + 1])}
+        disabled={!next}
+        onClick={() => next && select(next)}
       >
         <ChevronRightIcon width={17} />
       </button>

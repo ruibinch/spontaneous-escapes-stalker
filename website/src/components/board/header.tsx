@@ -7,7 +7,7 @@ import { MoonIcon } from '@/components/icons/moon';
 import { SunIcon } from '@/components/icons/sun';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AboutDialog } from './about';
 import { Icon } from './controls';
 import { useBoardLinks } from './navigation';
@@ -24,9 +24,17 @@ export function BoardHeader({
   const { href, current, latestMonth } = useBoardLinks(filters);
   const [about, setAbout] = useState(false);
   const { isDarkTheme, setTheme } = useTheme();
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('about') !== '1') return;
+    setAbout(true);
+    url.searchParams.delete('about');
+    window.history.replaceState(null, '', url);
+  }, []);
   return (
     <header className="board-header">
-      <Link href="/v3" className="wordmark" prefetch={false}>
+      <Link href="/" className="wordmark" prefetch={false}>
         <Image
           src="/android-chrome-192x192.png"
           alt=""
@@ -44,22 +52,22 @@ export function BoardHeader({
         </span>
       </Link>
       <nav aria-label="Main">
-        <Link href={href('/v3')} prefetch={false} aria-current={current('/v3')}>
+        <Link href={href('/')} prefetch={false} aria-current={current('/')}>
           <Icon name="chart" />
           Explore
         </Link>
         <Link
-          href={href('/v3/month')}
+          href={href('/month')}
           prefetch={false}
-          aria-current={current('/v3/month')}
+          aria-current={current('/month')}
         >
           <CalendarIcon />
           Monthly redemptions
         </Link>
         <Link
-          href={href('/v3/insights')}
+          href={href('/insights')}
           prefetch={false}
-          aria-current={current('/v3/insights')}
+          aria-current={current('/insights')}
         >
           <Icon name="compass" />
           Insights
@@ -67,7 +75,7 @@ export function BoardHeader({
       </nav>
       <div className="header-actions">
         <Link
-          href={'/v3/month?month=' + latestMonth}
+          href={'/month/' + latestMonth}
           prefetch={false}
           className="latest"
           aria-label={monthLabel(latestMonth) + ' redemptions'}

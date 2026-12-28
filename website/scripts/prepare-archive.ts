@@ -16,7 +16,7 @@ const readStaticFile = (file: string) =>
   JSON.parse(fs.readFileSync(path.join(staticFolderPath, file), 'utf8'));
 
 /**
- * Generate the shared archive and return the route IATA codes for Next.js.
+ * Generate the shared archive and return the routes for Next.js.
  */
 export function prepareArchive() {
   const routeAnalysisList: RouteAnalysisEntry[] = readStaticFile(
@@ -110,5 +110,5 @@ export function prepareArchive() {
   if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== json) {
     fs.writeFileSync(file, json);
   }
-  return Array.from(routeIndexByIata.keys());
+  return archive.routes;
 }

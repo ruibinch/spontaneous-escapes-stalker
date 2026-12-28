@@ -2,7 +2,7 @@
 
 import {
   defaultFilters,
-  getFilterQuery,
+  getExploreHref,
   getSharedParams,
   periodOptions,
   type BoardFilters,
@@ -38,9 +38,10 @@ export function NetworkInsights() {
   const months = getPeriodMonths(recordedMonths, period);
   const network = getNetwork(pairs, months, cabins, direction);
   const custom = !Object.hasOwn(periodOptions, period);
-  const [first, last] = custom
-    ? period.split('-')
-    : [months[0], months[months.length - 1]];
+  const [first, last] =
+    custom && !period.includes(',')
+      ? period.split('-')
+      : [months[0], months[months.length - 1]];
 
   function update(
     changes: Partial<BoardFilters> & { direction?: NetworkDirection },
@@ -59,7 +60,7 @@ export function NetworkInsights() {
   }
 
   const historyHref = (pair: RoutePair, range = period) =>
-    '/v3' + getFilterQuery({ ...filters, period: range, route: pair.code });
+    getExploreHref({ ...filters, period: range, route: pair.code });
 
   return (
     <div className="board">
