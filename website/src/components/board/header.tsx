@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { AboutDialog } from './about';
 import { Icon } from './controls';
-import { latestMonth, recordedMonths, type UpdateFilters } from './use-board';
+import { latestMonth, type UpdateFilters } from './use-board';
 
 export function BoardHeader({
   filters,
@@ -101,7 +101,6 @@ export function BoardHeader({
       </div>
       {about && (
         <AboutDialog
-          months={recordedMonths}
           includeSilkAir={includeSilkAir}
           update={update}
           onClose={() => setAbout(false)}

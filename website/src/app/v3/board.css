@@ -426,6 +426,9 @@
   color: var(--ink);
   box-shadow: 0 22px 76px #0c182d40;
 }
+.board dialog:focus-visible {
+  outline: none;
+}
 .board dialog.compact {
   width: 360px;
 }
