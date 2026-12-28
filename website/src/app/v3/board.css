@@ -455,15 +455,73 @@ body:has(.board dialog[open]) {
 .board .season-grid label:has(:focus-visible) {
   outline: 2px solid var(--brand);
 }
+.board dialog:has(.about) {
+  width: 580px;
+}
+.board .dialog-body:has(.about) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: calc(90dvh - 2px);
+}
+.board .about {
+  overflow-y: auto;
+  padding: 0 6px;
+  margin: 0 -6px;
+}
 .board .about h3 {
-  margin: 16px 0 6px;
+  margin: 0 0 6px;
 }
 .board .about p {
   font-size: 14px;
   line-height: 1.55;
 }
+.board .about p + p {
+  margin-top: 9px;
+}
+.board .about strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.board .about details {
+  border-bottom: 1px solid var(--line);
+}
+.board .about details:first-of-type {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.board .about details[open] {
+  padding-bottom: 14px;
+}
+.board .about summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 9px 0;
+  font-weight: 550;
+}
+.board .about summary::-webkit-details-marker {
+  display: none;
+}
+.board .about summary:focus-visible {
+  outline-offset: -2px;
+}
+.board .about summary:hover,
+.board .about details[open] summary {
+  color: var(--brand);
+}
+.board .about details[open] svg {
+  transform: rotate(180deg);
+}
 .board .about .check {
-  margin: 10px 0 4px;
+  margin: 18px 0 4px;
+  font-weight: 550;
+}
+.board .about .check + p {
+  margin-left: 25px;
+  font-size: 13px;
 }
 .board .about footer {
   display: flex;
@@ -475,12 +533,20 @@ body:has(.board dialog[open]) {
   padding-top: 14px;
 }
 .board .about a {
-  display: flex;
-  align-items: center;
-  gap: 6px;
   color: var(--brand);
   font-weight: 550;
   font-size: 14px;
+}
+.board .about p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.board .about footer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  gap: 6px;
   min-height: 34px;
 }
 .board .about svg {
