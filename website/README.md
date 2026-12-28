@@ -78,11 +78,7 @@ npm start
 
 ## Releasing v3.0.0
 
-When the release date is known, add a `# 3.0.0 - YYYY-MM-DD` entry to `src/docs/changelog.md`. Suggested notes follow.
-
-- See both directions of a route together and compare redemption months with blackout dates across years.
-- Browse a month's redemptions and see how often each route and cabin appeared in the previous 24 recorded months.
-- Explore seasonal patterns, one-way redemptions and changes in route frequency across the network.
+On release day, add the date to the `# 3.0.0` heading in [the changelog](src/docs/changelog.md) using the format `# 3.0.0 - YYYY-MM-DD`. Until then, the entry appears under Unreleased.
 
 Review the full stack together before merging. Keep the previous deployment available for rollback. After deployment, verify the redirects and check that route and month visits do not invoke page functions. Compare Fast Origin Transfer and active CPU over a full billing cycle with similar traffic, including a monthly release. Browser download sizes and Vercel origin transfer measure different traffic.
 

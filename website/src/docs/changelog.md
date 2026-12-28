@@ -1,3 +1,10 @@
+# 3.0.0
+
+- Revamped the site with a fresh look and a more responsive browsing experience on both desktop and mobile
+- Explore now includes the individual route breakdown with more detailed analysis on past redemption trends
+- Monthly redemptions features additional useful sorting options, e.g. how rare a route redemption is
+- Insights showcases seasonal trends, blackout periods and routes that have been appearing more or less often
+
 # 2.12.0 - 2025-07-06
 
 - Improved page loading behaviour

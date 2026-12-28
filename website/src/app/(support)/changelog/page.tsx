@@ -15,7 +15,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 
 interface Release {
   version: string;
-  date: string;
+  date?: string;
   changes: string[];
 }
 
@@ -29,7 +29,7 @@ function getReleases() {
     const changes = lines
       .filter(Boolean)
       .map((line) => line.replace(/^- /, ''));
-    const year = date.slice(0, 4);
+    const year = date?.slice(0, 4) ?? 'Unreleased';
     releases[year] ??= [];
     releases[year].push({ version, date, changes });
   }
@@ -50,9 +50,11 @@ export default function ChangelogPage() {
               {releases[year].map(({ version, date, changes }) => (
                 <li className="release-entry" key={version}>
                   <div>
-                    <time dateTime={date}>
-                      {dateFormat.format(new Date(date))}
-                    </time>
+                    {date && (
+                      <time dateTime={date}>
+                        {dateFormat.format(new Date(date))}
+                      </time>
+                    )}
                     <span>v{version}</span>
                   </div>
                   <ul>
