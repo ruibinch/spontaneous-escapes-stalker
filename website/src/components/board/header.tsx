@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { AboutDialog } from './about';
 import { Icon } from './controls';
 import { useBoardLinks } from './navigation';
-import { latestMonth, type UpdateFilters } from './use-board';
+import type { UpdateFilters } from './use-board';
 
 export function BoardHeader({
   filters,
@@ -21,12 +21,12 @@ export function BoardHeader({
   update: UpdateFilters;
 }) {
   const { includeSilkAir } = filters;
-  const { href, current } = useBoardLinks(filters);
+  const { href, current, latestMonth } = useBoardLinks(filters);
   const [about, setAbout] = useState(false);
   const { isDarkTheme, setTheme } = useTheme();
   return (
     <header className="board-header">
-      <Link href="/v3" className="wordmark">
+      <Link href="/v3" className="wordmark" prefetch={false}>
         <Image
           src="/android-chrome-192x192.png"
           alt=""

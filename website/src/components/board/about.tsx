@@ -48,6 +48,7 @@ export function AboutDialog({
   update,
   onClose,
 }: AboutDialogProps) {
+  const supportQuery = includeSilkAir ? '?silk=1' : '';
   return (
     <Dialog title="About the data" onClose={onClose}>
       <div className="about">
@@ -131,11 +132,19 @@ export function AboutDialog({
           Singapore Airlines. Changing this setting resets your filters.
         </p>
         <footer>
-          <Link href="/changelog" prefetch={false}>
+          <Link
+            href={'/v3/changelog' + supportQuery}
+            prefetch={false}
+            onClick={onClose}
+          >
             <BookOpenIcon />
             Changelog
           </Link>
-          <Link href="/feedback" prefetch={false}>
+          <Link
+            href={'/v3/feedback' + supportQuery}
+            prefetch={false}
+            onClick={onClose}
+          >
             <MessageCircleIcon />
             Feedback
           </Link>
