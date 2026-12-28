@@ -11,21 +11,8 @@
   gap: 12px;
 }
 .board .monthly-intro p {
-  display: flex;
-  align-items: center;
-  position: relative;
-  width: fit-content;
-  min-width: 235px;
   margin-top: 7px;
   font-size: 15px;
-}
-.board .monthly-intro .hint {
-  position: static;
-}
-.board .monthly-intro [role='tooltip'] {
-  right: 0;
-  top: calc(100% + 4px);
-  bottom: auto;
 }
 .board .month-picker {
   display: flex;

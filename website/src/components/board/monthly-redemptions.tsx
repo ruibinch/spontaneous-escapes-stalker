@@ -17,7 +17,7 @@ import type { RoutePair } from '@/common/board/route-pairs';
 import { RefreshIcon } from '@/components/icons/refresh';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Hint, Icon, Select } from './controls';
+import { Icon, Select } from './controls';
 import { RegionAndCabinFilters } from './filters';
 import { BoardHeader } from './header';
 import { MonthPicker } from './month-picker';
@@ -94,16 +94,10 @@ export function MonthlyRedemptions() {
         <div className="monthly-intro">
           <div>
             <h1>Monthly redemptions</h1>
-            <p>
-              <span role="status">
-                {total} redemption{total === 1 ? '' : 's'}
-                {routes > 1 && ' across ' + routes + ' routes'}
-                {filters.includeSilkAir && ' including SilkAir'}
-              </span>
-              <Hint label="How redemptions are counted">
-                For each route and travel month, we count each cabin once per
-                direction, even if several flights are listed.
-              </Hint>
+            <p role="status">
+              {total} redemption{total === 1 ? '' : 's'}
+              {routes > 1 && ' across ' + routes + ' routes'}
+              {filters.includeSilkAir && ' including SilkAir'}
             </p>
           </div>
           <MonthPicker {...travelMonth} />
