@@ -5,6 +5,12 @@ import {
 import { prepareArchive } from './scripts/prepare-archive';
 import { getCityCodes, getCityPairs } from './src/common/board/route-pairs';
 
+// Vercel matches the generated patterns case-sensitively, unlike next start.
+function routeSource(code: string) {
+  const pattern = code.replace(/[A-Z]/g, (c) => `[${c}${c.toLowerCase()}]`);
+  return `/route/(${pattern})`;
+}
+
 export default function nextConfig(phase: string) {
   if (phase !== PHASE_DEVELOPMENT_SERVER && phase !== PHASE_PRODUCTION_BUILD) {
     return {};
@@ -27,7 +33,7 @@ export default function nextConfig(phase: string) {
       for (const b of getCityCodes(to.code)) {
         for (const alias of [a + b, b + a]) {
           if (alias !== code)
-            redirects.set('/route/' + alias, '/route/' + code);
+            redirects.set(routeSource(alias), '/route/' + code);
         }
       }
     }
@@ -41,11 +47,10 @@ export default function nextConfig(phase: string) {
         permanent: true,
       }));
     },
-    // Next matches sources case-insensitively. A redirect for a case-only
-    // difference would also match the destination and loop.
+    // A redirect for a case-only difference would match its own destination.
     async rewrites() {
       return Array.from(pairs.keys(), (code) => ({
-        source: '/route/' + code.toLowerCase(),
+        source: routeSource(code),
         destination: '/route/' + code,
       }));
     },
