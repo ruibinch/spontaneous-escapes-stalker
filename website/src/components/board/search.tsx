@@ -52,9 +52,11 @@ function getResults(pairs: RoutePair[], term: string, other: boolean) {
 export function Search({
   board,
   title = 'Find route history',
+  otherRoutesLabel = 'Other routes',
 }: {
   board: Pick<Board, 'pair' | 'pairs' | 'filters' | 'update'>;
   title?: string;
+  otherRoutesLabel?: string;
 }) {
   const { pair, filters, update, pairs } = board;
   const [open, setOpen] = useState(false);
@@ -161,7 +163,7 @@ export function Search({
             <Segment
               label="Search connections"
               second={other}
-              options={['Singapore routes', 'Other routes']}
+              options={['Singapore routes', otherRoutesLabel]}
               onChange={setOther}
             />
           )}
