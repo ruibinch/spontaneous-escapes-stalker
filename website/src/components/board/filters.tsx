@@ -1,3 +1,5 @@
+import { trackEvent } from '@/analytics';
+import { trackCabins, trackMonths } from '@/analytics/board';
 import {
   defaultFilters,
   periodOptions,
@@ -51,11 +53,11 @@ export function MultiSelect<T extends string>({
       : selection.map(name).join(', ') || all;
 
   function apply(values: T[]) {
-    onChange(
+    const next =
       values.length === options.length
         ? []
-        : options.filter((item) => values.includes(item)),
-    );
+        : options.filter((item) => values.includes(item));
+    if (next.join() !== selection.join()) onChange(next);
     setDraft(null);
   }
 
@@ -112,6 +114,17 @@ export function MultiSelect<T extends string>({
       )}
     </div>
   );
+}
+
+function applyPeriod(current: string, period: string, update: UpdateFilters) {
+  if (period === current) return;
+  const range = getPeriodMonths(recordedMonths, period);
+  const preset = Object.hasOwn(periodOptions, period);
+  trackEvent(['monthRangeFilter'], {
+    period: preset ? period : 'custom',
+    selectedMonthRange: preset ? range[0] + '-' + range.at(-1) : period,
+  });
+  update({ period });
 }
 
 function CustomPeriod({
@@ -189,7 +202,7 @@ function CustomPeriod({
           className="primary"
           disabled={!!error}
           onClick={() => {
-            update({ period: start + '-' + end });
+            applyPeriod(filters.period, start + '-' + end, update);
             onClose();
           }}
         >
@@ -229,7 +242,9 @@ export function PeriodControl({
             : 'Custom range',
         }}
         onChange={(period) =>
-          period === 'custom' ? setOpen(true) : update({ period })
+          period === 'custom'
+            ? setOpen(true)
+            : applyPeriod(filters.period, period, update)
         }
       />
       {open && (
@@ -258,7 +273,10 @@ export function CabinFilter({
       options={cabins}
       names={flightClassCodeToName}
       selection={filters.cabins}
-      onChange={(cabins) => update({ cabins })}
+      onChange={(cabins) => {
+        trackCabins(cabins, 'filter');
+        update({ cabins });
+      }}
     />
   );
 }
@@ -280,7 +298,12 @@ export function RegionAndCabinFilters({
           all="All regions"
           options={regions}
           selection={filters.regions}
-          onChange={(regions) => update({ regions })}
+          onChange={(regions) => {
+            trackEvent(['regionFilter'], {
+              selectedRegions: regions.join(',') || 'All',
+            });
+            update({ regions });
+          }}
         />
       )}
       <CabinFilter filters={filters} update={update} />
@@ -300,7 +323,11 @@ export function Filters({ board }: { board: Board }) {
     filters.hideBlocked,
   ].filter(Boolean).length;
   const resetButton = (
-    <button aria-label="Reset filters" className="text-link" onClick={reset}>
+    <button
+      aria-label="Reset filters"
+      className="text-link"
+      onClick={() => reset('filters')}
+    >
       <RefreshIcon /> Reset
     </button>
   );
@@ -332,13 +359,19 @@ export function Filters({ board }: { board: Board }) {
           options={calendarMonths}
           names={monthNumToShortNameMap}
           selection={filters.months}
-          onChange={(months) => update({ months })}
+          onChange={(months) => {
+            trackMonths(months);
+            update({ months });
+          }}
         />
         <label className="check exclude">
           <input
             type="checkbox"
             checked={filters.hideBlocked}
-            onChange={(e) => update({ hideBlocked: e.target.checked })}
+            onChange={(e) => {
+              trackEvent(['blackoutFilter'], { hideBlocked: e.target.checked });
+              update({ hideBlocked: e.target.checked });
+            }}
           />
           Hide redemptions with over 80% of days blocked
         </label>

@@ -1,3 +1,4 @@
+import { trackEvent } from '@/analytics';
 import { getBookmarkParams } from '@/common/board/bookmarks';
 import {
   defaultFilters,
@@ -110,10 +111,27 @@ export function useBoard() {
     windows,
     index,
     update,
-    showFullHistory: (changes: Partial<BoardFilters> = {}) =>
-      update({ ...changes, period: 'all', months: [] }, 'push'),
-    reset: () =>
-      update({ ...defaultFilters, includeSilkAir: filters.includeSilkAir }),
+    showFullHistory: (
+      source: 'summary' | 'empty',
+      changes: Partial<BoardFilters> = {},
+    ) => {
+      trackEvent(['fullHistory'], {
+        source,
+        period: filters.period,
+        cabins: filters.cabins.join(',') || 'All',
+        ...(pair && { route: pair.code }),
+      });
+      update({ ...changes, period: 'all', months: [] }, 'push');
+    },
+    reset: (source: 'filters' | 'empty') => {
+      const next = {
+        ...defaultFilters,
+        includeSilkAir: filters.includeSilkAir,
+      };
+      if (getExploreHref(filters) !== getExploreHref(next))
+        trackEvent(['resetFilters'], { source });
+      update(next);
+    },
   };
 }
 

@@ -1,4 +1,5 @@
 'use client';
+import { trackEvent } from '@/analytics';
 import { periodLabel } from '@/common/board/periods';
 import { airportCodes, type City } from '@/common/board/route-pairs';
 import { monthNumToShortNameMap } from '@/common/months-map';
@@ -48,7 +49,13 @@ function Intro({ board }: { board: Board }) {
               label="Redemption directions"
               options={['Either direction', 'Both directions']}
               second={filters.both}
-              onChange={(both) => update({ both })}
+              onChange={(both) => {
+                if (both !== filters.both)
+                  trackEvent(['directionFilter'], {
+                    direction: both ? 'both' : 'either',
+                  });
+                update({ both });
+              }}
             />
           </>
         )}
@@ -84,7 +91,7 @@ function Intro({ board }: { board: Board }) {
           {showFull && (
             <button
               className="text-link underline underline-offset-4"
-              onClick={() => showFullHistory()}
+              onClick={() => showFullHistory('summary')}
             >
               Full history
             </button>
@@ -129,7 +136,7 @@ export function Explore() {
               </p>
               <button
                 className="primary"
-                onClick={() => board.showFullHistory()}
+                onClick={() => board.showFullHistory('empty')}
               >
                 Show full history
               </button>

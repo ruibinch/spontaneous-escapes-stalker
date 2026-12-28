@@ -47,11 +47,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <AnalyticsScript />
-
       <body>
         <Providers latestMonth={months[months.length - 1]}>
           {children}
+          <AnalyticsScript />
         </Providers>
       </body>
     </html>

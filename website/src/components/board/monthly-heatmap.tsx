@@ -1,3 +1,4 @@
+import { trackMonths } from '@/analytics/board';
 import { getBlackoutImpact } from '@/common/board/blackouts';
 import { calendarMonths } from '@/common/board/periods';
 import {
@@ -60,11 +61,12 @@ export function MonthlyHeatmap({
                 data-level={Math.ceil((5 * count) / total)}
                 aria-label={count + '/' + total + ' years, ' + label}
                 aria-pressed={selected}
-                onClick={() =>
-                  update({
-                    months: selected && filters.months.length === 1 ? [] : [m],
-                  })
-                }
+                onClick={() => {
+                  const months =
+                    selected && filters.months.length === 1 ? [] : [m];
+                  trackMonths(months, direction);
+                  update({ months });
+                }}
               >
                 {count}/{total}
               </button>

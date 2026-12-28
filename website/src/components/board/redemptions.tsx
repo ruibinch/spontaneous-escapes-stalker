@@ -1,3 +1,9 @@
+import { trackEvent } from '@/analytics';
+import {
+  trackDetails,
+  trackHistory,
+  type HistorySource,
+} from '@/analytics/board';
 import { monthLabel } from '@/common/board/periods';
 import type { PairStats } from '@/common/board/redemption-stats';
 import { cabins, directions } from '@/common/board/route-pairs';
@@ -12,7 +18,7 @@ import { CabinBadge, Dialog, FlightCodes, Icon } from './controls';
 interface RedemptionProps {
   month: string;
   stats: PairStats;
-  historyHref?: string;
+  history?: { href: string; source: HistorySource };
 }
 
 export function RedemptionDetails({
@@ -26,11 +32,7 @@ export function RedemptionDetails({
   );
 }
 
-export function RedemptionContent({
-  month,
-  stats,
-  historyHref,
-}: RedemptionProps) {
+export function RedemptionContent({ month, stats, history }: RedemptionProps) {
   const fares = directions.flatMap((d) =>
     stats[d].rows.filter((r) => r.month === month),
   );
@@ -76,10 +78,11 @@ export function RedemptionContent({
           </div>
         );
       })}
-      {historyHref && (
+      {history && (
         <Link
           className="primary view-history"
-          href={historyHref}
+          href={history.href}
+          onClick={() => trackHistory(history.source, stats.pair.code, month)}
           prefetch={false}
         >
           View route history <Icon name="arrow" />
@@ -100,7 +103,10 @@ export function RedemptionTable({ stats }: { stats: PairStats }) {
           <input
             type="checkbox"
             checked={miles}
-            onChange={(e) => setMiles(e.target.checked)}
+            onChange={(e) => {
+              trackEvent(['showMiles'], { enabled: e.target.checked });
+              setMiles(e.target.checked);
+            }}
           />
           Show miles
         </label>
@@ -120,7 +126,13 @@ export function RedemptionTable({ stats }: { stats: PairStats }) {
         {Array.from(stats.either)
           .reverse()
           .map((m) => (
-            <button key={m} onClick={() => setMonth(m)}>
+            <button
+              key={m}
+              onClick={() => {
+                trackDetails('route', stats.pair.code, m);
+                setMonth(m);
+              }}
+            >
               <ComparisonRow title={monthLabel(m)}>
                 {(d) => {
                   const fares = stats[d].rows.filter((r) => r.month === m);

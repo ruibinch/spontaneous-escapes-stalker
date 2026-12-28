@@ -1,3 +1,5 @@
+import { trackEvent } from '@/analytics';
+import { trackDetails } from '@/analytics/board';
 import {
   routeName,
   type Network,
@@ -118,7 +120,10 @@ export function NetworkBlackouts({
               <button
                 className="text-link"
                 aria-haspopup="dialog"
-                onClick={() => setOpen('all')}
+                onClick={() => {
+                  trackEvent(['paperRedemptions']);
+                  setOpen('all');
+                }}
               >
                 View all {restricted.length}
                 <ChevronRightIcon width={15} />
@@ -132,7 +137,12 @@ export function NetworkBlackouts({
                 className="network-entry restricted-fare"
                 aria-haspopup="dialog"
                 key={id}
-                onClick={() => setOpen(row)}
+                onClick={() => {
+                  trackDetails('paper', row.pair.code, row.fare.month, {
+                    cabin: row.fare.cabin,
+                  });
+                  setOpen(row);
+                }}
               >
                 {label}
               </button>

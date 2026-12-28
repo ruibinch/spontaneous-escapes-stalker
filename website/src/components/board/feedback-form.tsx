@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/analytics';
 import type { FormEvent } from 'react';
 import { useFeedbackDraft } from './feedback-draft';
 
@@ -23,8 +24,10 @@ export function FeedbackForm() {
         throw new Error('Unable to send feedback');
       }
       setDraft({ message: '', email: '', status: 'sent' });
+      trackEvent(['feedback'], { result: 'sent' });
     } catch {
       setDraft({ ...draft, status: 'error' });
+      trackEvent(['feedback'], { result: 'error' });
     }
   }
 

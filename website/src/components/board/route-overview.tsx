@@ -1,3 +1,5 @@
+import { trackEvent } from '@/analytics';
+import { trackHistory } from '@/analytics/board';
 import {
   getExploreHref,
   matchesSearch,
@@ -40,6 +42,10 @@ function useWidth() {
 
 function WindowControl({ board }: { board: Board }) {
   const { index, months, update, windows } = board;
+  function selectWindow(window: number) {
+    trackEvent(['timeline'], { window });
+    update({ window });
+  }
   return (
     <div className="window-control panel">
       <span className="flex items-center gap-2" aria-live="polite">
@@ -54,14 +60,14 @@ function WindowControl({ board }: { board: Board }) {
           className="icon-button"
           aria-label="Earlier months"
           disabled={!windows[index + 1]}
-          onClick={() => update({ window: index + 1 })}
+          onClick={() => selectWindow(index + 1)}
         >
           <ChevronLeftIcon />
         </button>
         <Select
           label="Months shown"
           value={String(index)}
-          onChange={(v) => update({ window: +v })}
+          onChange={(v) => selectWindow(+v)}
           options={Object.fromEntries(
             windows.map((w, i) => [i, periodLabel(w)]),
           )}
@@ -70,7 +76,7 @@ function WindowControl({ board }: { board: Board }) {
           className="icon-button"
           aria-label="Later months"
           disabled={!index}
-          onClick={() => update({ window: index - 1 })}
+          onClick={() => selectWindow(index - 1)}
         >
           <ChevronRightIcon />
         </button>
@@ -115,9 +121,15 @@ export function RouteOverview({ board }: { board: Board }) {
     );
   const selectRoute = (route: string) => update({ route, country: '' });
 
+  function sortBy(value: BoardFilters['sort']) {
+    if (value === sort) return;
+    trackEvent(['sort'], { sort: value });
+    update({ sort: value });
+  }
+
   function heading(key: BoardFilters['sort'], text: string) {
     return (
-      <button aria-pressed={sort === key} onClick={() => update({ sort: key })}>
+      <button aria-pressed={sort === key} onClick={() => sortBy(key)}>
         {text}
         {sort === key && (
           <span aria-hidden="true">{key === 'az' ? '↑' : '↓'}</span>
@@ -130,7 +142,7 @@ export function RouteOverview({ board }: { board: Board }) {
       <div className="panel empty" role="status">
         <h2>No matching redemptions</h2>
         <p>Try another cabin, destination or period.</p>
-        <button className="primary" onClick={board.reset}>
+        <button className="primary" onClick={() => board.reset('empty')}>
           Reset filters
         </button>
       </div>
@@ -164,7 +176,7 @@ export function RouteOverview({ board }: { board: Board }) {
           options={sortOptions}
           value={sort}
           icon={<Icon name="sort" size={15} />}
-          onChange={(sort) => update({ sort })}
+          onChange={sortBy}
         />
       </div>
       <Legend blank />
@@ -191,6 +203,7 @@ export function RouteOverview({ board }: { board: Board }) {
               country: '',
             })}
             prefetch={false}
+            onClick={() => trackHistory('table', r.pair.code)}
             onNavigate={(event) => {
               event.preventDefault();
               selectRoute(r.pair.code);

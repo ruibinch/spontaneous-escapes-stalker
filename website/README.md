@@ -45,6 +45,10 @@ The functions in `src/common/board/` group the existing archive by city pair. Fr
 
 Board components live in `src/components/board/`. Theme variables, fonts, controls and responsive layout styles are in `src/app/`.
 
+## Umami analytics
+
+Only production sends analytics. The [event guide](docs/umami.md) explains how to compare route discovery, filter use and redemption details across the three tabs.
+
 ## How data reaches the site
 
 The existing monthly pipeline copies three inputs into `website/src/static/` before deployment.

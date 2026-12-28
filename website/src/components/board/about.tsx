@@ -1,3 +1,4 @@
+import { trackEvent } from '@/analytics';
 import { defaultFilters } from '@/common/board/filters';
 import { BookOpenIcon } from '@/components/icons/book-open';
 import { ChevronDownIcon } from '@/components/icons/chevron-down';
@@ -31,7 +32,16 @@ function ExternalLink({
   children: ReactNode;
 }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => {
+        const domain = new URL(href).hostname;
+        if (domain === 'www.buymeacoffee.com') trackEvent(['coffeeExternal']);
+        else trackEvent(['outbound'], { domain });
+      }}
+    >
       {children}
     </a>
   );
@@ -118,6 +128,7 @@ export function AboutDialog({
             type="checkbox"
             checked={includeSilkAir}
             onChange={(e) => {
+              trackEvent(['silkAir'], { enabled: e.target.checked });
               update({
                 ...defaultFilters,
                 includeSilkAir: e.target.checked,

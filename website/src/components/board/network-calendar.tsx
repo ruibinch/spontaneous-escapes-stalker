@@ -1,3 +1,4 @@
+import { trackEvent } from '@/analytics';
 import {
   routeName,
   type Network,
@@ -109,7 +110,15 @@ export function NetworkCalendar({
         data-level={Math.ceil((5 * count) / peak)}
         title={label}
         aria-label={label}
-        onClick={() => setSelected(month)}
+        onClick={() => {
+          trackEvent(['insightsCalendar'], {
+            month,
+            direction,
+            cabins: cabins.join(',') || 'All',
+            routes: count,
+          });
+          setSelected(month);
+        }}
       >
         {count}
       </button>

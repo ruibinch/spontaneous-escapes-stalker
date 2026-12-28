@@ -1,3 +1,4 @@
+import { trackHistory } from '@/analytics/board';
 import {
   getFrequencyChanges,
   routeName,
@@ -54,6 +55,9 @@ function FrequencyChanges({ routes, months, last, historyHref }: RankingProps) {
             className="network-entry change-row"
             key={pair.code}
             href={historyHref(pair, period)}
+            onClick={() =>
+              trackHistory(rising ? 'rising' : 'falling', pair.code)
+            }
             prefetch={false}
           >
             <RouteLabel pair={pair} />
@@ -133,6 +137,9 @@ export function NetworkRankings(props: RankingProps) {
               className="network-entry rank-entry"
               key={pair.code}
               href={historyHref(pair)}
+              onClick={() =>
+                trackHistory(oneWay ? 'oneWay' : 'frequent', pair.code)
+              }
               prefetch={false}
             >
               <RouteLabel pair={pair} />

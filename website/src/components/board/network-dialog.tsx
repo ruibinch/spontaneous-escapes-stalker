@@ -1,3 +1,4 @@
+import { trackDetails } from '@/analytics/board';
 import { monthLabel } from '@/common/board/periods';
 import { getPairStats } from '@/common/board/redemption-stats';
 import type { RoutePair } from '@/common/board/route-pairs';
@@ -42,9 +43,10 @@ export function NetworkDialog({
   const back = useRef<HTMLButtonElement>(null);
   const id = useId();
   const monthly = !!monthSummary;
+  const source = monthly ? 'calendar' : 'paper';
   const { month, pair, cabins } = entries[selected];
   const stats = getPairStats(pair, [month], { cabins, hideBlocked: false });
-  const href = historyHref(pair);
+  const history = { href: historyHref(pair), source } as const;
 
   useLayoutEffect(() => {
     const screen = window.matchMedia('(max-width: 800px)');
@@ -59,12 +61,17 @@ export function NetworkDialog({
       <RedemptionDetails
         month={month}
         stats={stats}
-        historyHref={href}
+        history={history}
         onClose={onClose}
       />
     );
 
   function select(index: number) {
+    const entry = entries[index];
+    if (compact || selected !== index)
+      trackDetails(source, entry.pair.code, entry.month, {
+        cabin: entry.cabins.join(',') || 'All',
+      });
     setSelected(index);
     setShowDetails(true);
     if (compact) requestAnimationFrame(() => back.current?.focus());
@@ -143,7 +150,7 @@ export function NetworkDialog({
               </button>
             )}
             {!monthly && <small>{monthLabel(month, true)}</small>}
-            <RedemptionContent month={month} stats={stats} historyHref={href} />
+            <RedemptionContent month={month} stats={stats} history={history} />
           </div>
         )}
       </div>

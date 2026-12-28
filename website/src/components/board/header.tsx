@@ -1,3 +1,4 @@
+import { trackEvent } from '@/analytics';
 import type { BoardFilters } from '@/common/board/filters';
 import { monthLabel } from '@/common/board/periods';
 import { useTheme } from '@/components/common/use-theme';
@@ -52,7 +53,12 @@ export function BoardHeader({
         </span>
       </Link>
       <nav aria-label="Main">
-        <Link href={href('/')} prefetch={false} aria-current={current('/')}>
+        <Link
+          href={href('/')}
+          prefetch={false}
+          aria-current={current('/')}
+          onClick={() => trackEvent(['navbar'], { page: 'Explore' })}
+        >
           <Icon name="chart" />
           Explore
         </Link>
@@ -60,6 +66,9 @@ export function BoardHeader({
           href={href('/month')}
           prefetch={false}
           aria-current={current('/month')}
+          onClick={() =>
+            trackEvent(['navbar'], { page: 'Monthly redemptions' })
+          }
         >
           <CalendarIcon />
           Monthly redemptions
@@ -68,6 +77,7 @@ export function BoardHeader({
           href={href('/insights')}
           prefetch={false}
           aria-current={current('/insights')}
+          onClick={() => trackEvent(['navbar'], { page: 'Insights' })}
         >
           <Icon name="compass" />
           Insights
@@ -78,6 +88,9 @@ export function BoardHeader({
           href={'/month/' + latestMonth}
           prefetch={false}
           className="latest"
+          onClick={() =>
+            trackEvent(['navbar'], { page: 'Latest month', month: latestMonth })
+          }
           aria-label={monthLabel(latestMonth) + ' redemptions'}
         >
           <CalendarIcon />
@@ -91,7 +104,10 @@ export function BoardHeader({
           aria-label="About the data"
           title="About the data"
           className="icon-button"
-          onClick={() => setAbout(true)}
+          onClick={() => {
+            trackEvent(['about']);
+            setAbout(true);
+          }}
         >
           <InfoIcon />
         </button>
@@ -99,7 +115,11 @@ export function BoardHeader({
           aria-label="Switch theme"
           title="Switch theme"
           className="icon-button"
-          onClick={() => setTheme(isDarkTheme ? 'light' : 'dark')}
+          onClick={() => {
+            const theme = isDarkTheme ? 'light' : 'dark';
+            trackEvent(['theme', theme]);
+            setTheme(theme);
+          }}
         >
           <SunIcon className="hidden dark:block" />
           <MoonIcon className="dark:hidden" />

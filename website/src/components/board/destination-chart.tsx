@@ -1,3 +1,5 @@
+import { trackEvent } from '@/analytics';
+import { trackHistory } from '@/analytics/board';
 import { hasMonthGaps, monthLabel } from '@/common/board/periods';
 import {
   getDestinationCounts,
@@ -93,7 +95,10 @@ export function DestinationChart({
             <button
               key={count.month}
               title={title}
-              onClick={() => setSelected(count.month)}
+              onClick={() => {
+                trackEvent(['destinationChart'], { month: count.month, both });
+                setSelected(count.month);
+              }}
             >
               <span className="bar-group" aria-hidden="true">
                 {series.map((k) => (
@@ -120,7 +125,13 @@ export function DestinationChart({
           <div className="place-list">
             {!matches.length && <p>No matching redemptions this month.</p>}
             {matches.map(({ pair, outbound, both }) => (
-              <button key={pair.code} onClick={() => selectRoute(pair.code)}>
+              <button
+                key={pair.code}
+                onClick={() => {
+                  trackHistory('chart', pair.code, selected);
+                  selectRoute(pair.code);
+                }}
+              >
                 <span className="iata">{pair.to.code}</span>
                 <b>{pair.to.name}</b>
                 <small>
