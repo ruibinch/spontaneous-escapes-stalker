@@ -50,15 +50,45 @@ The `src/scrapeWithPrecheck.ts` file (`npm run run:scrape-with-precheck`) is an 
 
 It performs a simple check to ensure that the redemptions for next month are not yet published (by checking the JSON files in the `/data` folder) before attempting to scrape the live SE page. This helps to avoid unnecessary calls to the SE page.
 
-### Checking the scraper on GitHub Actions
+### GitHub Actions
 
-The [Check scraper workflow](.github/workflows/check-scraper.yml) runs once on weekdays at 7:07 am Singapore time. You can also start it from **Actions > Check scraper > Run workflow**. Both triggers become available once the workflow is on `master`.
+[Check scraper](.github/workflows/check-scraper.yml) compares the live SIA page against the latest archived JSON, including row order, miles and blackout dates. It runs on demand and at 7:07 am on weekdays until scheduled publishing is enabled. It needs no production secrets. For the same check locally, set `PUPPETEER_EXECUTABLE_PATH` to your Chrome or Chromium executable and run `npm run run:check-scraper`.
 
-The check uses Puppeteer and the same parsers as `run:scrape`. It compares the live redemptions with the latest `data/YYYYMM-redemptions.json`, including the order, miles and blackout dates. It has read-only repository access and uses no production credentials. It never publishes data or sends Telegram notifications.
+[Spontaneous Escapes](.github/workflows/redemptions.yml) prepares updates and can publish them. Both workflows are available from the Actions tab once merged into `master`.
 
-To run it locally, set `PUPPETEER_EXECUTABLE_PATH` to your Chrome or Chromium executable and run `npm run run:check-scraper`.
+#### Schedule
 
-If the check fails, look at the HTTP status, page title and table count in the logs. A different travel month or a difference in the rows can mean that SIA published a new release or corrected the current one.
+All times are Singapore time, Monday to Friday. [GitHub may delay or skip a scheduled run](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The precheck skips Chrome and dependency installation outside the polling window or when the archive already has next month's release.
+
+| Period | Checks on the SIA page |
+| --- | --- |
+| 1st to 12th | 7:07 am |
+| 13th and 14th | Every 30 minutes from 7:07 am to 10:37 pm |
+| 15th to 18th | Every 5 minutes from 7:02 am to 10:57 pm |
+| 19th to the end of the month | Every 30 minutes from 7:07 am to 10:37 pm |
+| After publication | 7:07 am for corrections |
+
+The scraper uses the travel month in the archive to decide whether to check again. Overlapping jobs are queued. Each run checks out the latest `master` before it reads the archive.
+
+#### Enabling publication
+
+1. In the repository's **Settings > Secrets and variables > Actions**, check the repository secrets `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` and `VERCEL_TOKEN`. Use a [Vercel access token](https://vercel.com/docs/accounts/access-tokens) scoped to the `kfseanalysis` project in the `kfse-analysis` team.
+2. In **Actions > Spontaneous Escapes > Run workflow**, select `master` and leave **Commit changes** unchecked. This reads the live page, prepares any changes in the temporary checkout and verifies Vercel project access. It does not publish anything.
+3. Configure the optional integrations below. To enable scheduled publication, set the repository **variable** `SCRAPER_ENABLED` to `true`. Set it to `false` to pause. The manual **Commit changes** option can publish outside the schedule even when scheduled publication is paused.
+
+When a new release or a correction is found, the workflow rebuilds the data and checks the Vercel project before committing. It uses GitHub's built-in token for the push to `master`. The deploy job uses that commit and runs the Vercel CLI from `website/`. The existing comparison ignores changes to miles or blackout dates alone. If a previously listed route and cabin disappear, the job stops for review.
+
+#### Optional integrations
+
+- **Telegram announcements**. Add repository secrets `TELEGRAM_PROD_BOT_TOKEN` and `TELEGRAM_PROD_CHANNEL_ID`, then set the variable `TELEGRAM_ENABLED` to `true`. Only a new release triggers an announcement, after Vercel deploys it. The announcement uses the saved release, so there is no second request to SIA.
+- **Failure alerts**. Set both `TELEGRAM_DEBUG_BOT_TOKEN` and `TELEGRAM_DEBUG_CHANNEL_ID` as repository secrets for a link to the failed run. For both Telegram channels, enter the numeric ID without its `-100` prefix.
+- **S3 mirror**. Leave `S3_ROLE_ARN` unset unless another consumer needs the monthly JSON. To enable it, set this repository variable to an [AWS role for GitHub Actions](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) restricted to this repository's `master` branch and `s3:PutObject` on `arn:aws:s3:::kfseanalysis-assets/*-redemptions-postprocessed.json`. This job runs independently of the deployment. The website reads the committed data.
+
+#### Recovering from a failed run
+
+- **Before the commit**, inspect the HTTP status, page title and table count. For a parsing problem, see the [postprocessing notes](src/postprocessing/DEBUGGING.md). Fix the cause and start a fresh run.
+- **After the commit**, use **Re-run failed jobs** on the original run. This retains the successful job's commit and avoids scraping again. A fresh run will see the data as already saved. If `master` has moved, review the latest data and deploy the current checkout manually instead of replaying an older commit.
+- **If Telegram failed**, check the channel first. A long announcement spans several messages. Retrying a partly sent announcement can duplicate the first messages.
 
 ### Parsers
 

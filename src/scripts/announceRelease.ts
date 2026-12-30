@@ -5,6 +5,8 @@ import {
   sendRedemptionsInfoNotification,
 } from '../utils/sender';
 
+process.env.TZ = 'UTC';
+
 async function announceRelease(month: string) {
   if (!/^\d{6}$/.test(month)) throw new Error('Expected a YYYYMM travel month');
   if (

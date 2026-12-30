@@ -1,14 +1,18 @@
 import fs from 'node:fs';
 
 // Keep this dependency-free so Actions can skip a run before npm ci.
+function singaporeTime(now: Date) {
+  return new Date(now.getTime() + 8 * 60 * 60 * 1000);
+}
+
 export function getNextTravelMonth(now = new Date()) {
-  const singapore = new Date(now.getTime() + 8 * 60 * 60 * 1000);
+  const singapore = singaporeTime(now);
   singapore.setUTCMonth(singapore.getUTCMonth() + 1, 1);
   return singapore.toISOString().slice(0, 7).replace('-', '');
 }
 
 export function shouldScrape(now = new Date(), schedule?: string) {
-  const singapore = new Date(now.getTime() + 8 * 60 * 60 * 1000);
+  const singapore = singaporeTime(now);
   const day = singapore.getUTCDay();
   const hour = singapore.getUTCHours();
   if (day === 0 || day === 6 || hour < 7 || hour >= 23) return false;
