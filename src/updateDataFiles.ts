@@ -18,9 +18,13 @@ export async function updateDataFiles({
   redemptionMonth: string;
   isNewRelease: boolean;
 }) {
-  log('\nCopying data files to website folder and S3 bucket...');
+  log('\nCopying data files to website folder...');
   await copyDataFilesToWebsiteFolder();
-  await copyDataFilesToS3Bucket({ redemptionMonth });
+
+  if (process.env['UPLOAD_TO_S3'] === '1') {
+    log('Copying monthly redemptions to S3...');
+    await copyDataFilesToS3Bucket({ redemptionMonth });
+  }
 
   if (isNewRelease) {
     log('Updating website/src/static/.latest-redemption-at');
