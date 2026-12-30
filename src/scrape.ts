@@ -5,16 +5,11 @@ import { escapeCharacters } from './lib/telegram/helpers';
 import { loadHtml } from './loadHtml';
 import { Redemption } from './models/Redemption';
 import { RedemptionPeriod } from './models/RedemptionPeriod';
-import { parseRedemptionEndDate } from './parsers/parseRedemptionEndDate';
-import { parseRedemptionTablesV1 } from './parsers/parseRedemptionTablesV1';
-import { parseRedemptionTablesV2 } from './parsers/parseRedemptionTablesV2';
-import { parseRedemptionTablesV3 } from './parsers/parseRedemptionTablesV3';
-import { parseRedemptionTravelPeriod } from './parsers/parseRedemptionTravelPeriod';
+import { parseRedemptions } from './parsers/parseRedemptions';
 import { postprocessing } from './postprocessing';
 import { updateDataFiles } from './updateDataFiles';
-import { dateInYYYYMM, datePrefix } from './utils';
-import { getCurrentMonth } from './utils/getCurrentMonth';
-import { log, sendLogs, clearParserErrors, commitParserErrors } from './utils/log';
+import { datePrefix } from './utils';
+import { commitParserErrors, log, sendLogs } from './utils/log';
 import {
   sendExistingRedemptionPeriodChangesNotification,
   sendMessageToChannels,
@@ -46,13 +41,11 @@ export async function scrape(): Promise<{ shouldSendLogs: boolean }> {
       message: escapeCharacters(`${datePrefix()} 🔥 ${errorMessage}`),
       shouldSendToProdChannel: false,
     });
-    return { shouldSendLogs: true };
+    throw err;
   }
 
-  // extract the latest info from the page first
-  const redemptionTablesInfo =
-    parseRedemptionTablesV1(html) ?? parseRedemptionTablesV2(html) ?? parseRedemptionTablesV3(html);
-  if (!redemptionTablesInfo) {
+  const result = parseRedemptions(html);
+  if (!result) {
     // All parsers failed, commit the accumulated parser errors to the main log
     commitParserErrors();
     await sendMessageToChannels({
@@ -61,25 +54,15 @@ export async function scrape(): Promise<{ shouldSendLogs: boolean }> {
       ),
       shouldSendToProdChannel: false,
     });
-    return { shouldSendLogs: true };
+    throw new Error('Unable to scrape any redemptions data');
   }
 
-  // Reset parser errors after successful parsing
-  clearParserErrors();
-
-  const currentMonth = getCurrentMonth(redemptionTablesInfo);
-  const redemptionEndDate = parseRedemptionEndDate(html, currentMonth);
-  const redemptionTravelPeriod = parseRedemptionTravelPeriod(
-    html,
-    currentMonth,
-  );
-  const redemptionMonth = dateInYYYYMM(redemptionTravelPeriod.from);
-  const redemptions = redemptionTablesInfo.map((redemptionInfo) =>
-    Redemption.create({
-      ...redemptionInfo,
-      redemptionEndDate,
-    }),
-  );
+  const {
+    redemptions,
+    redemptionMonth,
+    redemptionEndDate,
+    redemptionTravelPeriod,
+  } = result;
 
   // in a basic run, simply save the files to local disk and return early without subsequent checks
   if (isBasicRun) {
@@ -183,7 +166,7 @@ async function postScrape({ redemptionMonth, isNewRelease }: { redemptionMonth: 
 /**
  * Saves HTML and redemptions JSON to /data folder on local disk.
  */
-function saveDataFiles({
+export function saveDataFiles({
   html,
   isOverrideHtml,
   redemptions,
@@ -210,7 +193,7 @@ function saveDataFiles({
  * Compares latest obtained entries with the saved list of redemptions.
  * Returns list of new entries.
  */
-function compareRedemptions(
+export function compareRedemptions(
   redemptions: Redemption[],
   savedRedemptions: Redemption[],
 ) {

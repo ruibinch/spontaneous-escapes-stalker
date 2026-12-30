@@ -50,7 +50,7 @@ export async function loadHtml({
 /**
  * Load HTML via Puppeteer, and extract out only the table elements.
  */
-async function loadHtmlViaPuppeteer() {
+export async function loadHtmlViaPuppeteer() {
   log('🧦 Loading HTML via Puppeteer');
   const browser = await puppeteer.launch({
     headless: true,
@@ -64,26 +64,27 @@ async function loadHtmlViaPuppeteer() {
     ],
   });
 
-  const page = await browser.newPage();
-  // this is required to avoid ERR_HTTP2_PROTOCOL_ERROR
-  page.setUserAgent(
-    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36',
-  );
-  await page.goto(SPONTANEOUS_ESCAPES_URL);
+  try {
+    const page = await browser.newPage();
+    // this is required to avoid ERR_HTTP2_PROTOCOL_ERROR
+    await page.setUserAgent(
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36',
+    );
+    const response = await page.goto(SPONTANEOUS_ESCAPES_URL);
+    if (!response) throw new Error('No response from the SE page');
 
-  const tableHandles = await page.$$('table');
-  const tables = await Promise.all(
-    tableHandles.map(async (tableHandle) => {
-      const tableHtml: string = await tableHandle.evaluate((table) => {
-        // returns the complete table element including <table> tags
-        return table.outerHTML;
-      });
-      return tableHtml;
-    }),
-  );
-  await browser.close();
+    const title = await page.title();
+    const tables = await page.$$eval('table', (elements) =>
+      elements.map((table) => table.outerHTML),
+    );
+    const summary = `HTTP ${response.status()} | ${title} | ${
+      tables.length
+    } tables`;
+    if (!response.ok()) throw new Error(summary);
+    log(summary);
 
-  // wrap with <html> tags to make it a valid HTML document for parsing
-  const html = `<html>${tables.join('\n')}</html>`;
-  return parse(html);
+    return parse(`<html>${tables.join('\n')}</html>`);
+  } finally {
+    await browser.close();
+  }
 }
