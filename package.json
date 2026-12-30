@@ -4,6 +4,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "run:scrape": "ts-node src/scrape.ts",
+    "run:check-scraper": "ts-node src/scripts/checkScraper.ts",
     "run:scrape-with-precheck": "ts-node src/scrapeWithPrecheck.ts",
     "run:postscrape": "ts-node src/scrape.ts postscrape",
     "run:postprocessing": "ts-node src/postprocessing.ts",
