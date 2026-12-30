@@ -50,6 +50,16 @@ The `src/scrapeWithPrecheck.ts` file (`npm run run:scrape-with-precheck`) is an 
 
 It performs a simple check to ensure that the redemptions for next month are not yet published (by checking the JSON files in the `/data` folder) before attempting to scrape the live SE page. This helps to avoid unnecessary calls to the SE page.
 
+### Checking the scraper on GitHub Actions
+
+The [Check scraper workflow](.github/workflows/check-scraper.yml) runs once on weekdays at 7:07 am Singapore time. You can also start it from **Actions > Check scraper > Run workflow**. Both triggers become available once the workflow is on `master`.
+
+The check uses Puppeteer and the same parsers as `run:scrape`. It compares the live redemptions with the latest `data/YYYYMM-redemptions.json`, including the order, miles and blackout dates. It has read-only repository access and uses no production credentials. It never publishes data or sends Telegram notifications.
+
+To run it locally, set `PUPPETEER_EXECUTABLE_PATH` to your Chrome or Chromium executable and run `npm run run:check-scraper`.
+
+If the check fails, look at the HTTP status, page title and table count in the logs. A different travel month or a difference in the rows can mean that SIA published a new release or corrected the current one.
+
 ### Parsers
 
 The parsers are utilised by the scraper to extract the following information from the page:

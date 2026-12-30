@@ -2,8 +2,9 @@ name: Check scraper
 
 on:
   workflow_dispatch:
-  push:
-    branches: [scraper/hosted-check]
+  schedule:
+    - cron: '7 7 * * 1-5'
+      timezone: Asia/Singapore
 
 permissions:
   contents: read
