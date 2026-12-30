@@ -41,7 +41,7 @@ export async function scrape(): Promise<{ shouldSendLogs: boolean }> {
       message: escapeCharacters(`${datePrefix()} 🔥 ${errorMessage}`),
       shouldSendToProdChannel: false,
     });
-    return { shouldSendLogs: true };
+    throw err;
   }
 
   const result = parseRedemptions(html);
@@ -54,7 +54,7 @@ export async function scrape(): Promise<{ shouldSendLogs: boolean }> {
       ),
       shouldSendToProdChannel: false,
     });
-    return { shouldSendLogs: true };
+    throw new Error('Unable to scrape any redemptions data');
   }
 
   const {
@@ -166,7 +166,7 @@ async function postScrape({ redemptionMonth, isNewRelease }: { redemptionMonth: 
 /**
  * Saves HTML and redemptions JSON to /data folder on local disk.
  */
-function saveDataFiles({
+export function saveDataFiles({
   html,
   isOverrideHtml,
   redemptions,
@@ -193,7 +193,7 @@ function saveDataFiles({
  * Compares latest obtained entries with the saved list of redemptions.
  * Returns list of new entries.
  */
-function compareRedemptions(
+export function compareRedemptions(
   redemptions: Redemption[],
   savedRedemptions: Redemption[],
 ) {

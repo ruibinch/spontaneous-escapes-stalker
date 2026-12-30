@@ -1,7 +1,24 @@
-// just for documentation
-const CRONTAB_CONFIG = [
-  // every ~30mins from 7am to 11pm on weekdays
-  '*/30 7-22 * * 1-5 export PATH="$PATH:/home/pi/.nvm/versions/node/v22.15.0/bin"; cd /home/pi/self/spontaneous-escapes-stalker && MAX_DELAY_SECS=300 USE_PUPPETEER=1 npm run run:scrape-with-precheck',
-  // release is usually out on 15th, so add an additional search every ~5mins from 15th till end of the month
-  '*/5 7-22 15-31 * 1-5 export PATH="$PATH:/home/pi/.nvm/versions/node/v22.15.0/bin"; cd /home/pi/self/spontaneous-escapes-stalker && MAX_DELAY_SECS=80 USE_PUPPETEER=1 npm run run:scrape-with-precheck',
-];
+import fs from 'node:fs';
+
+// Keep this dependency-free so Actions can skip a run before npm ci.
+export function getNextTravelMonth(now = new Date()) {
+  const singapore = new Date(now.getTime() + 8 * 60 * 60 * 1000);
+  singapore.setUTCMonth(singapore.getUTCMonth() + 1, 1);
+  return singapore.toISOString().slice(0, 7).replace('-', '');
+}
+
+export function shouldScrape(now = new Date(), schedule?: string) {
+  const singapore = new Date(now.getTime() + 8 * 60 * 60 * 1000);
+  const day = singapore.getUTCDay();
+  const hour = singapore.getUTCHours();
+  if (day === 0 || day === 6 || hour < 7 || hour >= 23) return false;
+
+  // Use the scheduled slot for the daily check even if the runner starts late.
+  const daily = schedule
+    ? schedule === '7 7 * * 1-5'
+    : hour === 7 && singapore.getUTCMinutes() < 5;
+  if (daily) return true;
+
+  if (singapore.getUTCDate() < 13) return false;
+  return !fs.existsSync(`data/${getNextTravelMonth(now)}-redemptions.json`);
+}

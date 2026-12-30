@@ -30,3 +30,13 @@ export async function copyDataFilesToS3Bucket({
   });
   await s3Client.send(command);
 }
+
+if (require.main === module) {
+  const redemptionMonth = process.argv[2];
+  if (!/^\d{6}$/.test(redemptionMonth))
+    throw new Error('Expected a YYYYMM travel month');
+  copyDataFilesToS3Bucket({ redemptionMonth }).catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

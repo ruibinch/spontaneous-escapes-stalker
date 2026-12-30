@@ -23,42 +23,27 @@ export async function sendMessage(props: {
     shouldTruncateLongMessage: props.shouldTruncateLongMessage ?? false,
   });
 
-  const responses = await telegramMessages.reduce(
-    (promise, telegramMessage) =>
-      promise.then((_responses) =>
-        axios
-          .get(telegramSendMessageUrl, {
-            params: {
-              chat_id: chatId,
-              text: telegramMessage,
-              parse_mode: 'MarkdownV2',
-              reply_markup: messageParams?.reply_markup ?? {
-                remove_keyboard: true,
-              },
-            },
-          })
-          .then((res) => res.data)
-          .catch((error) => {
-            console.error('[telegram > methods > sendMessage]', {
-              telegramResponse: error.response.data,
-              message,
-              botToken,
-              chatId,
-            });
-            return error.response.data;
-          })
-          .then((_response: TelegramResponseBase) => [
-            ..._responses,
-            _response,
-          ]),
-      ),
-    Promise.resolve([] as TelegramResponseBase[]),
-  );
-
-  const errorResponses = responses.filter((res) => !res.ok);
-  if (errorResponses.length > 0) {
-    // just throw the first response for convenience; TODO: to improve
-    throw new TelegramMessageError(errorResponses[0]);
+  for (const text of telegramMessages) {
+    // Never log an Axios error here. Its URL contains the bot token.
+    const response = await axios
+      .post<TelegramResponseBase>(
+        telegramSendMessageUrl,
+        {
+          chat_id: chatId,
+          text,
+          parse_mode: 'MarkdownV2',
+          reply_markup: messageParams?.reply_markup ?? {
+            remove_keyboard: true,
+          },
+        },
+        { timeout: 20000 },
+      )
+      .catch((err) => {
+        throw new Error(
+          `Telegram send failed (${err.response?.status ?? 'network error'})`,
+        );
+      });
+    if (!response.data.ok) throw new TelegramMessageError(response.data);
   }
 }
 
